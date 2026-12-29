@@ -23,9 +23,14 @@
 # using Cloud API tokens to replace the ones created before 9 May 2025. Acquia CLI (acquia/cli) keeps its Cloud API
 # credentials in cloud_api.conf in ~/.acquia when that folder exists, else in XDG_CONFIG_HOME/acquia or
 # ~/.config/acquia (LocalMachineHelper::getConfigDir). Its command, acli, is not listed: Atlassian's CLI is acli too.
+# Wasmer: its disclosure of 21 December 2026 (data/incidents.tsv's source), which recommends rotating every
+# credential stored in Wasmer environment variables and says a postmortem will follow. Its command, wasmer, is
+# not listed: many people use it only to run WebAssembly, with no account. Its config file, wasmer.toml in
+# WASMER_DIR or ~/.wasmer (wasmerio/wasmer, lib/cli/src/config), holds the login to its registry.
 # id	name	commands	paths	found	advice	summary
 opencode	OpenCode	opencode	~/.config/opencode/;~/.local/share/opencode/	installed	OpenCode emailed the Console users its breach hit, and says those it did not email were not affected. It told those users to revoke and replace their keys directly with each provider. Keys kept only in the CLI never reach OpenCode.	OpenCode found: got its breach email? Rotate keys
 railway	Railway	railway	~/.railway/config.json	CLI found	Railway asked all users to rotate every environment variable stored there, including API keys and private registry credentials, and to review their logs for unusual activity.	Railway CLI found: rotate secrets stored there
 zeabur	Zeabur	zeabur	~/.config/zeabur/	CLI found	Zeabur said on 19 October that an attacker read the service environment variables stored on the platform, and asked users to replace every password and key stored there. Revoke each old key at its provider first.	Zeabur CLI found: rotate secrets stored there
 northflank	Northflank	northflank	-	CLI found	Northflank said an attacker decrypted the secrets of 1.5% of its customer teams on 30 October, and asked users to rotate every secret stored there, starting with AI provider keys. Deleting a project does not revoke its keys: revoke each at its provider.	Northflank CLI found: rotate secrets stored there
 acquia	Acquia	-	~/.acquia/cloud_api.conf;{ENV:XDG_CONFIG_HOME:~/.config}/acquia/cloud_api.conf	CLI found	Acquia asked all customers to delete and reissue every credential stored in its environments, including Pipelines, as disabling is not enough, and to replace Cloud API tokens created before 9 May 2025. Revoke each old key at its provider.	Acquia CLI found: rotate secrets stored there
+wasmer	Wasmer	-	{ENV:WASMER_DIR:~/.wasmer}/wasmer.toml	CLI found	Wasmer said on 21 December that someone may have accessed the environment variables stored on its hosting platform. If you host apps there, rotate every credential stored in their environment variables, and check each provider for unusual activity.	Wasmer CLI found: rotate secrets stored there

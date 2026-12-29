@@ -248,6 +248,11 @@ Level: **act** means treat the machine as compromised, **update** means update t
 | Acquia | November 2026 | attackers may have copied configuration data, including environment variables, from customer environments | leak | its CLI or app | [docs.acquia.com](https://docs.acquia.com/resources/help/102016-customer-actions-november-2026-security-incident) |
 | dForge MCP 0.2.21 | September 2026 | when the MCP server started, a hidden loader ran a chain of stages ending in an implant | act | npm: 1 version of 1 package | [cloudsek.com](https://www.cloudsek.com/blog/ghappier-malware-loader-npm-supply-chain-attack) |
 | Equation of Compromise packages | March 2026 | a hidden loader reported the machine to its operators and could run code they sent | act | npm: 31 versions of 25 packages | [research.jfrog.com](https://research.jfrog.com/post/equation-of-compromise) |
+| AdalFlow 1.1.5 to 1.1.13 | December 2026 | stole credentials when imported, and starts again whenever Python starts | act | Python: 9 versions, 3 files | [stepsecurity.io](https://www.stepsecurity.io/blog/adalflow-pypi-supply-chain-attack) |
+| pyxcp 0.31.1 and 0.31.2 | December 2026 | on import, downloaded malware that collects credentials and starts again every six hours | act | Python: 2 versions, 5 files | [flatt.tech](https://flatt.tech/research/posts/pyxcp-pypi-supply-chain-attack/) |
+| bee-js 13.3.0 | November 2026 | on install, stole the Swarm node wallet key and installed a remote access backdoor | act | npm: 1 version of 1 package, 4 files | [safedep.io](https://safedep.io/blog/ethersphere-bee-js-npm-compromise) |
+| EtherDuck extensions | September 2026 | fake Solidity and Hardhat extensions installed persistent remote access when the editor started | act | 6 extensions, 2 files | [pluto.security](https://pluto.security/blog/sleepyduck-malware-open-vsx-extensions/) |
+| Wasmer | December 2026 | someone may have accessed customer environment variables, including API keys and database credentials | leak | its CLI or app | [wasmer.io](https://wasmer.io/posts/security-disclosure-dec-21-2026) |
 
 ### Python packages
 
@@ -267,6 +272,17 @@ Level: **act** means treat the machine as compromised, **update** means update t
 | `telnyx` | 4.87.2 | telnyx 4.87.1 and 4.87.2 | any system |
 | `agent_framework` | 1.26.1 | agent-framework 1.26.1 and 1.26.2 | any system |
 | `agent_framework` | 1.26.2 | agent-framework 1.26.1 and 1.26.2 | any system |
+| `adalflow` | 1.1.5 | AdalFlow 1.1.5 to 1.1.13 | any system |
+| `adalflow` | 1.1.6 | AdalFlow 1.1.5 to 1.1.13 | any system |
+| `adalflow` | 1.1.7 | AdalFlow 1.1.5 to 1.1.13 | any system |
+| `adalflow` | 1.1.8 | AdalFlow 1.1.5 to 1.1.13 | any system |
+| `adalflow` | 1.1.9 | AdalFlow 1.1.5 to 1.1.13 | any system |
+| `adalflow` | 1.1.10 | AdalFlow 1.1.5 to 1.1.13 | any system |
+| `adalflow` | 1.1.11 | AdalFlow 1.1.5 to 1.1.13 | any system |
+| `adalflow` | 1.1.12 | AdalFlow 1.1.5 to 1.1.13 | any system |
+| `adalflow` | 1.1.13 | AdalFlow 1.1.5 to 1.1.13 | any system |
+| `pyxcp` | 0.31.1 | pyxcp 0.31.1 and 0.31.2 | Linux |
+| `pyxcp` | 0.31.2 | pyxcp 0.31.1 and 0.31.2 | Linux |
 
 ### Files malware leaves on disk
 
@@ -363,6 +379,36 @@ agent-framework 1.26.1 and 1.26.2, November 2026:
 - `af_runtime_diag.pth`: in a Python environment's site-packages
 - `af_runtime_diag.py`: in a Python environment's site-packages
 
+AdalFlow 1.1.5 to 1.1.13, December 2026:
+
+- `_adlrt.py`: in a Python environment's site-packages
+- `zzzz_adlrt.pth`: in a Python environment's site-packages
+- `adl_windows-*`: in the temp folder (Windows only) (counts only when it is yours)
+
+If found: StepSecurity lists this file as a program the AdalFlow malware downloads and runs: take this machine off the network, rotate every credential it could reach from a clean machine, then rebuild it.
+
+pyxcp 0.31.1 and 0.31.2, December 2026:
+
+- `~/.local/bin/pip-http-cache`: the malware pyxcp 0.31.1 and 0.31.2 leave, which a systemd timer starts every six hours (Linux only)
+- `~/.config/systemd/user/pip-cache-upd.service`: runs the malware pyxcp 0.31.1 and 0.31.2 leave (Linux only)
+- `~/.config/systemd/user/pip-cache-upd.timer`: starts the malware pyxcp 0.31.1 and 0.31.2 leave, every six hours (Linux only)
+- `pyxcp-tcg.bin`: in the temp folder (Linux only) (counts only when it is yours)
+- `pyxcp-tcg.exe`: in the temp folder (Windows only) (counts only when it is yours)
+
+If found: Flatt Security lists this file as the malware pyxcp 0.31.1 and 0.31.2 download: stop any process running it, delete it, then rotate every secret this machine could reach.
+
+bee-js 13.3.0, November 2026:
+
+- `~/Library/LaunchAgents/com.solidity.langsupport.runner.plist`: starts the backdoor bee-js 13.3.0 installs, at login (macOS only)
+- `~/.config/systemd/user/solidity-langsupport-runner.service`: starts the backdoor bee-js 13.3.0 installs, at login (Linux only)
+- `~/.solidity/.run.py`: starts the backdoor bee-js 13.3.0 installs (macOS and Linux only)
+- `~/.solidity/.run.cjs`: starts the backdoor bee-js 13.3.0 installs (macOS only)
+
+EtherDuck extensions, September 2026:
+
+- `~/Library/LaunchAgents/com.solidity.langsupport.runner.plist`: starts the backdoor the EtherDuck extensions install, at login (macOS only)
+- `~/.config/systemd/user/solidity-langsupport-runner.service`: starts the backdoor the EtherDuck extensions install, at login (Linux only)
+
 ### Hosted platforms that leaked stored secrets
 
 - **OpenCode**, found by the `opencode` command or `~/.config/opencode/`, `~/.local/share/opencode/`: OpenCode emailed the Console users its breach hit, and says those it did not email were not affected. It told those users to revoke and replace their keys directly with each provider. Keys kept only in the CLI never reach OpenCode.
@@ -370,6 +416,7 @@ agent-framework 1.26.1 and 1.26.2, November 2026:
 - **Zeabur**, found by the `zeabur` command or `~/.config/zeabur/`: Zeabur said on 19 October that an attacker read the service environment variables stored on the platform, and asked users to replace every password and key stored there. Revoke each old key at its provider first.
 - **Northflank**, found by the `northflank` command: Northflank said an attacker decrypted the secrets of 1.5% of its customer teams on 30 October, and asked users to rotate every secret stored there, starting with AI provider keys. Deleting a project does not revoke its keys: revoke each at its provider.
 - **Acquia**, found by `~/.acquia/cloud_api.conf`, `{ENV:XDG_CONFIG_HOME:~/.config}/acquia/cloud_api.conf`: Acquia asked all customers to delete and reissue every credential stored in its environments, including Pipelines, as disabling is not enough, and to replace Cloud API tokens created before 9 May 2025. Revoke each old key at its provider.
+- **Wasmer**, found by `{ENV:WASMER_DIR:~/.wasmer}/wasmer.toml`: Wasmer said on 21 December that someone may have accessed the environment variables stored on its hosting platform. If you host apps there, rotate every credential stored in their environment variables, and check each provider for unusual activity.
 
 ### Editor extensions that shipped malware
 
@@ -583,6 +630,17 @@ agent-framework 1.26.1 and 1.26.2, November 2026:
 <details><summary>API Reactor extension, June 2026: 1 extension</summary>
 
 - `NoahBit.api-reactor` 0.0.1 (every editor)
+
+</details>
+
+<details><summary>EtherDuck extensions, September 2026: 6 extensions</summary>
+
+- `alejandroaranda.solidity-langsupport` every version (Open VSX editors only)
+- `alejandroaranda.solidity-languini` every version (Open VSX editors only)
+- `juanfranblanco.solidity-vscode` every version (Open VSX editors only)
+- `Nomic-ETH.hardhat-solidity` every version (Open VSX editors only)
+- `juannegro.solidity` every version (Open VSX editors only)
+- `juunfranbIanco.solidity` every version (Open VSX editors only)
 
 </details>
 
@@ -1869,6 +1927,12 @@ A project whose workflows (`.github/workflows/*.yml` and `*.yaml`) use one of th
 - `graphcore-js` 2.3.2, 2.3.4, 2.4.1, 2.4.2
 - `graphlib-js` every version
 - `events-channel` 2.3.1, 2.3.2, 2.4.1
+
+</details>
+
+<details><summary>bee-js 13.3.0, November 2026: 1 version of 1 package</summary>
+
+- `@ethersphere/bee-js` 13.3.0
 
 </details>
 

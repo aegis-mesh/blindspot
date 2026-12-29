@@ -104,6 +104,10 @@
 #     after the post, that GitHub's GHSA-m26x-gv96-83jc also spans. And btree-core, which the post lists
 #     among the packages the campaign inflates and GHSA-wj64-2cmx-c3j4 names as malware at every version. The three packages the post holds as
 #     pending, not named malicious (secure-library-loader, matrixhub, matrix-ops-core), are not listed.
+#   bee-js, November 2026 (beejs): @ethersphere/bee-js 13.3.0, which SafeDep's and Socket's posts and GitHub's
+#     malware advisory GHSA-hh7j-5m3j-23pf name: published on 9 November 2026 and removed about 75 minutes
+#     later. The files its backdoor leaves are in data/indicators.tsv. Swarm Desktop 0.56.2, which carried
+#     the same loader, is a GitHub release and not an npm package, so it has no line.
 # npm's registry dates every listed version of the AntV, Red Hat and Mini Shai-Hulud waves to its wave's
 # days (19 May, 1 June, and 29 and 30 April 2026), except @cap-js/openapi 1.4.1 (above). A version it
 # dates before a wave is not listed and has a skip line below.
@@ -3736,3 +3740,4 @@ graphlib-js	*	eqcompromise
 events-channel	2.3.1	eqcompromise
 events-channel	2.3.2	eqcompromise
 events-channel	2.4.1	eqcompromise
+@ethersphere/bee-js	13.3.0	beejs

@@ -43,6 +43,17 @@
 # wheels are agent_framework-1.26.x-py3-none-any.whl, so the folder is agent_framework-1.26.2.dist-info
 # (OpenSourceMalware's post names it). No source names another package published with them; their .pth
 # and payload files are in data/indicators.tsv.
+# adalflow 1.1.5 to 1.1.13, 24 December 2026: StepSecurity's post and GitHub's malware advisory
+# GHSA-6vh8-p8w5-5x5q (OpenSSF's MAL-2026-22343). Importing it downloads and runs a credential stealer on
+# Linux, macOS and Windows: all. 1.1.4 is the last clean version. No line for adalflow-runtime and
+# adalflow-common, the attacker's own packages: they hold an empty __init__.py, and the loader reads its
+# payload from their description on PyPI, so neither needs to be installed. Its files are in
+# data/indicators.tsv.
+# pyxcp 0.31.1 and 0.31.2, 9 December 2026: Flatt Security's and Socket's posts, and the project's issue 351.
+# GitHub's malware advisory, GHSA-gqqj-m359-r25p (OpenSSF's MAL-2026-22224), names 0.31.1 alone. Its os is
+# linux: Socket, and Upwind in issue 351, found the program that downloads the malware in the Linux x86_64
+# wheels and missing from the Windows ones, and Flatt says the macOS wheel does nothing. Flatt's post and the
+# advisory's text describe a Windows downloader too, so the file it would write is in data/indicators.tsv.
 # name	version	incident	os
 litellm	1.107.0	litellm	all
 litellm	1.82.7	litellmmar	all
@@ -58,3 +69,14 @@ telnyx	4.87.1	telnyx	none
 telnyx	4.87.2	telnyx	all
 agent_framework	1.26.1	agentfw	all
 agent_framework	1.26.2	agentfw	all
+adalflow	1.1.5	adalflow	all
+adalflow	1.1.6	adalflow	all
+adalflow	1.1.7	adalflow	all
+adalflow	1.1.8	adalflow	all
+adalflow	1.1.9	adalflow	all
+adalflow	1.1.10	adalflow	all
+adalflow	1.1.11	adalflow	all
+adalflow	1.1.12	adalflow	all
+adalflow	1.1.13	adalflow	all
+pyxcp	0.31.1	pyxcp	linux
+pyxcp	0.31.2	pyxcp	linux

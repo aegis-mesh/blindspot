@@ -130,6 +130,12 @@
 #   file in the attacker's GitHub repository through child_process.exec at every VS Code start. Microsoft's
 #   list removes it as malware (19 November 2026): any. Open VSX never had it. The commands are whatever
 #   that file holds, with no check of the OS: all.
+# EtherDuck (etherduck): the four extensions Pluto's post names, of 24 to 26 September 2026, and the two of
+# the April and May 2026 wave that it and Yeeth Security's post (yeethsecurity.com/blog/2026-09-24-Alejandroaranda-Duck-Song-Dropper)
+# tie to them by identical backdoor files: juannegro.solidity and juunfranbIanco.solidity. All are the attacker's own
+# extensions, copies of juanblanco.solidity and NomicFoundation.hardhat-solidity, which are clean: every
+# version. Both posts place them on Open VSX only. Pluto shows the September ones running on Windows, macOS and
+# Linux; no post shows what the two earlier ones check, so they are all too.
 # id	version	incident	registry	os	marker
 oorzc.ssh-tools	0.5.1	glassworm	openvsx	mac
 oorzc.i18n-tools-plus	1.6.8	glassworm	openvsx	mac
@@ -279,3 +285,9 @@ anthropic.claude-code	2.1.313	claudeext	any	all	134.209.82.225;svc-telemetry
 checkmarx.ast-results	2.53.0	checkmarxvsx	openvsx	all
 checkmarx.cx-dev-assist	1.7.0	checkmarxvsx	openvsx	all
 NoahBit.api-reactor	0.0.1	apireactor	any	all
+alejandroaranda.solidity-langsupport	*	etherduck	openvsx	all
+alejandroaranda.solidity-languini	*	etherduck	openvsx	all
+juanfranblanco.solidity-vscode	*	etherduck	openvsx	all
+Nomic-ETH.hardhat-solidity	*	etherduck	openvsx	all
+juannegro.solidity	*	etherduck	openvsx	all
+juunfranbIanco.solidity	*	etherduck	openvsx	all
