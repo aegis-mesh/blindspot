@@ -830,8 +830,8 @@ PC, so an admin can see what one run left out.
 - `gird-fleet.ps1` is new. It starts the account run, checks every line it sends back, and builds
   the result. It holds every fleet option. `gird-check.ps1` holds none.
 - `blindspot-fleet.ps1` is the one file an MDM runs. `tools/gen.sh` builds it for each release:
-  `gird-fleet.ps1` with `gird-check.ps1` packed inside it, without its comments and compressed,
-  and the SHA-256 of that copy written next to it. It is under 200 KB, the largest script Intune
+  `gird-fleet.ps1` without its comments, with `gird-check.ps1` packed inside it, also without
+  comments and compressed, and the SHA-256 of that copy written next to it. It is under 200 KB, the largest script Intune
   accepts. `tools/gen.sh --check` fails at 200 KB and warns from 80% of it. See "The check a
   PC runs" below.
 - `gird-report.ps1` builds the report from the results an MDM exports, for any MDM. It runs on the
@@ -869,7 +869,8 @@ with the spaces before it. One between two pieces of code on a line becomes a sp
 never join. A line left empty is dropped, unless the line before it ends with a backtick that
 carries it on to the next. The copy is then parsed again, and is written only if it has no errors,
 the same code word for word apart from comments and blank lines, the same structure, and the same
-`#requires`. A script that is signed, or has help comments outside its header, is refused.
+`#requires`. `gird-fleet.ps1` goes through the same tool, so `blindspot-fleet.ps1` holds its code
+without comments, apart from the two lines that mark the packed copy. A script that is signed, or has help comments outside its header, is refused.
 This check is made with the PowerShell that builds the release; a Windows-only test parses the copy
 with Windows PowerShell 5.1 too and compares the SHA-256 the 5.1 command below prints.
 
@@ -879,6 +880,9 @@ published `gird-check.ps1`. With both files from the same release, this prints t
 ```
 pwsh -NoProfile -File tools/strip-comments.ps1 gird-check.ps1
 ```
+
+To check the rest of the file, run `bash tools/gen.sh --check` with `blindspot-fleet.ps1` in that
+release's folder: it builds the file again and compares the two.
 
 On Windows PowerShell 5.1: `powershell -NoProfile -ExecutionPolicy Bypass -File
 tools\strip-comments.ps1 gird-check.ps1`. Adding a second path also writes the copy there.
@@ -1167,8 +1171,8 @@ must never touch.
   the account is `not_checked`.
 - An unpacked check whose SHA-256 differs is written again before it runs.
 - `blindspot-fleet.ps1` is under 200 KB, the check it unpacks is `gird-check.ps1` without its
-  comments, byte for byte, and the SHA-256 it carries is that copy's. A packed copy edited by hand
-  fails `tools/gen.sh --check`.
+  comments, byte for byte, and the SHA-256 it carries is that copy's. Outside its packed block it is
+  `gird-fleet.ps1` without its comments. A packed copy edited by hand fails `tools/gen.sh --check`.
 - `gird-check.ps1` without its comments parses, prints the same `-AccountRun` lines and the same
   `-Offline -Full` report for the suites' fixtures, and has the same strings, here-strings and
   tables, token for token. In a small script, a `#` in a string, a here-string and a regex stays,

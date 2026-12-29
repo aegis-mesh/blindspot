@@ -6,7 +6,7 @@ It starts gird-check.ps1 -AccountRun as a separate Windows PowerShell process, a
 is signed in, with that person's rights only, checks every line it sends back and builds the
 result itself. It also looks for agents installed under %ProgramFiles% and for malware markers in
 %ProgramData%. The result is saved in %LOCALAPPDATA%\Blindspot\last.json. Nothing is sent anywhere.
-An MDM runs blindspot-fleet.ps1, which is this file with gird-check.ps1 packed inside.
+An MDM runs blindspot-fleet.ps1: this file without its comments, gird-check.ps1 packed inside.
 
   powershell -ExecutionPolicy Bypass -File blindspot-fleet.ps1                the inventory value
   powershell -ExecutionPolicy Bypass -File blindspot-fleet.ps1 -Json          the result as JSON

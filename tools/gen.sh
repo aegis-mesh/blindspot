@@ -1280,8 +1280,8 @@ else
 fi
 
 # --- blindspot-fleet.ps1, the one file an MDM runs ------------------------------
-# gird-fleet.ps1 with gird-check.ps1 packed inside it, without its comments (tools/strip-comments.ps1,
-# which needs PowerShell), gzip-compressed and base64-encoded, and the SHA-256 of that copy. Built from
+# gird-fleet.ps1 with gird-check.ps1 packed inside it, both without their comments (tools/strip-comments.ps1,
+# which needs PowerShell), the check gzip-compressed and base64-encoded, and the SHA-256 of that copy. Built from
 # the files as they are here and never checked in: tools/gen.sh builds it for each release. Intune
 # takes a script of under 200 KB, so --check builds it and fails at 200 KB or more (size_ok), or when the check
 # it unpacks is not gird-check.ps1 without its comments byte for byte. A blindspot-fleet.ps1 already
@@ -1292,15 +1292,22 @@ if [ -z "$PWSH" ] || [ ! -x "$PWSH" ]; then
   [ "$RC" -eq 0 ] && RC=3
   exit "$RC"
 fi
-if ! "$PWSH" -NoProfile -NonInteractive -File tools/strip-comments.ps1 gird-check.ps1 "$WORK/stripped.ps1" > /dev/null; then
-  echo "blindspot-fleet.ps1 not built: tools/strip-comments.ps1 could not remove gird-check.ps1's comments"; exit 1
+for f in check fleet; do
+  if ! "$PWSH" -NoProfile -NonInteractive -File tools/strip-comments.ps1 "gird-$f.ps1" "$WORK/stripped-$f.ps1" > /dev/null; then
+    echo "blindspot-fleet.ps1 not built: tools/strip-comments.ps1 could not remove gird-$f.ps1's comments"; exit 1
+  fi
+done
+# The packed-check markers are comments too, so they are put back around the block's two empty lines.
+if ! awk '$0 == "$PackedCheck = \047\047" { print "# >>> packed-check"; print; c++; on = 1; next }
+    on { if ($0 != "$PackedSha = \047\047") exit 1; print; print "# <<< packed-check"; on = 0; next } { print } END { if (c != 1 || on) exit 1 }' "$WORK/stripped-fleet.ps1" > "$WORK/fleet.ps1"; then
+  echo "blindspot-fleet.ps1 not built: gird-fleet.ps1's packed-check block needs the lines \$PackedCheck = '' and \$PackedSha = '', once"; exit 1
 fi
-gzip -9 -n -c < "$WORK/stripped.ps1" | base64 | tr -d '\n\r' > "$WORK/packed.b64"
-_sha=$(sha < "$WORK/stripped.ps1")
+gzip -9 -n -c < "$WORK/stripped-check.ps1" | base64 | tr -d '\n\r' > "$WORK/packed.b64"
+_sha=$(sha < "$WORK/stripped-check.ps1")
 { printf '# >>> packed-check: gird-check.ps1 without its comments, written into blindspot-fleet.ps1 by tools/gen.sh.\n'
   printf '$PackedCheck = \047%s\047\n' "$(cat "$WORK/packed.b64")"
   printf '$PackedSha = \047%s\047\n# <<< packed-check\n' "$_sha"; } > "$WORK/packed-check.ps1"
-splice gird-fleet.ps1 packed-check "$WORK/packed-check.ps1" > "$WORK/blindspot-fleet.ps1" || exit 1
+splice "$WORK/fleet.ps1" packed-check "$WORK/packed-check.ps1" > "$WORK/blindspot-fleet.ps1" || exit 1
 _sz=$(wc -c < "$WORK/blindspot-fleet.ps1" | tr -d ' ')
 size_ok blindspot-fleet.ps1 "$_sz" 204800 204,800 "200 KB" Intune || RC=1
 unpacked() { sed -n "s|^\\\$PackedCheck = '\\([A-Za-z0-9+/=]*\\)'\$|\\1|p" "$1" | base64 -d 2> /dev/null | gzip -dc 2> /dev/null | sha; }

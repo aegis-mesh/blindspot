@@ -5641,13 +5641,35 @@ fw_home bfbad; : > "$FW/argv.log"
 FW_SCRIPT="$FW/bfrun/blindspot-bad.ps1" fw_run bfbad "$FW/bfbad"
 if ! cmp -s "$FW/bf/blindspot-fleet.ps1" "$FW/bfrun/blindspot-bad.ps1" && grep -qE ' reason=unpack \| ' "$FW/bfbad.out" && [ ! -s "$FW/argv.log" ]; then ok "fleet: a packed check whose SHA-256 differs is never started, reason=unpack"
 else bad "fleet: a packed check whose SHA-256 differs is never started, reason=unpack" "$(cat "$FW/bfbad.out" "$FW/argv.log")"; fi
-# The 80% warning (size_ok in tools/gen.sh, as for blindspot-fleet.sh), both ways: the build as it is
-# (under 80% today, so no warning), and a copy whose
-# gird-fleet.ps1 carries comment lines that put blindspot-fleet.ps1 at about 190,000 bytes.
+# The same built from gird-fleet.ps1 with its comments must run the same: every option, on a home with
+# findings and on one with none. Only the times may differ.
+awk -v gen="$FW/bf/blindspot-fleet.ps1" '/^# >>> packed-check[: ]/ { while ((getline l < gen) > 0) { if (l ~ /^# >>> packed-check[: ]/) p = 1; if (p) print l; if (l == "# <<< packed-check") p = 0 }; skip = 1; next }
+  skip && $0 == "# <<< packed-check" { skip = 0; next } !skip { print }' "$FLEETPS" > "$FW/bfrun/with-comments.ps1"
+bf_same() { sed -E 's/[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:]+Z/TIME/g; s/("[a-z_]*(epoch|seconds)[a-z_]*": *)[0-9]+/\1N/g' "$1.out"; printf 'err\n'; cat "$1.err"; printf 'rc\n'; cat "$1.rc"; }
+_n=0; _d=""
+for _hm in home clean; do for _o in "" -Json -Summary "-Json -MacExitCodes" -ExitZero -Help -All --no-such-option; do
+  for _b in blindspot-fleet with-comments; do
+    rm -rf "$FW/bfs"; cp -R "$WORK/$_hm" "$FW/bfs"; fw_home bfs
+    # shellcheck disable=SC2086 # the options are words
+    FW_SCRIPT="$FW/bfrun/$_b.ps1" fw_run "bfs-$_b" "$FW/bfs" -- $_o
+    bf_same "$FW/bfs-$_b" > "$FW/bfs-$_b.txt"
+  done
+  if cmp -s "$FW/bfs-blindspot-fleet.txt" "$FW/bfs-with-comments.txt" && [ "$(wc -c < "$FW/bfs-blindspot-fleet.txt")" -gt 20 ]; then _n=$((_n + 1)); else _d="$_d [$_hm $_o: $(diff "$FW/bfs-with-comments.txt" "$FW/bfs-blindspot-fleet.txt" | head -n 3 | tr '\n' ' ')]"; fi
+done; done
+if [ "$_n" -eq 16 ] && ! cmp -s "$FW/bfrun/blindspot-fleet.ps1" "$FW/bfrun/with-comments.ps1"; then ok "fleet: blindspot-fleet.ps1 prints and exits as it does with gird-fleet.ps1's comments left in" "$_n runs"
+else bad "fleet: blindspot-fleet.ps1 prints and exits as it does with gird-fleet.ps1's comments left in" "$_n of 16 the same;$(printf '%s' "$_d" | head -c 600)"; fi
+rm -rf "$FW/bfs"
+# Outside its packed block it is gird-fleet.ps1 as strip-comments leaves it.
+"$PWSH" -NoProfile -NonInteractive -File tools/strip-comments.ps1 "$FLEETPS" "$FW/bf/fleet-stripped.ps1" > /dev/null 2>&1
+awk '/^# >>> packed-check[: ]/ { skip = 1; next } skip && $0 == "# <<< packed-check" { skip = 0; next } !skip { print }' "$FW/bf/blindspot-fleet.ps1" > "$FW/bf/outside.txt"
+if [ -s "$FW/bf/outside.txt" ] && grep -vxE "[$]Packed(Check|Sha) = ''" "$FW/bf/fleet-stripped.ps1" | cmp -s - "$FW/bf/outside.txt"; then ok "fleet: and outside its packed block it is gird-fleet.ps1 without its comments"
+else bad "fleet: and outside its packed block it is gird-fleet.ps1 without its comments" "$(grep -vxE "[$]Packed(Check|Sha) = ''" "$FW/bf/fleet-stripped.ps1" | diff - "$FW/bf/outside.txt" | head -n 3)"; fi
+# The 80% warning (size_ok in tools/gen.sh, as for blindspot-fleet.sh), both ways: the build as it is,
+# and a copy whose gird-fleet.ps1 carries lines of code that put blindspot-fleet.ps1 at 190,000 bytes or more.
 (cd "$FW/bf" && PWSH="$PWSH" bash tools/gen.sh --check > "$FW/bf-check.log" 2>&1); _rc=$?
 _sz=$(wc -c < "$FW/bf/blindspot-fleet.ps1" | tr -d ' ')
 mkdir -p "$FW/bf90"; cp -R gird-check.sh gird-check.ps1 gird-fleet.sh gird-fleet.ps1 gird-report.ps1 gird-intune.ps1 tools data "$FW/bf90/"
-python3 -c "import sys; n = 190000 - int(sys.argv[2]); open(sys.argv[1], 'a').write(('# ' + 'x' * 97 + '\n') * (n // 100))" "$FW/bf90/gird-fleet.ps1" "$_sz"
+python3 -c "import sys; n = 190000 - int(sys.argv[2]); open(sys.argv[1], 'a').write((chr(36) + 'null = \'' + 'x' * 89 + '\'\n') * (n // 100))" "$FW/bf90/gird-fleet.ps1" "$_sz"
 (cd "$FW/bf90" && PWSH="$PWSH" bash tools/gen.sh > "$FW/bf90.log" 2>&1); _rc90=$?
 _sz90=$(wc -c < "$FW/bf90/blindspot-fleet.ps1" 2> /dev/null | tr -d ' ')
 if [ "$_rc" -eq 0 ] && { { [ "$_sz" -lt 163840 ] && ! grep -q 'blindspot-fleet.ps1 is .* past 80%' "$FW/bf-check.log"; } || { [ "$_sz" -ge 163840 ] && grep -q 'blindspot-fleet.ps1 is .* past 80%' "$FW/bf-check.log"; }; } \
