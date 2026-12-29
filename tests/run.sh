@@ -11,6 +11,7 @@ WORK=$(mktemp -d 2>/dev/null || mktemp -d -t blindspot)
 MOCK_PID=""
 trap '[ -n "$MOCK_PID" ] && kill "$MOCK_PID" 2>/dev/null; rm -rf "$WORK"' EXIT
 . tests/lib.sh
+. tests/data-values.sh
 PATH=$(hide_platform_clis "$WORK/hostpath")
 # The fixture homes decide every place the script looks: variables that move an agent's folders
 # elsewhere are cleared (GitHub's Ubuntu runners set XDG_CONFIG_HOME, for one).
@@ -2601,11 +2602,11 @@ lp() { HOME="$1" PATH=/usr/bin:/bin GIRD_CHECK_COMPACT=1 bash "$SCRIPT" --offlin
 lpf() { HOME="$1" PATH=/usr/bin:/bin bash "$SCRIPT" --offline 2>&1 | tr -s ' \n' '  '; }
 cp -R "$WORK/clean" "$WORK/zb-none"; rm -rf "$WORK/zb-none/.config/opencode" "$WORK/zb-none/.local/share/opencode" "$WORK/zb-none/.railway"
 lp "$WORK/zb-none" > "$WORK/zb-none.txt"
-has    "no leaks found: row 05 counts the leaks it checks" 'none of the 14 recent leaks or malware it checks' "$WORK/zb-none.txt"
+has    "no leaks found: row 05 counts the leaks it checks" 'none of the '"$(leaks_checked)"' recent leaks or malware it checks' "$WORK/zb-none.txt"
 # The editor-extension check is counted and has a row when clean; a folder that can't be read is said.
 lpf "$WORK/zb-none" > "$WORK/zb-none-full.txt"
 has    "a clean run shows the editor-extension check" 'Editor extensions +none of [0-9]+ bad versions or [0-9]+ bad extensions checked the extension folders of VS Code, Cursor, Windsurf, Devin Desktop, VSCodium, Kiro, Antigravity and Positron' "$WORK/zb-none-full.txt"
-has    "and section 5 counts it"                      'RECENT KEY LEAKS +14 checked' "$WORK/zb-none-full.txt"
+has    "and section 5 counts it"                      'RECENT KEY LEAKS +'"$(leaks_checked)"' checked' "$WORK/zb-none-full.txt"
 cp -R "$WORK/zb-none" "$WORK/zb-ext"; mkdir -p "$WORK/zb-ext/.cursor/extensions/some.theme-1.0.0"; chmod 000 "$WORK/zb-ext/.cursor/extensions"
 lpf "$WORK/zb-ext" > "$WORK/zb-ext.txt"; lp "$WORK/zb-ext" > "$WORK/zb-ext-c.txt"
 chmod 755 "$WORK/zb-ext/.cursor/extensions"
@@ -2807,11 +2808,11 @@ hasnot "a project's chat.tools.autoApprove is not an agent set to run without as
 hasnot "a workspace set to false is not listed"       'p/calm/' "$D"
 has    "with the advice"                              'A prompt injection in anything the agent reads can then run commands on this computer\. Turn it off unless the agent runs in a sandbox\.' "$D"
 has    "and the fix"                                  'Turn off run-without-asking in the agents listed in section 1, unless they run in a sandbox\.' "$D"
-has    "Cursor below the fixed version"               '! Cursor 2\.9\.1, update to 3\.1\.2 or later A malicious agent could escape the sandbox\. github\.com/cursor/cursor/security/advisories/GHSA-3p48-7v9f-v5cw An agent could replace the Python of a virtual environment to run commands outside the sandbox\. github\.com/cursor/cursor/security/advisories/GHSA-p9g2-cr55-cw9c' "$D"
-has    "Amazon Q language server: the highest version folder, compared as numbers" '! Amazon Q language server 1\.68\.0, update to 1\.69\.0 or later A link in a workspace can let the agent write files outside it' "$D"
-has    "Claude Code installed with npm"               '! Claude Code 1\.0\.3, update to 2\.1\.260 or later A web page could reach the editor connection\. github\.com/advisories/GHSA-9f65-56v6-gxw7 A plugin repository could install code that bypasses its pinned hash\. github\.com/advisories/GHSA-pq7j-f95f-qfcv' "$D"
-has    "mcp-remote installed and in an MCP config's args" '! mcp-remote 0\.0\.5, 0\.1\.10, update to 0\.1\.16 or later A hostile MCP server could run commands\. github\.com/advisories/GHSA-6xpm-ggf7-wc3p' "$D"
-has    "and that no version fixes a later advisory that covers 0.1.16" 'update to 0\.1\.16 or later A hostile MCP server could run commands\. github\.com/advisories/GHSA-6xpm-ggf7-wc3p No version fixes this yet: a hostile server could open an internal address in your browser\. github\.com/advisories/GHSA-v65w-6crh-cp3h No version fixes this yet: a weak hash, MD5, keeps the saved tokens of each server apart\. github\.com/advisories/GHSA-mvq8-g2rm-4rhm' "$D"
+has    "Cursor below the fixed version"               '! Cursor 2\.9\.1, update to '"$(re "$(fix_for cursor 2.9.1)")"' or later A malicious agent could escape the sandbox\. github\.com/cursor/cursor/security/advisories/GHSA-3p48-7v9f-v5cw An agent could replace the Python of a virtual environment to run commands outside the sandbox\. github\.com/cursor/cursor/security/advisories/GHSA-p9g2-cr55-cw9c An extension installed from outside the marketplace could run code though signature checks were on\. github\.com/cursor/cursor/security/advisories/GHSA-9c7f-cw7v-hw39' "$D"
+has    "Amazon Q language server: the highest version folder, compared as numbers" '! Amazon Q language server 1\.68\.0, update to '"$(re "$(fix_for amazonq 1.68.0)")"' or later A link in a workspace can let the agent write files outside it' "$D"
+has    "Claude Code installed with npm"               '! Claude Code 1\.0\.3, update to '"$(re "$(fix_for claudecode 1.0.3)")"' or later A web page could reach the editor connection\. github\.com/advisories/GHSA-9f65-56v6-gxw7 A plugin repository could install code that bypasses its pinned hash\. github\.com/advisories/GHSA-pq7j-f95f-qfcv' "$D"
+has    "mcp-remote installed and in an MCP config's args" '! mcp-remote 0\.0\.5, 0\.1\.10, update to '"$(re "$(fix_for mcpremote 0.1.10)")"' or later A hostile MCP server could run commands\. github\.com/advisories/GHSA-6xpm-ggf7-wc3p' "$D"
+has    "and that no version fixes a later advisory that covers 0.1.16" 'update to '"$(re "$(fix_for mcpremote 0.1.10)")"' or later A hostile MCP server could run commands\. github\.com/advisories/GHSA-6xpm-ggf7-wc3p No version fixes this yet: a hostile server could open an internal address in your browser\. github\.com/advisories/GHSA-v65w-6crh-cp3h No version fixes this yet: a weak hash, MD5, keeps the saved tokens of each server apart\. github\.com/advisories/GHSA-mvq8-g2rm-4rhm' "$D"
 has    "with the fix"                                 'Update the tools listed in section 1 that have a security fix\.' "$D"
 has    "a link to authorized_keys"                    'Files that link to your SSH logins ✗ ~/code/links/notes\.txt An agent that edits this file adds a login to this computer\. Delete the link\.' "$D"
 has    "with the fix to delete the link"              'Delete the links to ~/\.ssh/authorized_keys listed in section 2\.' "$D"
@@ -3225,24 +3226,33 @@ has    "with a fix to uninstall the extension"      'Uninstall the editor extens
 has    "row 05 says an editor extension to remove"  'Recent leaks +an editor extension to remove, see section 5' "$WORK/dz-os-sum.txt"
 has    "the link does not flag an extension hit"    '&nm=0&py=0&ex=0&wp=0' "$WORK/dz-os.txt"
 # A tool's newest fix is what its row says to update to, with each hole its version has: Cursor between
-# its two fixes, and Claude Code in the range of a sandbox escape, which the newest fix covers too.
+# two of its fixes, and Claude Code in the range of a sandbox escape, which the newest fix covers too.
 rm -rf "$WORK/dz-old"; cp -R "$WORK/clean" "$WORK/dz-old"; mkdir -p "$WORK/dz-old/Applications/Cursor.app/Contents" "$WORK/dz-old/.npm-global/lib/node_modules/@anthropic-ai/claude-code"
 printf '<?xml version="1.0" encoding="UTF-8"?>\n<plist version="1.0">\n<dict>\n\t<key>CFBundleShortVersionString</key>\n\t<string>3.0.5</string>\n</dict>\n</plist>\n' > "$WORK/dz-old/Applications/Cursor.app/Contents/Info.plist"
 printf '{\n  "name": "@anthropic-ai/claude-code",\n  "version": "2.1.100"\n}\n' > "$WORK/dz-old/.npm-global/lib/node_modules/@anthropic-ai/claude-code/package.json"
 dzrun "$WORK/dz-old" | tr -s ' \n' '  ' > "$WORK/dz-old.txt"
-has    "Cursor between two fixes is told the newest" '! Cursor 3\.0\.5, update to 3\.1\.2 or later An agent could replace the Python of a virtual environment to run commands outside the sandbox\. github\.com/cursor/cursor/security/advisories/GHSA-p9g2-cr55-cw9c' "$WORK/dz-old.txt"
-hasnot "and not the hole its version already has the fix for" 'update to 3\.1\.2 or later A malicious agent' "$WORK/dz-old.txt"
-has    "Claude Code in a sandbox escape's range: its hole, the newest fix's, and that fix" '! Claude Code 2\.1\.100, update to 2\.1\.260 or later A malicious repository could run code outside the sandbox\. github\.com/advisories/GHSA-7835-87q9-rgvv A plugin repository could install code that bypasses its pinned hash\. github\.com/advisories/GHSA-pq7j-f95f-qfcv A stored API key could start sessions without the managed settings of an Enterprise or Team organization\. github\.com/anthropics/claude-code/security/advisories/GHSA-gfvf-j8jh-' "$WORK/dz-old.txt"
+has    "Cursor between two fixes is told the newest" '! Cursor 3\.0\.5, update to '"$(re "$(fix_for cursor 3.0.5)")"' or later An agent could replace the Python of a virtual environment to run commands outside the sandbox\. github\.com/cursor/cursor/security/advisories/GHSA-p9g2-cr55-cw9c An extension installed from outside the marketplace could run code though signature checks were on\. github\.com/cursor/cursor/security/advisories/GHSA-9c7f-cw7v-hw39' "$WORK/dz-old.txt"
+hasnot "and not the hole its version already has the fix for" '! Cursor 3\.0\.5, update to [0-9.]+ or later A malicious agent' "$WORK/dz-old.txt"
+has    "Claude Code in a sandbox escape's range: its hole, the newest fix's, and that fix" '! Claude Code 2\.1\.100, update to '"$(re "$(fix_for claudecode 2.1.100)")"' or later A malicious repository could run code outside the sandbox\. github\.com/advisories/GHSA-7835-87q9-rgvv A plugin repository could install code that bypasses its pinned hash\. github\.com/advisories/GHSA-pq7j-f95f-qfcv A stored API key could start sessions without the managed settings of an Enterprise or Team organization\. github\.com/anthropics/claude-code/security/advisories/GHSA-gfvf-j8jh-' "$WORK/dz-old.txt"
+# The other agents installed with npm: Codex below its older advisory's range is told the newest fix, and
+# OpenClaw in the second range of an advisory that names two is told that range's fix.
+rm -rf "$WORK/dz-npm"; cp -R "$WORK/clean" "$WORK/dz-npm"; mkdir -p "$WORK/dz-npm/.npm-global/lib/node_modules/@openai/codex" "$WORK/dz-npm/.npm-global/lib/node_modules/openclaw"
+printf '{\n  "name": "@openai/codex",\n  "version": "0.1.2504301751"\n}\n' > "$WORK/dz-npm/.npm-global/lib/node_modules/@openai/codex/package.json"
+printf '{\n  "name": "openclaw",\n  "version": "2026.11.2"\n}\n' > "$WORK/dz-npm/.npm-global/lib/node_modules/openclaw/package.json"
+dzrun "$WORK/dz-npm" | tr -s ' \n' '  ' > "$WORK/dz-npm.txt"
+has    "Codex below its newest fix's range is told that fix, with its own hole" '! Codex 0\.1\.2504301751, update to '"$(re "$(fix_for codex 0.1.2504301751)")"' or later A malicious repository could run commands through its Codex settings\. github\.com/advisories/GHSA-xrxf-jgv3-qmrm' "$WORK/dz-npm.txt"
+has    "OpenClaw in the second range of one advisory is told that range's fix" '! OpenClaw 2026\.11\.2, update to '"$(re "$(fix_for openclaw 2026.11.2)")"' or later A restricted agent could change settings without approval\. github\.com/openclaw/openclaw/security/advisories/GHSA-pw3x-g8v8-fvj2' "$WORK/dz-npm.txt"
 # Claude Desktop's version is read from Claude.app's Info.plist on macOS, as Cursor's is: a version in both
 # its advisories' ranges is told the newest fix, with each hole; the fixed version and one older than both
 # ranges are not listed.
-for V in 1.4000.0 1.15962.0 1.1.3917; do
+CDFIX=$(newest_fix claudedesktop)
+for V in 1.4000.0 "$CDFIX" 1.1.3917; do
   rm -rf "$WORK/dz-cd$V"; cp -R "$WORK/clean" "$WORK/dz-cd$V"; mkdir -p "$WORK/dz-cd$V/Applications/Claude.app/Contents"
   printf '<?xml version="1.0" encoding="UTF-8"?>\n<plist version="1.0">\n<dict>\n\t<key>CFBundleShortVersionString</key>\n\t<string>%s</string>\n</dict>\n</plist>\n' "$V" > "$WORK/dz-cd$V/Applications/Claude.app/Contents/Info.plist"
   dzrun "$WORK/dz-cd$V" | tr -s ' \n' '  ' > "$WORK/dz-cd$V.txt"
 done
-has    "Claude Desktop in both its advisories' ranges: the newest fix and each hole" '! Claude Desktop 1\.4000\.0, update to 1\.15962\.0 or later A file an agent leaves in a Cowork folder could run commands on the Mac when opened\. github\.com/anthropics/claude-code/security/advisories/GHSA-v234-4jrq-mgg6 An attacker on the network could intercept its remote SSH sessions\. github\.com/anthropics/claude-code/security/advisories/GHSA-3rwf-2g6p-c2f9' "$WORK/dz-cd1.4000.0.txt"
-hasnot "Claude Desktop at that fix is not listed"     '! Claude Desktop' "$WORK/dz-cd1.15962.0.txt"
+has    "Claude Desktop in both its advisories' ranges: the newest fix and each hole" '! Claude Desktop 1\.4000\.0, update to '"$(re "$(fix_for claudedesktop 1.4000.0)")"' or later A file an agent leaves in a Cowork folder could run commands on the Mac when opened\. github\.com/anthropics/claude-code/security/advisories/GHSA-v234-4jrq-mgg6 An attacker on the network could intercept its remote SSH sessions\. github\.com/anthropics/claude-code/security/advisories/GHSA-3rwf-2g6p-c2f9' "$WORK/dz-cd1.4000.0.txt"
+hasnot "Claude Desktop at that fix is not listed"     '! Claude Desktop' "$WORK/dz-cd$CDFIX.txt"
 hasnot "nor one older than both ranges"               '! Claude Desktop' "$WORK/dz-cd1.1.3917.txt"
 # The newest fix covers 2.0.68 and later: 2.1.259 has only its hole. Below 2.0.68 the highest fix of the
 # lines a version falls under is 2.1.179, which that range covers, so the row names 2.1.260 there too.
@@ -3251,8 +3261,8 @@ for V in 2.1.259 2.0.67; do
   printf '{\n  "name": "@anthropic-ai/claude-code",\n  "version": "%s"\n}\n' "$V" > "$WORK/dz-cc$V/.npm-global/lib/node_modules/@anthropic-ai/claude-code/package.json"
   dzrun "$WORK/dz-cc$V" | tr -s ' \n' '  ' > "$WORK/dz-cc$V.txt"
 done
-has    "Claude Code past 2.1.179 is told the newest fix, with its hole" '! Claude Code 2\.1\.259, update to 2\.1\.260 or later A stored API key could start sessions without the managed settings of an Enterprise or Team organization\. github\.com/anthropics/claude-code/security/advisories/GHSA-gfvf-j8jh-' "$WORK/dz-cc2.1.259.txt"
-has    "below the newest fix's range the row still names it, not 2.1.179, which has a hole of its own" '! Claude Code 2\.0\.67, update to 2\.1\.260 or later A plugin repository could install code that bypasses its pinned hash\. github\.com/advisories/GHSA-pq7j-f95f-qfcv' "$WORK/dz-cc2.0.67.txt"
+has    "Claude Code past 2.1.179 is told the newest fix, with its hole" '! Claude Code 2\.1\.259, update to '"$(re "$(fix_for claudecode 2.1.259)")"' or later A stored API key could start sessions without the managed settings of an Enterprise or Team organization\. github\.com/anthropics/claude-code/security/advisories/GHSA-gfvf-j8jh-' "$WORK/dz-cc2.1.259.txt"
+has    "below the newest fix's range the row still names it, not 2.1.179, which has a hole of its own" '! Claude Code 2\.0\.67, update to '"$(re "$(fix_for claudecode 2.0.67)")"' or later A plugin repository could install code that bypasses its pinned hash\. github\.com/advisories/GHSA-pq7j-f95f-qfcv' "$WORK/dz-cc2.0.67.txt"
 hasnot "and it does not show the newest fix's hole, which that version does not have" 'A stored API key could start sessions' "$WORK/dz-cc2.0.67.txt"
 # GHSA-5xjx-9qx6-jcrv, below 2.1.251: the Edit tool race its advisory describes on macOS. On a Mac, 2.1.250 has
 # that hole beside the newest fix's; 2.1.251 does not; on Linux it is not listed.
@@ -3262,8 +3272,8 @@ for V in 2.1.250 2.1.251; do
   dzrun "$WORK/dz-cc$V" PATH="$WORK/macbin2:$WORK/dzbin:/usr/bin:/bin" | tr -s ' \n' '  ' > "$WORK/dz-cc$V-mac.txt"
 done
 dzrun "$WORK/dz-cc2.1.250" PATH="$WORK/linbin:$WORK/dzbin:/usr/bin:/bin" | tr -s ' \n' '  ' > "$WORK/dz-cc2.1.250-linux.txt"
-has    "on a Mac, Claude Code below 2.1.251 shows the Edit tool race" '! Claude Code 2\.1\.250, update to 2\.1\.260 or later A stored API key could start sessions without the managed settings of an Enterprise or Team organization\. github\.com/anthropics/claude-code/security/advisories/GHSA-gfvf-j8jh-[a-z0-9]+ Code a malicious repository runs in its sandbox could make it write files outside the workspace\. github\.com/anthropics/claude-code/security/advisories/GHSA-5xjx-9qx6-jcrv' "$WORK/dz-cc2.1.250-mac.txt"
-has    "2.1.251, its fix, shows only the newest fix's hole" '! Claude Code 2\.1\.251, update to 2\.1\.260 or later A stored API key' "$WORK/dz-cc2.1.251-mac.txt"
+has    "on a Mac, Claude Code below 2.1.251 shows the Edit tool race" '! Claude Code 2\.1\.250, update to '"$(re "$(fix_for claudecode 2.1.250)")"' or later A stored API key could start sessions without the managed settings of an Enterprise or Team organization\. github\.com/anthropics/claude-code/security/advisories/GHSA-gfvf-j8jh-[a-z0-9]+ Code a malicious repository runs in its sandbox could make it write files outside the workspace\. github\.com/anthropics/claude-code/security/advisories/GHSA-5xjx-9qx6-jcrv' "$WORK/dz-cc2.1.250-mac.txt"
+has    "2.1.251, its fix, shows only the newest fix's hole" '! Claude Code 2\.1\.251, update to '"$(re "$(fix_for claudecode 2.1.251)")"' or later A stored API key' "$WORK/dz-cc2.1.251-mac.txt"
 hasnot "and not the Edit tool race"                    'write files outside the workspace' "$WORK/dz-cc2.1.251-mac.txt"
 hasnot "on Linux the Edit tool race is not listed"     'write files outside the workspace' "$WORK/dz-cc2.1.250-linux.txt"
 mkdir -p "$WORK/dz-os/.cursor/extensions/littensy-studio.magical-icons-1.0.61"
@@ -3336,8 +3346,8 @@ printf '{"name":"@anthropic-ai/claude-code","version":"2.0.0"}\n' > "$WORK/ccl/.
 printf '{"name":"@anthropic-ai/claude-code","version":"1.0.3"}\n' > "$WORK/ccl/cfg/local/node_modules/@anthropic-ai/claude-code/package.json"
 HOME="$WORK/ccl" PATH=/usr/bin:/bin bash "$SCRIPT" --offline 2>&1 | tr -s ' \n' '  ' > "$WORK/ccl.txt"
 HOME="$WORK/ccl" CLAUDE_CONFIG_DIR="$WORK/ccl/cfg" PATH=/usr/bin:/bin bash "$SCRIPT" --offline 2>&1 | tr -s ' \n' '  ' > "$WORK/ccl-cfg.txt"
-has    "Claude Code's npm local install in ~/.claude/local is read" '! Claude Code 2\.0\.0, update to 2\.1\.260 or later' "$WORK/ccl.txt"
-has    "and the one in CLAUDE_CONFIG_DIR's local folder when that is set" '! Claude Code 1\.0\.3, update to 2\.1\.260 or later' "$WORK/ccl-cfg.txt"
+has    "Claude Code's npm local install in ~/.claude/local is read" '! Claude Code 2\.0\.0, update to '"$(re "$(fix_for claudecode 2.0.0)")"' or later' "$WORK/ccl.txt"
+has    "and the one in CLAUDE_CONFIG_DIR's local folder when that is set" '! Claude Code 1\.0\.3, update to '"$(re "$(fix_for claudecode 1.0.3)")"' or later' "$WORK/ccl-cfg.txt"
 hasnot "the old chat.tools.autoApprove in user settings is not reported: VS Code 1.104 and later ignore it" 'Code/User/settings\.json' "$D"
 hasnot "a project's chat.tools.global.autoApprove is not reported: VS Code reads it from user settings only" 'p/global/' "$D"
 # A link to an authorized_keys that does not exist yet still counts: an agent writing through it
@@ -3940,7 +3950,7 @@ mu() { env HOME="$1" TMPDIR="$1/tmp" PATH=/usr/bin:/bin ${3:+GIRD_CHECK_COMPACT=
 mu "$WORK/mu-home" "$WORK/mu.txt"
 has    "made-up platform: its row and advice"         'Madeplat +CLI found Madeplat asked customers to rotate stored secrets\.' "$WORK/mu.txt"
 has    "made-up platform: named in the shared fix"    'If you used .*Made Platform, rotate the keys stored there' "$WORK/mu.txt"
-has    "made-up platform: section 5 counts its row"   'RECENT KEY LEAKS +16 checked' "$WORK/mu.txt"
+has    "made-up platform: section 5 counts its row"   'RECENT KEY LEAKS +'"$(($(leaks_checked) + 2))"' checked' "$WORK/mu.txt"
 has    "made-up startup file and its note"            '~/\.config/madeworm/boot\.cjs starts the Made worm at login' "$WORK/mu.txt"
 has    "a new gh-token-monitor file is a waiting wiper" 'a wiper is waiting ~/\.config/gh-token-monitor-made ' "$WORK/mu.txt"
 has    "made-up npm incident: its sourced line"       'Made npm worm, October 2026: a made-up npm worm for the tests\. example\.com' "$WORK/mu.txt"
@@ -3965,7 +3975,7 @@ has    "and row 05 names it"                          'signs of the Madepkg malw
 rm -rf "$WORK/mu-plat"; cp -R "$WORK/clean" "$WORK/mu-plat"; rm -rf "$WORK/mu-plat/.config/opencode" "$WORK/mu-plat/.local/share/opencode" "$WORK/mu-plat/.railway"
 mu "$WORK/mu-plat" "$WORK/mu-none.txt" compact
 # The summary row is cut at 80 columns, so only its start is checked.
-has    "a clean home: row 05 counts the made-up ones" 'none of the 16 recent leaks or malware it checks' "$WORK/mu-none.txt"
+has    "a clean home: row 05 counts the made-up ones" 'none of the '"$(($(leaks_checked) + 2))"' recent leaks or malware it checks' "$WORK/mu-none.txt"
 mkdir -p "$WORK/mu-plat/.config/madeplat"
 mu "$WORK/mu-plat" "$WORK/mu-plat.txt" compact
 has    "a made-up platform alone gives its summary"   'Madeplat CLI found: rotate secrets stored there' "$WORK/mu-plat.txt"

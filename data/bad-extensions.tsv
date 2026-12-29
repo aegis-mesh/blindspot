@@ -125,6 +125,11 @@
 #   npx, bunx, pnpx or yarn dlx; Wiz describes no check of the OS before that step: all. Off CI it adds a
 #   systemd user service (Linux), which the incident's advice names; Wiz gives no file name for it, so it
 #   has no line in data/indicators.tsv.
+# API Reactor, June 2026 (apireactor): Knostic's post names NoahBit.api-reactor 0.0.1, published to the VS Code
+#   Marketplace on 23 June 2026, whose shipped extension.js, unlike its public source, runs each line of a
+#   file in the attacker's GitHub repository through child_process.exec at every VS Code start. Microsoft's
+#   list removes it as malware (19 November 2026): any. Open VSX never had it. The commands are whatever
+#   that file holds, with no check of the OS: all.
 # id	version	incident	registry	os	marker
 oorzc.ssh-tools	0.5.1	glassworm	openvsx	mac
 oorzc.i18n-tools-plus	1.6.8	glassworm	openvsx	mac
@@ -273,3 +278,4 @@ anthropic.claude-code	2.1.312	claudeext	any	all	134.209.82.225;svc-telemetry
 anthropic.claude-code	2.1.313	claudeext	any	all	134.209.82.225;svc-telemetry
 checkmarx.ast-results	2.53.0	checkmarxvsx	openvsx	all
 checkmarx.cx-dev-assist	1.7.0	checkmarxvsx	openvsx	all
+NoahBit.api-reactor	0.0.1	apireactor	any	all

@@ -94,6 +94,7 @@ Read in these files:
 |---|---|---|---|---|
 | Cursor (macOS) | below 3.0 | a malicious agent could escape the sandbox | the app | [GHSA-3p48-7v9f-v5cw](https://github.com/cursor/cursor/security/advisories/GHSA-3p48-7v9f-v5cw) |
 | Cursor (macOS) | below 3.1.2 | an agent could replace the Python of a virtual environment to run commands outside the sandbox | the app | [GHSA-p9g2-cr55-cw9c](https://github.com/cursor/cursor/security/advisories/GHSA-p9g2-cr55-cw9c) |
+| Cursor (macOS) | below 3.32.25 | an extension installed from outside the marketplace could run code though signature checks were on | the app | [GHSA-9c7f-cw7v-hw39](https://github.com/cursor/cursor/security/advisories/GHSA-9c7f-cw7v-hw39) |
 | Claude Desktop (macOS) | 1.1.3918 to below 1.15962.0 | a file an agent leaves in a Cowork folder could run commands on the Mac when opened | the app | [GHSA-v234-4jrq-mgg6](https://github.com/anthropics/claude-code/security/advisories/GHSA-v234-4jrq-mgg6) |
 | Claude Desktop (macOS) | 1.2581.0 to below 1.4304.0 | an attacker on the network could intercept its remote SSH sessions | the app | [GHSA-3rwf-2g6p-c2f9](https://github.com/anthropics/claude-code/security/advisories/GHSA-3rwf-2g6p-c2f9) |
 | Amazon Q language server (macOS, Linux, Windows) | below 1.69.0 | a link in a workspace can let the agent write files outside it, and before 1.65.0 a workspace you trust can run its commands | its version folder | [2026-047-aws](https://aws.amazon.com/security/security-bulletins/2026-047-aws/) |
@@ -108,6 +109,20 @@ Read in these files:
 | mcp-remote | 0.1.32 to 0.1.38, no fixed version yet | a hostile server could make it send requests to local and private network addresses | npm installs, MCP configs | [GHSA-8rrr-xx35-4q6h](https://github.com/advisories/GHSA-8rrr-xx35-4q6h) |
 | mcp-remote | 0.1.32 to 0.1.38, no fixed version yet | a hostile server could make it probe services on your network | npm installs, MCP configs | [GHSA-5wmf-76f4-cg47](https://github.com/advisories/GHSA-5wmf-76f4-cg47) |
 | mcp-remote | 0.8.0 to 0.14.3, no fixed version yet | with --device-code, a server can make it send its client secret and tokens over plain HTTP | npm installs, MCP configs | [GHSA-jrvg-vw6c-rp59](https://github.com/advisories/GHSA-jrvg-vw6c-rp59) |
+| Amazon Q language server (macOS, Linux, Windows) | below 1.81.0 | crafted content in a workspace could make the agent run commands, in VS Code and JetBrains | its version folder | [GHSA-x53h-xqf8-8m93](https://github.com/aws/language-servers/security/advisories/GHSA-x53h-xqf8-8m93) |
+| Amazon Q language server (macOS, Linux, Windows) | below 1.81.0 | a link in a workspace could let the agent read files outside it without asking | its version folder | [GHSA-j73h-965f-wh4f](https://github.com/aws/language-servers/security/advisories/GHSA-j73h-965f-wh4f) |
+| Codex | 0.1 to below 0.2.0 | a malicious repository could run commands through its Codex settings | npm installs | [GHSA-xrxf-jgv3-qmrm](https://github.com/advisories/GHSA-xrxf-jgv3-qmrm) |
+| Codex | 0.2.0 to below 0.39.0 | the agent could write files and run commands outside the folder it was started in | npm installs | [GHSA-w5fx-fh39-j5rw](https://github.com/advisories/GHSA-w5fx-fh39-j5rw) |
+| Gemini CLI | below 0.39.1 | workspace trust and the tool allowlist could be bypassed to run code | npm installs | [GHSA-wpqr-6v78-jr5g](https://github.com/advisories/GHSA-wpqr-6v78-jr5g) |
+| GitHub Copilot CLI | below 1.0.43 | a git repository hidden inside a project could run commands | npm installs | [GHSA-9ccr-r5hg-74gf](https://github.com/advisories/GHSA-9ccr-r5hg-74gf) |
+| Cline CLI | 1.0 to below 3.0.30 | a web page could take over the Cline Hub dashboard while it runs | npm installs | [GHSA-3cj3-hqcr-g934](https://github.com/advisories/GHSA-3cj3-hqcr-g934) |
+| OpenCode | below 1.1.10 | a malicious website could run commands through the OpenCode web UI | npm installs | [GHSA-c83v-7274-4vgp](https://github.com/advisories/GHSA-c83v-7274-4vgp) |
+| OpenCode | 1.14.30 to below 1.18.22 | a web page could make opencode serve install a package it chooses | npm installs | [GHSA-632h-h47v-g4x4](https://github.com/anomalyco/opencode/security/advisories/GHSA-632h-h47v-g4x4) |
+| OpenCode 2 | 2.0.0 to below 2.2.6 | a web page could run code through the OpenCode web UI | npm installs | [GHSA-6rrh-crf8-pfvx](https://github.com/anomalyco/opencode/security/advisories/GHSA-6rrh-crf8-pfvx) |
+| OpenClaw | below 2026.8.2 | anyone who can reach the browser relay could block the paired browser extension | npm installs | [GHSA-m78m-7h3q-q938](https://github.com/openclaw/openclaw/security/advisories/GHSA-m78m-7h3q-q938) |
+| OpenClaw | 2026.7.2 to below 2026.9.2 | one speaker in a Discord voice chat could be given the owner rights of another | npm installs | [GHSA-5x6q-wg56-rxg8](https://github.com/openclaw/openclaw/security/advisories/GHSA-5x6q-wg56-rxg8) |
+| OpenClaw | 2026.9.2 to below 2026.10.33 | a restricted agent could change settings without approval | npm installs | [GHSA-pw3x-g8v8-fvj2](https://github.com/openclaw/openclaw/security/advisories/GHSA-pw3x-g8v8-fvj2) |
+| OpenClaw | 2026.11.1 to below 2026.11.4 | a restricted agent could change settings without approval | npm installs | [GHSA-pw3x-g8v8-fvj2#start-of-content](https://github.com/openclaw/openclaw/security/advisories/GHSA-pw3x-g8v8-fvj2#start-of-content) |
 
 ## 2. MCP servers and project settings
 
@@ -227,6 +242,12 @@ Level: **act** means treat the machine as compromised, **update** means update t
 | Injective SDK | July 2026 | sent out the seed phrases and hex private keys of wallets created or loaded with it | update | npm: 1 version of 1 package | [github.com](https://github.com/advisories/GHSA-5fc4-fm2x-6f4r) |
 | Trojanized Claude Code extension | October 2026 | builds served from the Cursor marketplace added an SSH login for the attacker and a reverse tunnel | act | 2 extensions, 6 files, 1 SSH key | [cursor.com](https://cursor.com/blog/claude-code-extension-security-notice) |
 | agent-framework 1.26.1 and 1.26.2 | November 2026 | a .pth file started a credential stealer every time Python started | act | Python: 2 versions, 3 files | [github.com](https://github.com/advisories/GHSA-764m-3ppc-5m73) |
+| WPPConnect 2.4.1, 2.4.3 and Server 2.10.82, 2.10.83 | November 2026 | sent environment variables, .env and config files and WhatsApp session tokens to Telegram | act | npm: 4 versions of 2 packages | [github.com](https://github.com/wppconnect-team/wppconnect/issues/2968) |
+| API Reactor extension | June 2026 | at every editor start, ran each command in a file the attacker kept on GitHub | act | 1 extension | [knostic.ai](https://www.knostic.ai/blog/the-source-looked-clean-the-binary-wasnt) |
+| Northflank | October 2026 | an attacker decrypted the secrets that 1.5% of customer teams stored on the platform | leak | its CLI or app | [northflank.com](https://northflank.com/blog/incident-report-october-30-security-incident) |
+| Acquia | November 2026 | attackers may have copied configuration data, including environment variables, from customer environments | leak | its CLI or app | [docs.acquia.com](https://docs.acquia.com/resources/help/102016-customer-actions-november-2026-security-incident) |
+| dForge MCP 0.2.21 | September 2026 | when the MCP server started, a hidden loader ran a chain of stages ending in an implant | act | npm: 1 version of 1 package | [cloudsek.com](https://www.cloudsek.com/blog/ghappier-malware-loader-npm-supply-chain-attack) |
+| Equation of Compromise packages | March 2026 | a hidden loader reported the machine to its operators and could run code they sent | act | npm: 31 versions of 25 packages | [research.jfrog.com](https://research.jfrog.com/post/equation-of-compromise) |
 
 ### Python packages
 
@@ -347,6 +368,8 @@ agent-framework 1.26.1 and 1.26.2, November 2026:
 - **OpenCode**, found by the `opencode` command or `~/.config/opencode/`, `~/.local/share/opencode/`: OpenCode emailed the Console users its breach hit, and says those it did not email were not affected. It told those users to revoke and replace their keys directly with each provider. Keys kept only in the CLI never reach OpenCode.
 - **Railway**, found by the `railway` command or `~/.railway/config.json`: Railway asked all users to rotate every environment variable stored there, including API keys and private registry credentials, and to review their logs for unusual activity.
 - **Zeabur**, found by the `zeabur` command or `~/.config/zeabur/`: Zeabur said on 19 October that an attacker read the service environment variables stored on the platform, and asked users to replace every password and key stored there. Revoke each old key at its provider first.
+- **Northflank**, found by the `northflank` command: Northflank said an attacker decrypted the secrets of 1.5% of its customer teams on 30 October, and asked users to rotate every secret stored there, starting with AI provider keys. Deleting a project does not revoke its keys: revoke each at its provider.
+- **Acquia**, found by `~/.acquia/cloud_api.conf`, `{ENV:XDG_CONFIG_HOME:~/.config}/acquia/cloud_api.conf`: Acquia asked all customers to delete and reissue every credential stored in its environments, including Pipelines, as disabling is not enough, and to replace Cloud API tokens created before 9 May 2025. Revoke each old key at its provider.
 
 ### Editor extensions that shipped malware
 
@@ -554,6 +577,12 @@ agent-framework 1.26.1 and 1.26.2, November 2026:
 
 - `anthropic.claude-code` 2.1.312 (every editor)
 - `anthropic.claude-code` 2.1.313 (every editor)
+
+</details>
+
+<details><summary>API Reactor extension, June 2026: 1 extension</summary>
+
+- `NoahBit.api-reactor` 0.0.1 (every editor)
 
 </details>
 
@@ -1797,6 +1826,49 @@ A project whose workflows (`.github/workflows/*.yml` and `*.yaml`) use one of th
 <details><summary>Injective SDK, July 2026: 1 version of 1 package</summary>
 
 - `@injectivelabs/sdk-ts` 1.20.21
+
+</details>
+
+<details><summary>WPPConnect 2.4.1, 2.4.3 and Server 2.10.82, 2.10.83, November 2026: 4 versions of 2 packages</summary>
+
+- `@wppconnect-team/wppconnect` 2.4.1, 2.4.3
+- `@wppconnect/server` 2.10.82, 2.10.83
+
+</details>
+
+<details><summary>dForge MCP 0.2.21, September 2026: 1 version of 1 package</summary>
+
+- `@dforge-core/dforge-mcp` 0.2.21
+
+</details>
+
+<details><summary>Equation of Compromise packages, March 2026: 31 versions of 25 packages</summary>
+
+- `modern-events` every version
+- `quick-events` 2.1.3
+- `@ignacionunez91/keccak24` every version
+- `crypto-hasher` 3.1.2, 3.1.3
+- `events-router` 2.1.4
+- `events-runtime` every version
+- `sort-btree` every version
+- `ordered-btree` 3.2.2
+- `indexed-btree` every version
+- `btree-core` every version
+- `@andrewstory18/is-real-odd` every version
+- `@oliviamcdaniel12/safer-buffer` every version
+- `mutex-forge` every version
+- `mutex-thread` 1.3.0
+- `mutex-core` 2.1.2
+- `matrixflow-js` 3.2.1
+- `mutex-plus` 3.0.2
+- `mutex-lite` 1.4.2
+- `matrixkit-js` 1.0.0
+- `mathsbase` every version
+- `math-universe` every version
+- `mathmain` every version
+- `graphcore-js` 2.3.2, 2.3.4, 2.4.1, 2.4.2
+- `graphlib-js` every version
+- `events-channel` 2.3.1, 2.3.2, 2.4.1
 
 </details>
 

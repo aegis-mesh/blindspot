@@ -7,9 +7,11 @@
 # APPDATA is the folder VS Code's user settings live under (Application Support, ~/.config or
 # AppData/Roaming).
 #
+# Run from the repository root:
 #   bash tests/make-dossier.sh HOME APPDATA hit|calm|miss
 set -e
 F=$1; AD=$2; MODE=$3
+. "$(dirname "$0")/data-values.sh"
 L=aws/toolkits/language-servers/AmazonQ
 mkdir -p "$F/.claude" "$F/.codex" "$AD/Code/User" "$F/p/yolo/.vscode" "$F/p/calm/.vscode" "$F/Applications/Cursor.app/Contents" \
   "$F/.npm-global/lib/node_modules/@anthropic-ai/claude-code" "$F/.npm-global/lib/node_modules/mcp-remote" "$F/.ssh" "$F/code/links"
@@ -27,9 +29,10 @@ if [ "$MODE" = miss ]; then
   printf '{"chat.tools.autoApproveEdits": true, "chat.tools.global.autoApprove": "true"}\n' > "$F/p/calm/.vscode/settings.json"
   # The current setting in a project: VS Code reads it from the user settings only.
   mkdir -p "$F/p/global/.vscode"; printf '{"chat.tools.global.autoApprove": true}\n' > "$F/p/global/.vscode/settings.json"
-  plist 3.1.2
-  mkdir -p "$F/Library/Caches/$L/1.69.0" "$F/Library/Caches/$L/1.10.0" "$F/.cache/$L/1.69.0" "$F/.cache/$L/1.10.0"
-  pkg "$F/.npm-global/lib/node_modules/@anthropic-ai/claude-code" @anthropic-ai/claude-code 2.1.260
+  plist "$(newest_fix cursor)"
+  Q=$(newest_fix amazonq)
+  mkdir -p "$F/Library/Caches/$L/$Q" "$F/Library/Caches/$L/1.10.0" "$F/.cache/$L/$Q" "$F/.cache/$L/1.10.0"
+  pkg "$F/.npm-global/lib/node_modules/@anthropic-ai/claude-code" @anthropic-ai/claude-code "$(newest_fix claudecode)"
   pkg "$F/.npm-global/lib/node_modules/mcp-remote" mcp-remote 0.1.16-beta.1
   mkdir -p "$F/.npm/_npx/a1/node_modules/mcp-remote"; pkg "$F/.npm/_npx/a1/node_modules/mcp-remote" mcp-remote 0.0.4
   mkdir -p "$F/code/mr"
