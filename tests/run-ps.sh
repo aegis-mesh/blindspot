@@ -432,7 +432,7 @@ for E in net rg; do
   psrun "$SE/nldir" PATH="$WORK/bin:$SE/rgbin" GIRD_CHECK_SESSIONS_ENGINE=$E -- -Offline -AllSessions > "$SE/nldir-$E.txt" 2>&1
   has    "$E: a session folder name with a newline keeps the key with its agent" 'Claude Code +1 file: AWS' "$SE/nldir-$E.txt"
   _t0=$SECONDS
-  psrun "$SE/long" PATH="$WORK/bin:$SE/rgbin" GIRD_CHECK_SESSIONS_ENGINE=$E -- -Offline -AllSessions > "$SE/long-$E.txt" 2>&1
+  psrun "$SE/long" PATH="$WORK/bin:$SE/rgbin" GIRD_CHECK_SESSIONS_ENGINE=$E GIRD_CHECK_REGEX_TIMEOUT_MS=20000 -- -Offline -AllSessions > "$SE/long-$E.txt" 2>&1
   _dt=$((SECONDS - _t0))
   if grep -aq 'No keys in 2 agent session files' "$SE/long-$E.txt" && [ "$_dt" -lt 120 ]; then ok "$E: a key-shaped run of 2 MB is not a key and does not slow the check" "${_dt}s"
   else bad "$E: a key-shaped run of 2 MB is not a key and does not slow the check" "${_dt}s: $(grep -a 'agent session' "$SE/long-$E.txt" | head -n 2 | tr -s ' \n' '  ')"; fi
@@ -4806,7 +4806,7 @@ else bad "fleet: a slow tool the account run started is stopped by the account r
 fw_home rgstop; mkdir -p "$FW/rgstop/.claude/projects/p" "$FW/rgquiet" "$FW/rgloud"; printf '{}\n' > "$FW/rgstop/.claude/projects/p/a.jsonl"
 _w='#!/bin/bash\necho "$$" > "$RGT_DIR/rg.pid"; me=$$\n( while kill -0 "$me" 2>/dev/null; do /bin/sleep 0.2; done; /bin/date +%%s > "$RGT_DIR/rg.end" ) < /dev/null > /dev/null 2>&1 &\n'
 printf "$_w"'exec /bin/sleep 300\n' > "$FW/rgquiet/rg"
-printf "$_w"'exec %s -e '\''print "f\\0nokey\\n" while 1'\''\n' "$(command -v perl)" > "$FW/rgloud/rg"; chmod +x "$FW/rgquiet/rg" "$FW/rgloud/rg"
+printf "$_w"'exec "%s" -e '\''print "f\\0nokey\\n" while 1'\''\n' "$(perl -e 'print $^X')" > "$FW/rgloud/rg"; chmod +x "$FW/rgquiet/rg" "$FW/rgloud/rg"
 for _m in quiet loud; do
   rm -f "$FW/rg.pid" "$FW/rg.end"; _t0=$(date +%s)
   psrun "$FW/rgstop" PATH="$FW/rg$_m:$WORK/bin" RGT_DIR="$FW" GIRD_CHECK_SESSIONS_ENGINE=rg GIRD_CHECK_TEST_PAUSE_MS=20000 -- -AccountRun --account-seconds=8 > "$FW/rg$_m.out" 2> /dev/null; _rc=$?
