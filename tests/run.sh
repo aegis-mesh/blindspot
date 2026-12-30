@@ -6456,12 +6456,12 @@ sed "s/^FL_PACKED_SHA='[0-9a-f]*'/FL_PACKED_SHA='$(printf '0%.0s' $(seq 64))'/" 
 cp "$OF/bld/keep.sh" "$ONEB"; of_gen bld --check; _r3=$(cat "$OF/bld.rc")
 if [ "$_r1" = 1 ] && [ "$_g1" = 0 ] && [ "$_r2" = 1 ] && [ "$_g2" = 0 ] && [ "$_r3" = 3 ]; then ok "fleet one file: a hand-edited copy or SHA-256 fails tools/gen.sh --check"
 else bad "fleet one file: a hand-edited copy or SHA-256 fails tools/gen.sh --check" "exits $_r1 $_r2, unedited $_r3"; fi
-# Size: a warning from 800,000 bytes, a failure at 1,000,000, from comment lines added to a copy's gird-fleet.sh.
+# Size: a warning from 800,000 bytes (the real file too, once it is that big), a failure at 1,000,000, from comment lines added to a copy's gird-fleet.sh.
 of_pad() { python3 -c "import sys; p = sys.argv[1]; l = open(p).read().split('\n', 1); n = int(sys.argv[2]) - int(sys.argv[3]); open(p, 'w').write(l[0] + '\n' + ('# ' + 'x' * 97 + '\n') * (n // 100) + l[1])" "$OF/$1/gird-fleet.sh" "$2" "$_osz"; }
 of_repo pad8; of_pad pad8 850000; of_gen pad8; _s8=$(wc -c < "$OF/pad8/blindspot-fleet.sh" 2>/dev/null | tr -d ' ')
 of_repo pad10; of_pad pad10 1010000; of_gen pad10
 if [ "$(cat "$OF/pad8.rc")" = 3 ] && grep -qx "warning: blindspot-fleet.sh is $_s8 bytes, past 80% of the 1,000,000 Intune for macOS takes" "$OF/pad8.log" \
-  && ! grep -q 'past 80%' "$OF/bld.log" && [ "$(cat "$OF/pad10.rc")" = 1 ] && grep -q '^blindspot-fleet.sh is [0-9]* bytes: Intune for macOS takes a script of under 1 MB (1,000,000 bytes)$' "$OF/pad10.log" && [ ! -e "$OF/pad10/blindspot-fleet.sh" ]; then
+  && [ "$(grep -c '^warning: blindspot-fleet.sh is .* past 80%' "$OF/bld.log")" = "$([ "$_osz" -ge 800000 ] && echo 1 || echo 0)" ] && [ "$(cat "$OF/pad10.rc")" = 1 ] && grep -q '^blindspot-fleet.sh is [0-9]* bytes: Intune for macOS takes a script of under 1 MB (1,000,000 bytes)$' "$OF/pad10.log" && [ ! -e "$OF/pad10/blindspot-fleet.sh" ]; then
   ok "fleet one file: tools/gen.sh warns from 800,000 bytes and fails at 1,000,000"
 else bad "fleet one file: tools/gen.sh warns from 800,000 bytes and fails at 1,000,000" "$_s8: exit $(cat "$OF/pad8.rc") $(head -n 1 "$OF/pad8.log"); exit $(cat "$OF/pad10.rc") $(head -n 1 "$OF/pad10.log")"; fi
 of_repo nest; python3 -c "import sys; p = sys.argv[1]; s = open(p).read(); s = s.replace('# <<< game\n', '# >>> inner\n# <<< inner\n# <<< game\n', 1); open(p, 'w').write(s)" "$OF/nest/gird-check.sh"; of_gen nest
