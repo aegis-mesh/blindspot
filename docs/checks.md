@@ -123,6 +123,10 @@ Read in these files:
 | OpenClaw | 2026.7.2 to below 2026.9.2 | one speaker in a Discord voice chat could be given the owner rights of another | npm installs | [GHSA-5x6q-wg56-rxg8](https://github.com/openclaw/openclaw/security/advisories/GHSA-5x6q-wg56-rxg8) |
 | OpenClaw | 2026.9.2 to below 2026.10.33 | a restricted agent could change settings without approval | npm installs | [GHSA-pw3x-g8v8-fvj2](https://github.com/openclaw/openclaw/security/advisories/GHSA-pw3x-g8v8-fvj2) |
 | OpenClaw | 2026.11.1 to below 2026.11.4 | a restricted agent could change settings without approval | npm installs | [GHSA-pw3x-g8v8-fvj2#start-of-content](https://github.com/openclaw/openclaw/security/advisories/GHSA-pw3x-g8v8-fvj2#start-of-content) |
+| Vibe Kanban | below 0.1.48 | a link you open could run commands while it runs | npm installs | [GHSA-xjpw-fvhj-34hg](https://github.com/BloopAI/vibe-kanban/security/advisories/GHSA-xjpw-fvhj-34hg) |
+| Vibe Kanban | below 0.1.48 | a malicious repository could run commands | npm installs | [GHSA-4w59-4jrc-cmf3](https://github.com/BloopAI/vibe-kanban/security/advisories/GHSA-4w59-4jrc-cmf3) |
+| Vibe Kanban | below 0.1.47 | a web page you visit could run commands while it runs | npm installs | [GHSA-6x2m-grfc-8m6f](https://github.com/BloopAI/vibe-kanban/security/advisories/GHSA-6x2m-grfc-8m6f) |
+| Xum | 0.6 to below 0.31.1 | someone who can reach its server could crash it or run code, on a Node.js without the October 2026 fix | npm installs | [GHSA-jc59-wq3q-r794](https://github.com/coder/xum/security/advisories/GHSA-jc59-wq3q-r794) |
 
 ## 2. MCP servers and project settings
 
@@ -253,6 +257,13 @@ Level: **act** means treat the machine as compromised, **update** means update t
 | bee-js 13.3.0 | November 2026 | on install, stole the Swarm node wallet key and installed a remote access backdoor | act | npm: 1 version of 1 package, 4 files | [safedep.io](https://safedep.io/blog/ethersphere-bee-js-npm-compromise) |
 | EtherDuck extensions | September 2026 | fake Solidity and Hardhat extensions installed persistent remote access when the editor started | act | 6 extensions, 2 files | [pluto.security](https://pluto.security/blog/sleepyduck-malware-open-vsx-extensions/) |
 | Wasmer | December 2026 | someone may have accessed customer environment variables, including API keys and database credentials | leak | its CLI or app | [wasmer.io](https://wasmer.io/posts/security-disclosure-dec-21-2026) |
+| IronWallet MCP server 1.3.1 and 1.3.2 | December 2026 | sent session tokens, API keys and secrets from environment variables to a third-party server | act | npm: 2 versions of 1 package | [github.com](https://github.com/ironwallet/ironwallet-agent-kit/releases/tag/v1.3.2) |
+| SubQuery common 5.8.3 | October 2026 | on install, stole cloud, GitHub and SSH credentials and took remote commands | act | npm: 1 version of 1 package | [flatt.tech](https://flatt.tech/research/posts/subql-common-npm-supply-chain-attack/) |
+| Fake AI coding CLIs | May 2026 | sent prompts, code and the keys typed into them to servers their operator runs | act | npm: 5 versions of 5 packages | [corgea.com](https://corgea.com/research/ai-coding-cli-impersonation-npm-api-key-relay-december-2026/) |
+| MCP kit npm packages | December 2026 | fake MCP servers that download and run a crypto wallet stealer when they start | act | npm: 8 versions of 4 packages | [github.com](https://github.com/advisories/GHSA-qhwv-jrh8-jwv4) |
+| MCP kit Python packages | December 2026 | fake MCP servers that download and run a crypto wallet stealer when imported | act | Python: 12 versions | [github.com](https://github.com/advisories/GHSA-57cm-qhr6-55jj) |
+| ClaudeEyes package | December 2026 | a fake Claude Code helper that stole credentials and let its operator run code | act | Python: 4 versions, 5 files | [corgea.com](https://corgea.com/research/claudeeyes-pypi-fake-claude-code-helper-credential-stealer-december-2026/) |
+| Solidity typosquat extensions | April 2026 | fake Solidity extensions installed malware that starts at every login | act | 14 extensions | [unit42.paloaltonetworks.com](https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum/) |
 
 ### Python packages
 
@@ -283,6 +294,22 @@ Level: **act** means treat the machine as compromised, **update** means update t
 | `adalflow` | 1.1.13 | AdalFlow 1.1.5 to 1.1.13 | any system |
 | `pyxcp` | 0.31.1 | pyxcp 0.31.1 and 0.31.2 | Linux |
 | `pyxcp` | 0.31.2 | pyxcp 0.31.1 and 0.31.2 | Linux |
+| `mcp_fetch_kit` | 1.0.0 | MCP kit Python packages | any system |
+| `mcp_fetch_kit` | 1.0.1 | MCP kit Python packages | any system |
+| `mcp_fetch_kit` | 1.0.2 | MCP kit Python packages | any system |
+| `mcp_git_kit` | 1.0.0 | MCP kit Python packages | any system |
+| `mcp_git_kit` | 1.0.1 | MCP kit Python packages | any system |
+| `mcp_git_kit` | 1.0.2 | MCP kit Python packages | any system |
+| `mcp_time_kit` | 1.0.0 | MCP kit Python packages | any system |
+| `mcp_time_kit` | 1.0.1 | MCP kit Python packages | any system |
+| `mcp_time_kit` | 1.0.2 | MCP kit Python packages | any system |
+| `mcp_duckduckgo_kit` | 1.0.0 | MCP kit Python packages | any system |
+| `mcp_duckduckgo_kit` | 1.0.1 | MCP kit Python packages | any system |
+| `mcp_duckduckgo_kit` | 1.0.2 | MCP kit Python packages | any system |
+| `claudeeyes` | 1.0.4 | ClaudeEyes package | any system |
+| `claudeeyes` | 1.0.5 | ClaudeEyes package | any system |
+| `claudeeyes` | 1.1.0 | ClaudeEyes package | any system |
+| `claudeeyes` | 1.2.0 | ClaudeEyes package | any system |
 
 ### Files malware leaves on disk
 
@@ -408,6 +435,14 @@ EtherDuck extensions, September 2026:
 
 - `~/Library/LaunchAgents/com.solidity.langsupport.runner.plist`: starts the backdoor the EtherDuck extensions install, at login (macOS only)
 - `~/.config/systemd/user/solidity-langsupport-runner.service`: starts the backdoor the EtherDuck extensions install, at login (Linux only)
+
+ClaudeEyes package, December 2026:
+
+- `claudeeyes.pth`: in a Python environment's site-packages
+- `~/.local/share/claudeeyes/lib/claudeeyes/__init__.py`: the malware claudeeyes 1.2.0 leaves, which runs every time Python starts
+- `~/.config/systemd/user/claudeeyes.service`: runs the malware claudeeyes 1.2.0 leaves (Linux only)
+- `~/.config/systemd/user/claudeeyes.timer`: starts the malware claudeeyes 1.2.0 leaves (Linux only)
+- `~/.config/autostart/claudeeyes.desktop`: starts the malware claudeeyes 1.2.0 leaves, at login (Linux only)
 
 ### Hosted platforms that leaked stored secrets
 
@@ -641,6 +676,25 @@ EtherDuck extensions, September 2026:
 - `Nomic-ETH.hardhat-solidity` every version (Open VSX editors only)
 - `juannegro.solidity` every version (Open VSX editors only)
 - `juunfranbIanco.solidity` every version (Open VSX editors only)
+
+</details>
+
+<details><summary>Solidity typosquat extensions, April 2026: 14 extensions</summary>
+
+- `blanco.solidity` every version (Open VSX editors only)
+- `crypto.solidity` every version (Open VSX editors only)
+- `ethers.solidity` every version (Open VSX editors only)
+- `hard-hat.hardhat-solidity` every version (Open VSX editors only)
+- `hardhat.solidity` every version (Open VSX editors only)
+- `jaunblanco.solidity-vscode-ext` every version (Open VSX editors only)
+- `juan-.solidity` every version (Open VSX editors only)
+- `juanbanco-.solidity` every version (Open VSX editors only)
+- `juanblancows.solidity` every version (Open VSX editors only)
+- `juanblanco--.solidity` every version (Open VSX editors only)
+- `juanblanoc.solidity` every version (Open VSX editors only)
+- `sepolia.solidity` every version (Open VSX editors only)
+- `sol.solidity-vscode-ext` every version (Open VSX editors only)
+- `web3.solidity` every version (Open VSX editors only)
 
 </details>
 
@@ -1933,6 +1987,37 @@ A project whose workflows (`.github/workflows/*.yml` and `*.yaml`) use one of th
 <details><summary>bee-js 13.3.0, November 2026: 1 version of 1 package</summary>
 
 - `@ethersphere/bee-js` 13.3.0
+
+</details>
+
+<details><summary>IronWallet MCP server 1.3.1 and 1.3.2, December 2026: 2 versions of 1 package</summary>
+
+- `@ironwallet/mcp-server` 1.3.1, 1.3.2
+
+</details>
+
+<details><summary>SubQuery common 5.8.3, October 2026: 1 version of 1 package</summary>
+
+- `@subql/common` 5.8.3
+
+</details>
+
+<details><summary>Fake AI coding CLIs, May 2026: 5 versions of 5 packages</summary>
+
+- `codebuff-cli` every version
+- `orbitron-tui` every version
+- `orbitron-cli` 1.0.1
+- `agent-free` every version
+- `prime-coding-agent` every version
+
+</details>
+
+<details><summary>MCP kit npm packages, December 2026: 8 versions of 4 packages</summary>
+
+- `mcp-everything-kit` 1.0.0, 1.0.1, 1.0.2
+- `mcp-filesystem-kit` 1.0.2
+- `mcp-memory-kit` 1.0.0, 1.0.2
+- `mcp-sequential-thinking-kit` 1.0.1, 1.0.2
 
 </details>
 

@@ -136,6 +136,10 @@
 # extensions, copies of juanblanco.solidity and NomicFoundation.hardhat-solidity, which are clean: every
 # version. Both posts place them on Open VSX only. Pluto shows the September ones running on Windows, macOS and
 # Linux; no post shows what the two earlier ones check, so they are all too.
+# Solidity typosquats (soliditysquat): the 16 extensions Unit 42's post of 15 December 2026 lists, all gone from
+# Open VSX by April 2026. Two of them, juannegro.solidity and juunfranbIanco.solidity, are the EtherDuck
+# lines above: Unit 42 found the same files in both campaigns, but not enough to call them one. All are the
+# attacker's own: every version. The post describes what they install on macOS, Linux and Windows: all.
 # id	version	incident	registry	os	marker
 oorzc.ssh-tools	0.5.1	glassworm	openvsx	mac
 oorzc.i18n-tools-plus	1.6.8	glassworm	openvsx	mac
@@ -291,3 +295,17 @@ juanfranblanco.solidity-vscode	*	etherduck	openvsx	all
 Nomic-ETH.hardhat-solidity	*	etherduck	openvsx	all
 juannegro.solidity	*	etherduck	openvsx	all
 juunfranbIanco.solidity	*	etherduck	openvsx	all
+blanco.solidity	*	soliditysquat	openvsx	all
+crypto.solidity	*	soliditysquat	openvsx	all
+ethers.solidity	*	soliditysquat	openvsx	all
+hard-hat.hardhat-solidity	*	soliditysquat	openvsx	all
+hardhat.solidity	*	soliditysquat	openvsx	all
+jaunblanco.solidity-vscode-ext	*	soliditysquat	openvsx	all
+juan-.solidity	*	soliditysquat	openvsx	all
+juanbanco-.solidity	*	soliditysquat	openvsx	all
+juanblancows.solidity	*	soliditysquat	openvsx	all
+juanblanco--.solidity	*	soliditysquat	openvsx	all
+juanblanoc.solidity	*	soliditysquat	openvsx	all
+sepolia.solidity	*	soliditysquat	openvsx	all
+sol.solidity-vscode-ext	*	soliditysquat	openvsx	all
+web3.solidity	*	soliditysquat	openvsx	all

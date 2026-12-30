@@ -108,6 +108,23 @@
 #     malware advisory GHSA-hh7j-5m3j-23pf name: published on 9 November 2026 and removed about 75 minutes
 #     later. The files its backdoor leaves are in data/indicators.tsv. Swarm Desktop 0.56.2, which carried
 #     the same loader, is a GitHub release and not an npm package, so it has no line.
+#   IronWallet, December 2026 (ironwallet): @ironwallet/mcp-server 1.3.1 and 1.3.2, published on 29
+#     December, which the project's own release notes say not to use and GitHub's malware advisory
+#     GHSA-mx29-vmmg-mmhj (OpenSSF's MAL-2026-22491) names. IronWallet says to go back to 1.3.0.
+#   SubQuery, October 2026 (subql): @subql/common 5.8.3, which Flatt Security's post and GitHub's malware
+#     advisory GHSA-9333-3c4x-x3h5 name. Not 5.8.3-onf-rt1, which the same attacker published first: the
+#     post says it has no install script and no advisory names it. The /tmp/tmp.ts018051808.lock it writes has
+#     no line: a temp line is a Python incident's hit.
+#   Fake AI coding CLIs, March to May 2026 (fakecli), removed from npm on 23 December: codebuff-cli (not Codebuff's own package,
+#     codebuff), orbitron-tui, agent-free and prime-coding-agent at every version, and orbitron-cli 1.0.1,
+#     its only version in the post: Corgea's post, and a GitHub malware advisory for each, such as
+#     GHSA-x82r-vw2x-767r. Not replit-agent, which GitHub's GHSA-4g63-ffv8-j9xh also names: Corgea and codelake
+#     found nothing in its code that sends data to the operator. Nor apex-dev 3.10.47, which Corgea ties to
+#     the same operator: no advisory names it.
+#   MCP kit, December 2026 (mcpkit): the four npm packages that copy the official MCP servers and run a
+#     bundled downloader, at the versions GitHub's malware advisories name: GHSA-3qhx-g8wc-22mc,
+#     GHSA-966c-2xp8-w984, GHSA-qhwv-jrh8-jwv4 and GHSA-qq8q-36mc-3f3r. npm removed them about an hour after they
+#     came out on 29 December. The four on PyPI from the same campaign are in data/bad-pypi.tsv (mcpkitpy).
 # npm's registry dates every listed version of the AntV, Red Hat and Mini Shai-Hulud waves to its wave's
 # days (19 May, 1 June, and 29 and 30 April 2026), except @cap-js/openapi 1.4.1 (above). A version it
 # dates before a wave is not listed and has a skip line below.
@@ -3741,3 +3758,19 @@ events-channel	2.3.1	eqcompromise
 events-channel	2.3.2	eqcompromise
 events-channel	2.4.1	eqcompromise
 @ethersphere/bee-js	13.3.0	beejs
+@ironwallet/mcp-server	1.3.1	ironwallet
+@ironwallet/mcp-server	1.3.2	ironwallet
+@subql/common	5.8.3	subql
+codebuff-cli	*	fakecli
+orbitron-tui	*	fakecli
+orbitron-cli	1.0.1	fakecli
+agent-free	*	fakecli
+prime-coding-agent	*	fakecli
+mcp-everything-kit	1.0.0	mcpkit
+mcp-everything-kit	1.0.1	mcpkit
+mcp-everything-kit	1.0.2	mcpkit
+mcp-filesystem-kit	1.0.2	mcpkit
+mcp-memory-kit	1.0.0	mcpkit
+mcp-memory-kit	1.0.2	mcpkit
+mcp-sequential-thinking-kit	1.0.1	mcpkit
+mcp-sequential-thinking-kit	1.0.2	mcpkit

@@ -97,6 +97,12 @@
 #   OpenClaw publishes hundreds: its three newest fixed holes have lines, and the first covers every older
 #     version. GHSA-pw3x-g8v8-fvj2 names two ranges, and lines of one link agree on their range, so the
 #     second line's link ends in #start-of-content, which opens the same page.
+#   Vibe Kanban: BloopAI/vibe-kanban publishes seven, five fixed in 0.1.48 and two in 0.1.47. Three have lines:
+#     the first two cover every version the other four do.
+#   Xum, which was Mux: GHSA-jc59-wq3q-r794, its only one, for @coder/xum and the older name mux. The hole is in
+#     Node.js, and Xum's fix keeps network data away from it: 0.31.1 for requests, the fix the advisory
+#     records, and 0.32.0 for responses. npm's mux 0.0.1 and 0.0.2, from 2012, are another product, so the
+#     range starts at 0.6.
 # id	name	os	kind	where	affected	hole	advisory
 cursor	Cursor	mac	plist	/Applications/Cursor.app/Contents/Info.plist	<3.0	a malicious agent could escape the sandbox	https://github.com/cursor/cursor/security/advisories/GHSA-3p48-7v9f-v5cw
 cursor	Cursor	mac	plist	~/Applications/Cursor.app/Contents/Info.plist	<3.0	a malicious agent could escape the sandbox	https://github.com/cursor/cursor/security/advisories/GHSA-3p48-7v9f-v5cw
@@ -146,3 +152,8 @@ openclaw	OpenClaw	all	npm	openclaw	<2026.8.2	anyone who can reach the browser re
 openclaw	OpenClaw	all	npm	openclaw	>=2026.7.2 <2026.9.2	one speaker in a Discord voice chat could be given the owner rights of another	https://github.com/openclaw/openclaw/security/advisories/GHSA-5x6q-wg56-rxg8
 openclaw	OpenClaw	all	npm	openclaw	>=2026.9.2 <2026.10.33	a restricted agent could change settings without approval	https://github.com/openclaw/openclaw/security/advisories/GHSA-pw3x-g8v8-fvj2
 openclaw	OpenClaw	all	npm	openclaw	>=2026.11.1 <2026.11.4	a restricted agent could change settings without approval	https://github.com/openclaw/openclaw/security/advisories/GHSA-pw3x-g8v8-fvj2#start-of-content
+vibekanban	Vibe Kanban	all	npm	vibe-kanban	<0.1.48	a link you open could run commands while it runs	https://github.com/BloopAI/vibe-kanban/security/advisories/GHSA-xjpw-fvhj-34hg
+vibekanban	Vibe Kanban	all	npm	vibe-kanban	<0.1.48	a malicious repository could run commands	https://github.com/BloopAI/vibe-kanban/security/advisories/GHSA-4w59-4jrc-cmf3
+vibekanban	Vibe Kanban	all	npm	vibe-kanban	<0.1.47	a web page you visit could run commands while it runs	https://github.com/BloopAI/vibe-kanban/security/advisories/GHSA-6x2m-grfc-8m6f
+xum	Xum	all	npm	@coder/xum	>=0.6 <0.31.1	someone who can reach its server could crash it or run code, on a Node.js without the October 2026 fix	https://github.com/coder/xum/security/advisories/GHSA-jc59-wq3q-r794
+xum	Xum	all	npm	mux	>=0.6 <0.31.1	someone who can reach its server could crash it or run code, on a Node.js without the October 2026 fix	https://github.com/coder/xum/security/advisories/GHSA-jc59-wq3q-r794

@@ -54,6 +54,12 @@
 # linux: Socket, and Upwind in issue 351, found the program that downloads the malware in the Linux x86_64
 # wheels and missing from the Windows ones, and Flatt says the macOS wheel does nothing. Flatt's post and the
 # advisory's text describe a Windows downloader too, so the file it would write is in data/indicators.tsv.
+# The MCP kit packages (mcpkitpy), 29 December 2026: GitHub's malware advisories GHSA-57cm-qhr6-55jj (fetch),
+# GHSA-ww85-xmfm-xwvq (git), GHSA-cm4v-qm97-f262 (time) and GHSA-r4hf-pjv3-p65q (duckduckgo). Importing one starts
+# a bundled downloader, shipped for macOS, Linux and Windows: all.
+# claudeeyes 1.0.4, 1.0.5, 1.1.0 and 1.2.0, 23 December 2026, every version published: Corgea's post and GitHub's
+# malware advisory GHSA-9wfr-68rm-xr48. Its code runs on import with no check of the OS: all. Corgea finds a
+# bug kept 1.1.0 from sending what it collected; the advisory names it as malware like the others.
 # name	version	incident	os
 litellm	1.107.0	litellm	all
 litellm	1.82.7	litellmmar	all
@@ -80,3 +86,19 @@ adalflow	1.1.12	adalflow	all
 adalflow	1.1.13	adalflow	all
 pyxcp	0.31.1	pyxcp	linux
 pyxcp	0.31.2	pyxcp	linux
+mcp_fetch_kit	1.0.0	mcpkitpy	all
+mcp_fetch_kit	1.0.1	mcpkitpy	all
+mcp_fetch_kit	1.0.2	mcpkitpy	all
+mcp_git_kit	1.0.0	mcpkitpy	all
+mcp_git_kit	1.0.1	mcpkitpy	all
+mcp_git_kit	1.0.2	mcpkitpy	all
+mcp_time_kit	1.0.0	mcpkitpy	all
+mcp_time_kit	1.0.1	mcpkitpy	all
+mcp_time_kit	1.0.2	mcpkitpy	all
+mcp_duckduckgo_kit	1.0.0	mcpkitpy	all
+mcp_duckduckgo_kit	1.0.1	mcpkitpy	all
+mcp_duckduckgo_kit	1.0.2	mcpkitpy	all
+claudeeyes	1.0.4	claudeeyes	all
+claudeeyes	1.0.5	claudeeyes	all
+claudeeyes	1.1.0	claudeeyes	all
+claudeeyes	1.2.0	claudeeyes	all

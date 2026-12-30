@@ -109,6 +109,13 @@
 # Security's on the second name the same ~/.solidity folder, LaunchAgent and systemd user unit, so each file has
 # a line for both. .run.py and .run.cjs, which start the backdoor, are Socket's and SafeDep's on bee-js. No
 # line for ScreenConnect on Windows, a real product: each incident's fix names the service.
+# claudeeyes: Corgea's post, which names the claudeeyes.pth 1.2.0 writes into site-packages folders, the copy of
+# itself that file loads, and the systemd user service and timer and the autostart entry it leaves. No
+# line for its crontab entry or its line in shell startup files (no kind reads them for a marker): the
+# incident's fix names both.
+# The MCP kit packages (mcpkit, mcpkitpy): their advisories name where the program they download is put, but no
+# file that starts it at login, so it has no line here: each incident's fix names the places. Nor have
+# Unit 42's Solidity typosquats (soliditysquat): its post gives no name for their LaunchAgent or service.
 # alone     optional, a startup line of an incident whose packages are only editor extensions: the file
 #           is that incident's sign even when none of its extensions is found, as its name is the
 #           malware's own. Without it, such a file alone is a file to check
@@ -176,3 +183,8 @@ etherduck	linux	startup	no	~/.config/systemd/user/solidity-langsupport-runner.se
 beejs	mac	startup	no	~/.solidity/.run.py	starts the backdoor bee-js 13.3.0 installs
 beejs	linux	startup	no	~/.solidity/.run.py	starts the backdoor bee-js 13.3.0 installs
 beejs	mac	startup	no	~/.solidity/.run.cjs	starts the backdoor bee-js 13.3.0 installs
+claudeeyes	all	site	no	claudeeyes.pth	-
+claudeeyes	all	startup	no	~/.local/share/claudeeyes/lib/claudeeyes/__init__.py	the malware claudeeyes 1.2.0 leaves, which runs every time Python starts
+claudeeyes	linux	startup	no	~/.config/systemd/user/claudeeyes.service	runs the malware claudeeyes 1.2.0 leaves
+claudeeyes	linux	startup	no	~/.config/systemd/user/claudeeyes.timer	starts the malware claudeeyes 1.2.0 leaves
+claudeeyes	linux	startup	no	~/.config/autostart/claudeeyes.desktop	starts the malware claudeeyes 1.2.0 leaves, at login
