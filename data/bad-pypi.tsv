@@ -60,6 +60,22 @@
 # claudeeyes 1.0.4, 1.0.5, 1.1.0 and 1.2.0, 23 December 2026, every version published: Corgea's post and GitHub's
 # malware advisory GHSA-9wfr-68rm-xr48. Its code runs on import with no check of the OS: all. Corgea finds a
 # bug kept 1.1.0 from sending what it collected; the advisory names it as malware like the others.
+# MemoryOS 2.0.34, 23 September 2026 (memtensorpy): SafeDep's post, GitHub's malware advisory GHSA-hxf9-rvj5-h45h
+# (OpenSSF's MAL-2026-16475) and PYSEC-2026-3987. It carries programs for Linux, macOS and Windows: all. The
+# wheel is memoryos-2.0.34-py3-none-any.whl, so the folder is memoryos-2.0.34.dist-info. The npm package of the
+# same attack is in data/bad-npm.tsv (memtensor).
+# real-useragent 1.1.7, 29 December 2026: GitHub's malware advisory GHSA-4c86-526q-qmf2 (OpenSSF's MAL-2026-22466)
+# and Corgea's post, which says 1.1.6 is clean and that a takeover of the maintainer's account is likely but not
+# confirmed. Its code runs on import with no check of the OS: all. It leaves no file.
+# The fake wallet MCP servers (mcpwallet), 30 and 31 December 2026: Cycode's post on the first four (metamask-mcp,
+# phantom-mcp, okx-mcp, rabby-mcp) and GitHub's malware advisories for them (such as GHSA-9c57-mq7m-pf4w) and for
+# the eight that followed (such as GHSA-9m44-hr83-9cx6 for evm-mcp); chain-wallet-mcp is OpenSSF's MAL-2026-22528.
+# The advisories that describe the payload give it a login entry on Linux, macOS and Windows, and none limits a
+# package to one OS: all. chain-wallet-mcp's own code differs: it waits for the operator to name files to send.
+# fastfetch 0.1.3 and 0.1.8 and neofetch 0.1.8, 30 December 2026 (fetchsquat): GitHub's malware advisories
+# GHSA-j9w2-8p8f-wgr5 and GHSA-4396-w8g5-mwpg (OpenSSF's MAL-2026-22500 and MAL-2026-22501). MAL-2026-22500 shows
+# fastfetch starting its bundled Windows program on Windows only, and both entries name the same .exe as what is
+# downloaded: win. MAL-2026-22500 says its program is not the real Fastfetch.
 # name	version	incident	os
 litellm	1.107.0	litellm	all
 litellm	1.82.7	litellmmar	all
@@ -102,3 +118,25 @@ claudeeyes	1.0.4	claudeeyes	all
 claudeeyes	1.0.5	claudeeyes	all
 claudeeyes	1.1.0	claudeeyes	all
 claudeeyes	1.2.0	claudeeyes	all
+memoryos	2.0.34	memtensorpy	all
+real_useragent	1.1.7	realua	all
+metamask_mcp	0.1.0	mcpwallet	all
+metamask_mcp	0.1.1	mcpwallet	all
+phantom_mcp	0.1.0	mcpwallet	all
+okx_mcp	0.1.0	mcpwallet	all
+rabby_mcp	0.1.0	mcpwallet	all
+metamask_wallet_mcp	0.2.0	mcpwallet	all
+phantom_wallet_mcp	0.2.0	mcpwallet	all
+okx_wallet_mcp	0.2.0	mcpwallet	all
+wallet_tools_mcp	0.2.0	mcpwallet	all
+evm_wallet_mcp	0.3.0	mcpwallet	all
+evm_mcp	0.3.0	mcpwallet	all
+mcp_wallet	0.3.0	mcpwallet	all
+mcp_wallet_kit	0.3.0	mcpwallet	all
+chain_wallet_mcp	0.1.0	mcpwallet	all
+chain_wallet_mcp	0.2.0	mcpwallet	all
+chain_wallet_mcp	0.3.0	mcpwallet	all
+chain_wallet_mcp	0.4.0	mcpwallet	all
+fastfetch	0.1.3	fetchsquat	win
+fastfetch	0.1.8	fetchsquat	win
+neofetch	0.1.8	fetchsquat	win

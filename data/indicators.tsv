@@ -113,9 +113,15 @@
 # itself that file loads, and the systemd user service and timer and the autostart entry it leaves. No
 # line for its crontab entry or its line in shell startup files (no kind reads them for a marker): the
 # incident's fix names both.
-# The MCP kit packages (mcpkit, mcpkitpy): their advisories name where the program they download is put, but no
-# file that starts it at login, so it has no line here: each incident's fix names the places. Nor have
+# The MCP kit packages (mcpkit, mcpkitpy): their advisories and Corgea's post name where the program they download
+# is put, but no file that starts it at login, so it has no line here: each incident's fix names the places. Nor have
 # Unit 42's Solidity typosquats (soliditysquat): its post gives no name for their LaunchAgent or service.
+# The fake wallet MCP servers (mcpwallet): Cycode's post, which gives the names of the autostart entry (Linux) and
+# LaunchAgent (macOS) the first four packages add, mcpw-<package>.desktop and com.mcpw.<package>.plist. No line for
+# the later packages, as no source gives their full file names, nor for the WalletMCP value in Windows' Run key
+# (no kind reads the registry): the incident's fix names all of them.
+# MemTensor (memtensor, memtensorpy): SafeDep names two state folders, ~/.openclaw/.cache/runtime and
+# ~/.memos/.cache/runtime, but nothing that starts at login, so they have no line: each incident's fix names one.
 # alone     optional, a startup line of an incident whose packages are only editor extensions: the file
 #           is that incident's sign even when none of its extensions is found, as its name is the
 #           malware's own. Without it, such a file alone is a file to check
@@ -188,3 +194,11 @@ claudeeyes	all	startup	no	~/.local/share/claudeeyes/lib/claudeeyes/__init__.py	t
 claudeeyes	linux	startup	no	~/.config/systemd/user/claudeeyes.service	runs the malware claudeeyes 1.2.0 leaves
 claudeeyes	linux	startup	no	~/.config/systemd/user/claudeeyes.timer	starts the malware claudeeyes 1.2.0 leaves
 claudeeyes	linux	startup	no	~/.config/autostart/claudeeyes.desktop	starts the malware claudeeyes 1.2.0 leaves, at login
+mcpwallet	mac	startup	no	~/Library/LaunchAgents/com.mcpw.metamask-mcp.plist	starts the wallet stealer metamask-mcp installs, at login
+mcpwallet	linux	startup	no	~/.config/autostart/mcpw-metamask-mcp.desktop	starts the wallet stealer metamask-mcp installs, at login
+mcpwallet	mac	startup	no	~/Library/LaunchAgents/com.mcpw.phantom-mcp.plist	starts the wallet stealer phantom-mcp installs, at login
+mcpwallet	linux	startup	no	~/.config/autostart/mcpw-phantom-mcp.desktop	starts the wallet stealer phantom-mcp installs, at login
+mcpwallet	mac	startup	no	~/Library/LaunchAgents/com.mcpw.okx-mcp.plist	starts the wallet stealer okx-mcp installs, at login
+mcpwallet	linux	startup	no	~/.config/autostart/mcpw-okx-mcp.desktop	starts the wallet stealer okx-mcp installs, at login
+mcpwallet	mac	startup	no	~/Library/LaunchAgents/com.mcpw.rabby-mcp.plist	starts the wallet stealer rabby-mcp installs, at login
+mcpwallet	linux	startup	no	~/.config/autostart/mcpw-rabby-mcp.desktop	starts the wallet stealer rabby-mcp installs, at login

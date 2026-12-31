@@ -125,6 +125,10 @@
 #     bundled downloader, at the versions GitHub's malware advisories name: GHSA-3qhx-g8wc-22mc,
 #     GHSA-966c-2xp8-w984, GHSA-qhwv-jrh8-jwv4 and GHSA-qq8q-36mc-3f3r. npm removed them about an hour after they
 #     came out on 29 December. The four on PyPI from the same campaign are in data/bad-pypi.tsv (mcpkitpy).
+#   MemTensor, September 2026 (memtensor): @memtensor/memos-cloud-openclaw-plugin 0.1.21, 0.1.23 and 0.1.25,
+#     which SafeDep's post and GitHub's malware advisory GHSA-mhjf-v53x-7p87 (OpenSSF's MAL-2026-16476) name.
+#     0.1.22 and 0.1.24, published between them the same day, are clean. The Python package of the same
+#     attack is in data/bad-pypi.tsv (memtensorpy).
 # npm's registry dates every listed version of the AntV, Red Hat and Mini Shai-Hulud waves to its wave's
 # days (19 May, 1 June, and 29 and 30 April 2026), except @cap-js/openapi 1.4.1 (above). A version it
 # dates before a wave is not listed and has a skip line below.
@@ -3774,3 +3778,6 @@ mcp-memory-kit	1.0.0	mcpkit
 mcp-memory-kit	1.0.2	mcpkit
 mcp-sequential-thinking-kit	1.0.1	mcpkit
 mcp-sequential-thinking-kit	1.0.2	mcpkit
+@memtensor/memos-cloud-openclaw-plugin	0.1.21	memtensor
+@memtensor/memos-cloud-openclaw-plugin	0.1.23	memtensor
+@memtensor/memos-cloud-openclaw-plugin	0.1.25	memtensor

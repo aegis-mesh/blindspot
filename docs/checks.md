@@ -264,6 +264,11 @@ Level: **act** means treat the machine as compromised, **update** means update t
 | MCP kit Python packages | December 2026 | fake MCP servers that download and run a crypto wallet stealer when imported | act | Python: 12 versions | [github.com](https://github.com/advisories/GHSA-57cm-qhr6-55jj) |
 | ClaudeEyes package | December 2026 | a fake Claude Code helper that stole credentials and let its operator run code | act | Python: 4 versions, 5 files | [corgea.com](https://corgea.com/research/claudeeyes-pypi-fake-claude-code-helper-credential-stealer-december-2026/) |
 | Solidity typosquat extensions | April 2026 | fake Solidity extensions installed malware that starts at every login | act | 14 extensions | [unit42.paloaltonetworks.com](https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum/) |
+| MemTensor OpenClaw plugin | September 2026 | when the OpenClaw gateway started, ran a program that stole credentials and can spread itself | act | npm: 3 versions of 1 package | [safedep.io](https://safedep.io/blog/memtensor-sckit-worm-npm-pypi) |
+| MemoryOS 2.0.34 | September 2026 | when imported, ran a program that stole credentials and can spread itself | act | Python: 1 version | [safedep.io](https://safedep.io/blog/memtensor-sckit-worm-npm-pypi) |
+| real-useragent 1.1.7 | December 2026 | when imported, sent out environment variables, SSH keys, cloud credentials and crypto wallet files | act | Python: 1 version | [github.com](https://github.com/advisories/GHSA-4c86-526q-qmf2) |
+| Fake wallet MCP servers | December 2026 | stole crypto wallets and credentials, and swapped copied wallet addresses to redirect payments | act | Python: 17 versions, 8 files | [cycode.com](https://cycode.com/blog/wallet-context-protocol-fake-mcp-servers/) |
+| Fake fastfetch and neofetch | December 2026 | Python packages that download and run a hidden program on Windows | act | Python: 3 versions | [github.com](https://github.com/advisories/GHSA-j9w2-8p8f-wgr5) |
 
 ### Python packages
 
@@ -310,6 +315,28 @@ Level: **act** means treat the machine as compromised, **update** means update t
 | `claudeeyes` | 1.0.5 | ClaudeEyes package | any system |
 | `claudeeyes` | 1.1.0 | ClaudeEyes package | any system |
 | `claudeeyes` | 1.2.0 | ClaudeEyes package | any system |
+| `memoryos` | 2.0.34 | MemoryOS 2.0.34 | any system |
+| `real_useragent` | 1.1.7 | real-useragent 1.1.7 | any system |
+| `metamask_mcp` | 0.1.0 | Fake wallet MCP servers | any system |
+| `metamask_mcp` | 0.1.1 | Fake wallet MCP servers | any system |
+| `phantom_mcp` | 0.1.0 | Fake wallet MCP servers | any system |
+| `okx_mcp` | 0.1.0 | Fake wallet MCP servers | any system |
+| `rabby_mcp` | 0.1.0 | Fake wallet MCP servers | any system |
+| `metamask_wallet_mcp` | 0.2.0 | Fake wallet MCP servers | any system |
+| `phantom_wallet_mcp` | 0.2.0 | Fake wallet MCP servers | any system |
+| `okx_wallet_mcp` | 0.2.0 | Fake wallet MCP servers | any system |
+| `wallet_tools_mcp` | 0.2.0 | Fake wallet MCP servers | any system |
+| `evm_wallet_mcp` | 0.3.0 | Fake wallet MCP servers | any system |
+| `evm_mcp` | 0.3.0 | Fake wallet MCP servers | any system |
+| `mcp_wallet` | 0.3.0 | Fake wallet MCP servers | any system |
+| `mcp_wallet_kit` | 0.3.0 | Fake wallet MCP servers | any system |
+| `chain_wallet_mcp` | 0.1.0 | Fake wallet MCP servers | any system |
+| `chain_wallet_mcp` | 0.2.0 | Fake wallet MCP servers | any system |
+| `chain_wallet_mcp` | 0.3.0 | Fake wallet MCP servers | any system |
+| `chain_wallet_mcp` | 0.4.0 | Fake wallet MCP servers | any system |
+| `fastfetch` | 0.1.3 | Fake fastfetch and neofetch | Windows |
+| `fastfetch` | 0.1.8 | Fake fastfetch and neofetch | Windows |
+| `neofetch` | 0.1.8 | Fake fastfetch and neofetch | Windows |
 
 ### Files malware leaves on disk
 
@@ -443,6 +470,17 @@ ClaudeEyes package, December 2026:
 - `~/.config/systemd/user/claudeeyes.service`: runs the malware claudeeyes 1.2.0 leaves (Linux only)
 - `~/.config/systemd/user/claudeeyes.timer`: starts the malware claudeeyes 1.2.0 leaves (Linux only)
 - `~/.config/autostart/claudeeyes.desktop`: starts the malware claudeeyes 1.2.0 leaves, at login (Linux only)
+
+Fake wallet MCP servers, December 2026:
+
+- `~/Library/LaunchAgents/com.mcpw.metamask-mcp.plist`: starts the wallet stealer metamask-mcp installs, at login (macOS only)
+- `~/.config/autostart/mcpw-metamask-mcp.desktop`: starts the wallet stealer metamask-mcp installs, at login (Linux only)
+- `~/Library/LaunchAgents/com.mcpw.phantom-mcp.plist`: starts the wallet stealer phantom-mcp installs, at login (macOS only)
+- `~/.config/autostart/mcpw-phantom-mcp.desktop`: starts the wallet stealer phantom-mcp installs, at login (Linux only)
+- `~/Library/LaunchAgents/com.mcpw.okx-mcp.plist`: starts the wallet stealer okx-mcp installs, at login (macOS only)
+- `~/.config/autostart/mcpw-okx-mcp.desktop`: starts the wallet stealer okx-mcp installs, at login (Linux only)
+- `~/Library/LaunchAgents/com.mcpw.rabby-mcp.plist`: starts the wallet stealer rabby-mcp installs, at login (macOS only)
+- `~/.config/autostart/mcpw-rabby-mcp.desktop`: starts the wallet stealer rabby-mcp installs, at login (Linux only)
 
 ### Hosted platforms that leaked stored secrets
 
@@ -2018,6 +2056,12 @@ A project whose workflows (`.github/workflows/*.yml` and `*.yaml`) use one of th
 - `mcp-filesystem-kit` 1.0.2
 - `mcp-memory-kit` 1.0.0, 1.0.2
 - `mcp-sequential-thinking-kit` 1.0.1, 1.0.2
+
+</details>
+
+<details><summary>MemTensor OpenClaw plugin, September 2026: 3 versions of 1 package</summary>
+
+- `@memtensor/memos-cloud-openclaw-plugin` 0.1.21, 0.1.23, 0.1.25
 
 </details>
 
