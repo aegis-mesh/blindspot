@@ -63,6 +63,12 @@ an incident with an empty advice	tools/gen.sh is one bash tool that writes the d
 an incident with another level	tools/gen.sh is one bash tool that writes the data files into both scripts, so its refusals are tested once
 an incident with no month	tools/gen.sh is one bash tool that writes the data files into both scripts, so its refusals are tested once
 an npm package with an unknown incident	tools/gen.sh is one bash tool that writes the data files into both scripts, so its refusals are tested once
+an outdated severity that is no rating	tools/gen.sh is one bash tool that writes the data files into both scripts, so its refusals are tested once
+an outdated step after updating that is no sentence	tools/gen.sh is one bash tool that writes the data files into both scripts, so its refusals are tested once
+an outdated line with an eleventh column	tools/gen.sh is one bash tool that writes the data files into both scripts, so its refusals are tested once
+outdated lines of one advisory with two steps after updating	tools/gen.sh is one bash tool that writes the data files into both scripts, so its refusals are tested once
+an outdated step after updating with a quote	tools/gen.sh is one bash tool that writes the data files into both scripts, so its refusals are tested once
+outdated lines of one advisory with two severities	tools/gen.sh is one bash tool that writes the data files into both scripts, so its refusals are tested once
 an outdated line of another kind	tools/gen.sh is one bash tool that writes the data files into both scripts, so its refusals are tested once
 an outdated line that disagrees with its tool	tools/gen.sh is one bash tool that writes the data files into both scripts, so its refusals are tested once
 an outdated line whose name disagrees with its tool	tools/gen.sh is one bash tool that writes the data files into both scripts, so its refusals are tested once
