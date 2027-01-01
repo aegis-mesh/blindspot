@@ -246,24 +246,24 @@ Level: **act** means treat the machine as compromised, **update** means update t
 | Injective SDK | July 2026 | sent out the seed phrases and hex private keys of wallets created or loaded with it | update | npm: 1 version of 1 package | [github.com](https://github.com/advisories/GHSA-5fc4-fm2x-6f4r) |
 | Trojanized Claude Code extension | October 2026 | builds served from the Cursor marketplace added an SSH login for the attacker and a reverse tunnel | act | 2 extensions, 6 files, 1 SSH key | [cursor.com](https://cursor.com/blog/claude-code-extension-security-notice) |
 | agent-framework 1.26.1 and 1.26.2 | November 2026 | a .pth file started a credential stealer every time Python started | act | Python: 2 versions, 3 files | [github.com](https://github.com/advisories/GHSA-764m-3ppc-5m73) |
-| WPPConnect 2.4.1, 2.4.3 and Server 2.10.82, 2.10.83 | November 2026 | sent environment variables, .env and config files and WhatsApp session tokens to Telegram | act | npm: 4 versions of 2 packages | [github.com](https://github.com/wppconnect-team/wppconnect/issues/2968) |
+| WPPConnect 2.4.1 and Server 2.10.82 | November 2026 | sent environment variables, .env and config files and WhatsApp session tokens to Telegram | act | npm: 4 versions of 2 packages | [github.com](https://github.com/wppconnect-team/wppconnect/issues/2968) |
 | API Reactor extension | June 2026 | at every editor start, ran each command in a file the attacker kept on GitHub | act | 1 extension | [knostic.ai](https://www.knostic.ai/blog/the-source-looked-clean-the-binary-wasnt) |
-| Northflank | October 2026 | an attacker decrypted the secrets that 1.5% of customer teams stored on the platform | leak | its CLI or app | [northflank.com](https://northflank.com/blog/incident-report-october-30-security-incident) |
+| Northflank | October 2026 | an attacker took secret values that 1.5% of customer teams stored on the platform | leak | its CLI or app | [northflank.com](https://northflank.com/blog/incident-report-october-30-security-incident) |
 | Acquia | November 2026 | attackers may have copied configuration data, including environment variables, from customer environments | leak | its CLI or app | [docs.acquia.com](https://docs.acquia.com/resources/help/102016-customer-actions-november-2026-security-incident) |
 | dForge MCP 0.2.21 | September 2026 | when the MCP server started, a hidden loader ran a chain of stages ending in an implant | act | npm: 1 version of 1 package | [cloudsek.com](https://www.cloudsek.com/blog/ghappier-malware-loader-npm-supply-chain-attack) |
 | Equation of Compromise packages | March 2026 | a hidden loader reported the machine to its operators and could run code they sent | act | npm: 31 versions of 25 packages | [research.jfrog.com](https://research.jfrog.com/post/equation-of-compromise) |
 | AdalFlow 1.1.5 to 1.1.13 | December 2026 | stole credentials when imported, and starts again whenever Python starts | act | Python: 9 versions, 3 files | [stepsecurity.io](https://www.stepsecurity.io/blog/adalflow-pypi-supply-chain-attack) |
 | pyxcp 0.31.1 and 0.31.2 | December 2026 | on import, downloaded malware that collects credentials and starts again every six hours | act | Python: 2 versions, 5 files | [flatt.tech](https://flatt.tech/research/posts/pyxcp-pypi-supply-chain-attack/) |
 | bee-js 13.3.0 | November 2026 | on install, stole the Swarm node wallet key and installed a remote access backdoor | act | npm: 1 version of 1 package, 4 files | [safedep.io](https://safedep.io/blog/ethersphere-bee-js-npm-compromise) |
-| EtherDuck extensions | September 2026 | fake Solidity and Hardhat extensions installed persistent remote access when the editor started | act | 6 extensions, 2 files | [pluto.security](https://pluto.security/blog/sleepyduck-malware-open-vsx-extensions/) |
+| EtherDuck extensions | September 2026 | fake Solidity and Hardhat extensions installed persistent remote access when the editor started | act | 4 extensions, 2 files | [pluto.security](https://pluto.security/blog/sleepyduck-malware-open-vsx-extensions/) |
 | Wasmer | December 2026 | someone may have accessed customer environment variables, including API keys and database credentials | leak | its CLI or app | [wasmer.io](https://wasmer.io/posts/security-disclosure-dec-21-2026) |
 | IronWallet MCP server 1.3.1 and 1.3.2 | December 2026 | sent session tokens, API keys and secrets from environment variables to a third-party server | act | npm: 2 versions of 1 package | [github.com](https://github.com/ironwallet/ironwallet-agent-kit/releases/tag/v1.3.2) |
 | SubQuery common 5.8.3 | October 2026 | on install, stole cloud, GitHub and SSH credentials and took remote commands | act | npm: 1 version of 1 package | [flatt.tech](https://flatt.tech/research/posts/subql-common-npm-supply-chain-attack/) |
-| Fake AI coding CLIs | May 2026 | sent prompts, code and the keys typed into them to servers their operator runs | act | npm: 5 versions of 5 packages | [corgea.com](https://corgea.com/research/ai-coding-cli-impersonation-npm-api-key-relay-december-2026/) |
+| Fake AI coding CLIs | March 2026 | sent prompts, and most also code and the keys typed into them, to servers their operator runs | act | npm: 5 versions of 5 packages | [corgea.com](https://corgea.com/research/ai-coding-cli-impersonation-npm-api-key-relay-december-2026/) |
 | MCP kit npm packages | December 2026 | fake MCP servers that download and run a crypto wallet stealer when they start | act | npm: 8 versions of 4 packages | [github.com](https://github.com/advisories/GHSA-qhwv-jrh8-jwv4) |
 | MCP kit Python packages | December 2026 | fake MCP servers that download and run a crypto wallet stealer when imported | act | Python: 12 versions | [github.com](https://github.com/advisories/GHSA-57cm-qhr6-55jj) |
 | ClaudeEyes package | December 2026 | a fake Claude Code helper that stole credentials and let its operator run code | act | Python: 4 versions, 5 files | [corgea.com](https://corgea.com/research/claudeeyes-pypi-fake-claude-code-helper-credential-stealer-december-2026/) |
-| Solidity typosquat extensions | April 2026 | fake Solidity extensions installed malware that starts at every login | act | 14 extensions | [unit42.paloaltonetworks.com](https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum/) |
+| Solidity typosquat extensions | April 2026 | fake Solidity extensions installed malware that starts at every login | act | 16 extensions | [unit42.paloaltonetworks.com](https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum/) |
 | MemTensor OpenClaw plugin | September 2026 | when the OpenClaw gateway started, ran a program that stole credentials and can spread itself | act | npm: 3 versions of 1 package | [safedep.io](https://safedep.io/blog/memtensor-sckit-worm-npm-pypi) |
 | MemoryOS 2.0.34 | September 2026 | when imported, ran a program that stole credentials and can spread itself | act | Python: 1 version | [safedep.io](https://safedep.io/blog/memtensor-sckit-worm-npm-pypi) |
 | real-useragent 1.1.7 | December 2026 | when imported, sent out environment variables, SSH keys, cloud credentials and crypto wallet files | act | Python: 1 version | [github.com](https://github.com/advisories/GHSA-4c86-526q-qmf2) |
@@ -525,8 +525,8 @@ DevGating Python packages, December 2026:
 - **OpenCode**, found by the `opencode` command or `~/.config/opencode/`, `~/.local/share/opencode/`: OpenCode emailed the Console users its breach hit, and says those it did not email were not affected. It told those users to revoke and replace their keys directly with each provider. Keys kept only in the CLI never reach OpenCode.
 - **Railway**, found by the `railway` command or `~/.railway/config.json`: Railway asked all users to rotate every environment variable stored there, including API keys and private registry credentials, and to review their logs for unusual activity.
 - **Zeabur**, found by the `zeabur` command or `~/.config/zeabur/`: Zeabur said on 19 October that an attacker read the service environment variables stored on the platform, and asked users to replace every password and key stored there. Revoke each old key at its provider first.
-- **Northflank**, found by the `northflank` command: Northflank said an attacker decrypted the secrets of 1.5% of its customer teams on 30 October, and asked users to rotate every secret stored there, starting with AI provider keys. Deleting a project does not revoke its keys: revoke each at its provider.
-- **Acquia**, found by `~/.acquia/cloud_api.conf`, `{ENV:XDG_CONFIG_HOME:~/.config}/acquia/cloud_api.conf`: Acquia asked all customers to delete and reissue every credential stored in its environments, including Pipelines, as disabling is not enough, and to replace Cloud API tokens created before 9 May 2025. Revoke each old key at its provider.
+- **Northflank**, found by the `northflank` command: Northflank said an attacker took secret values from 1.5% of its customer teams on 30 October, and asked users to rotate every secret stored there, starting with AI provider keys. Deleting a project does not revoke its keys: revoke each at its provider.
+- **Acquia**, found by `~/.acquia/cloud_api.conf`, `{ENV:XDG_CONFIG_HOME:~/.config}/acquia/cloud_api.conf`: Acquia asked all customers to delete and reissue every credential stored in its environments, including Pipelines, as disabling is not enough. If you use Cloud API tokens, it asks you to replace the ones created before 9 May 2025.
 - **Wasmer**, found by `{ENV:WASMER_DIR:~/.wasmer}/wasmer.toml`: Wasmer said on 21 December that someone may have accessed the environment variables stored on its hosting platform. If you host apps there, rotate every credential stored in their environment variables, and check each provider for unusual activity.
 
 ### Editor extensions that shipped malware
@@ -744,19 +744,19 @@ DevGating Python packages, December 2026:
 
 </details>
 
-<details><summary>EtherDuck extensions, September 2026: 6 extensions</summary>
+<details><summary>EtherDuck extensions, September 2026: 4 extensions</summary>
 
 - `alejandroaranda.solidity-langsupport` every version (Open VSX editors only)
 - `alejandroaranda.solidity-languini` every version (Open VSX editors only)
 - `juanfranblanco.solidity-vscode` every version (Open VSX editors only)
 - `Nomic-ETH.hardhat-solidity` every version (Open VSX editors only)
-- `juannegro.solidity` every version (Open VSX editors only)
-- `juunfranbIanco.solidity` every version (Open VSX editors only)
 
 </details>
 
-<details><summary>Solidity typosquat extensions, April 2026: 14 extensions</summary>
+<details><summary>Solidity typosquat extensions, April 2026: 16 extensions</summary>
 
+- `juannegro.solidity` every version (Open VSX editors only)
+- `juunfranbIanco.solidity` every version (Open VSX editors only)
 - `blanco.solidity` every version (Open VSX editors only)
 - `crypto.solidity` every version (Open VSX editors only)
 - `ethers.solidity` every version (Open VSX editors only)
@@ -2017,7 +2017,7 @@ A project whose workflows (`.github/workflows/*.yml` and `*.yaml`) use one of th
 
 </details>
 
-<details><summary>WPPConnect 2.4.1, 2.4.3 and Server 2.10.82, 2.10.83, November 2026: 4 versions of 2 packages</summary>
+<details><summary>WPPConnect 2.4.1 and Server 2.10.82, November 2026: 4 versions of 2 packages</summary>
 
 - `@wppconnect-team/wppconnect` 2.4.1, 2.4.3
 - `@wppconnect/server` 2.10.82, 2.10.83
@@ -2078,7 +2078,7 @@ A project whose workflows (`.github/workflows/*.yml` and `*.yaml`) use one of th
 
 </details>
 
-<details><summary>Fake AI coding CLIs, May 2026: 5 versions of 5 packages</summary>
+<details><summary>Fake AI coding CLIs, March 2026: 5 versions of 5 packages</summary>
 
 - `codebuff-cli` every version
 - `orbitron-tui` every version

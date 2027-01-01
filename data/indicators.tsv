@@ -107,7 +107,7 @@
 # keeps in ~/.cache/pip/http-v2, where pip keeps its own files.
 # bee-js 13.3.0 and the EtherDuck extensions: SafeDep's and Socket's posts on the first and Pluto's and Yeeth
 # Security's on the second name the same ~/.solidity folder, LaunchAgent and systemd user unit, so each file has
-# a line for both. .run.py and .run.cjs, which start the backdoor, are Socket's and SafeDep's on bee-js. No
+# a line for both. On bee-js, .run.py on Linux, which starts the backdoor, is in both; .run.cjs, and .run.py on a Mac, are Socket's alone. No
 # line for ScreenConnect on Windows, a real product: each incident's fix names the service.
 # claudeeyes: Corgea's post, which names the claudeeyes.pth 1.2.0 writes into site-packages folders, the copy of
 # itself that file loads, and the systemd user service and timer and the autostart entry it leaves. No

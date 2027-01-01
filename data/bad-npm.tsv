@@ -88,8 +88,8 @@
 #   WPPConnect, November 2026 (wppconnect): @wppconnect-team/wppconnect 2.4.1 (GitHub's malware advisory
 #     GHSA-cxc9-87g6-qrj9, OpenSSF's MAL-2026-20044) and @wppconnect/server 2.10.82 (GHSA-96hm-h5v4-92fq,
 #     MAL-2026-20043, and again GHSA-h4r5-vmch-5qgh), and 2.4.3 and 2.10.83, which a maintainer's update of
-#     22 December 2026 on the project's issue 2968 says to treat as affected too. No malware entry names
-#     those two, so each has a skip line below. npm no longer serves any of the four.
+#     22 December 2026 on the project's issue 2968 says to treat as affected too. npm's registry has no record that either was published, and no malware
+#     entry names them, so each has a skip line below. npm no longer serves any of the four.
 #   dForge MCP, September 2026 (dforgemcp): @dforge-core/dforge-mcp 0.2.21, which CloudSEK's post and GitHub's
 #     malware advisory GHSA-9jm3-mgww-9x75 (OpenSSF's MAL-2026-21174) name: published from the maintainer's
 #     account on 9 September 2026 and replaced 35 minutes later by a clean 0.2.22. The loader runs when the
@@ -178,8 +178,8 @@
 #! skip @servicetitan/suppress-warnings 37.0.2 npm's registry dates it 2026-07-06, before the worm
 #! skip @servicetitan/suppress-warnings 38.0.0 npm's registry dates it 2026-07-13, before the worm
 #! skip @servicetitan/suppress-warnings 38.1.0 npm's registry dates it 2026-07-29, before the worm
-#! skip @wppconnect-team/wppconnect 2.4.3 the maintainers name it in issue 2968; no malware entry does
-#! skip @wppconnect/server 2.10.83 the maintainers name it in issue 2968; no malware entry does
+#! skip @wppconnect-team/wppconnect 2.4.3 a maintainer names it in issue 2968; no malware entry does
+#! skip @wppconnect/server 2.10.83 a maintainer names it in issue 2968; no malware entry does
 #! skip quick-events 2.1.3 JFrog's post names it in the Equation of Compromise table; no malware entry does
 #! skip events-channel 2.3.1 JFrog's post names it in the Equation of Compromise table; no malware entry does
 #! skip events-channel 2.3.2 JFrog's post names it in the Equation of Compromise table; no malware entry does
