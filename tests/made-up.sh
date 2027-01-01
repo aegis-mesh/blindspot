@@ -36,7 +36,7 @@ printf '.vscode\tmadeplant.js\tmadeworm\ta file the Made worm plants\tyes\t-\n.c
 printf 'madepkg\t9.9.9\tmadepy\tall\n' >> "$R/data/bad-pypi.tsv"
 printf 'Made Agent\tall\t~/.madeagent/config.json\tmadeMode\t"made": "yolo"\n' >> "$R/data/auto-approve.tsv"
 printf 'Made Agent\tall\t~/.madeagent/profiles/*/config.json\tmadeMode profile\t"made": "profile"\n' >> "$R/data/auto-approve.tsv"
-printf 'madetool\tMade Tool\tall\tnpm\tmade-tool\t<2.0.0\ta made-up hole for the tests\thttps://example.com/madetool\nmadetool\tMade Tool\tall\tnpm\tmade-tool\t<3.0.0\ta second made-up hole\thttps://example.com/madetool2\n' >> "$R/data/outdated.tsv"
+printf 'madetool\tMade Tool\tall\tnpm\tmade-tool\t<2.0.0\ta made-up hole for the tests\thttps://example.com/madetool\nmadetool\tMade Tool\tall\tnpm\tmade-tool\t<3.0.0\ta second made-up hole\thttps://example.com/madetool2\tlow\tRestart it.\n' >> "$R/data/outdated.tsv"
 printf 'made.ext\t1.0.0\tmadeext\tany\tall\nmade.winext\t2.0.0\tmadeext\tany\twin\n' >> "$R/data/bad-extensions.tsv"
 printf 'Made-Org/made-action\tv1*\t-\t-\tsafe\tin October 2026\thttps://example.com/madeaction\tRemove it.\n' >> "$R/data/actions.tsv"
 # Exit code 3: the blocks were written, and blindspot-fleet.ps1 was not built for want of PowerShell.

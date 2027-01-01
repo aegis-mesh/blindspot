@@ -77,7 +77,8 @@ they run in a sandbox."
 ## 2. Agent versions with a published fix
 
 A new data file, `data/outdated.tsv`: id, name, how the version is read, where, the affected
-range, what the hole allows (a few words, from the advisory) and the advisory.
+range, what the hole allows (a few words, from the advisory) and the advisory, then two optional
+columns: the severity its publisher gives it, and what else to do when updating is not enough.
 
 | tool | read from | affected | advisory |
 |---|---|---|---|

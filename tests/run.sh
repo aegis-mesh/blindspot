@@ -4082,6 +4082,12 @@ gen_refuses "an auto-approve project path that climbs" auto-approve.tsv "X${T}al
 gen_refuses "a not-set pattern in a .json file"         auto-approve.tsv "X${T}all${T}~/.x/settings.json${T}s${T}\"a\": true${T}!b"
 gen_refuses "a not-set pattern that is not a key"       auto-approve.tsv "X${T}all${T}~/.x/config.toml${T}s${T}a = 1${T}!b = 2"
 gen_refuses "a line of not-set patterns only"           auto-approve.tsv "X${T}all${T}~/.x/config.toml${T}s${T}!b"
+gen_refuses "an outdated severity that is no rating"   outdated.tsv "newtool${T}New${T}all${T}npm${T}new-tool${T}<1.0${T}a hole${T}https://example.com${T}severe"
+gen_refuses "an outdated step after updating that is no sentence" outdated.tsv "newtool${T}New${T}all${T}npm${T}new-tool${T}<1.0${T}a hole${T}https://example.com${T}-${T}restart it"
+gen_refuses "an outdated line with an eleventh column" outdated.tsv "newtool${T}New${T}all${T}npm${T}new-tool${T}<1.0${T}a hole${T}https://example.com${T}low${T}Restart it.${T}x"
+gen_refuses "outdated lines of one advisory with two steps after updating" outdated.tsv 'edit:$1 == "xum" && $5 == "mux" { $10 = "Restart it." } { print }'
+gen_refuses "an outdated step after updating with a quote" outdated.tsv "newtool${T}New${T}all${T}npm${T}new-tool${T}<1.0${T}a hole${T}https://example.com${T}-${T}Don't open it."
+gen_refuses "outdated lines of one advisory with two severities" outdated.tsv 'edit:$1 == "xum" && $5 == "mux" { $9 = "low" } { print }'
 gen_refuses "an outdated line of another kind"         outdated.tsv "newtool${T}New${T}all${T}exe${T}new-tool${T}<1.0${T}a hole${T}https://example.com"
 gen_refuses "an outdated range that does not parse"    outdated.tsv "newtool${T}New${T}all${T}npm${T}new-tool${T}<=1.0${T}a hole${T}https://example.com"
 gen_refuses "an outdated line that disagrees with its tool" outdated.tsv "cursor${T}Cursor${T}mac${T}plist${T}~/x/Info.plist${T}<4.0${T}a malicious agent could escape the sandbox${T}https://github.com/cursor/cursor/security/advisories/GHSA-3p48-7v9f-v5cw"

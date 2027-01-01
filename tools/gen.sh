@@ -175,10 +175,10 @@ bad=$(awk '/^#pass$/ { if (!rows || last) print "data/keys.tsv: a #pass line wit
           else { p = $3; ok = ok && gsub(/\/\*\//, "/x/", p) <= 1 && path_ok(p) }
           pos = 0; for (i = 5; i <= NF; i++) { if (!pat_ok($i)) ok = 0; if ($i !~ /^!/) pos++ }; if (pos == 0) ok = 0
           if (!ok) print "data/auto-approve.tsv: " $0 }'
-      # Lines of one tool must agree on its name, and lines of one advisory of a tool on its range and hole.
+      # Lines of one tool must agree on its name, and lines of one advisory of a tool on every column after its path.
       rows data/outdated.tsv | awk -F '\t' "$PATH_OK"'
         function ver(s) { return s ~ /^[0-9]+(\.[0-9]+)*$/ }
-        { ok = NF == 8 && $1 ~ /^[a-z0-9]+$/ && $2 != "" && $2 !~ /[\047"`$|\\]/ && $3 ~ /^(all|mac|linux|win)$/ && $4 ~ /^(plist|folder|npm|mcparg)$/
+        { ok = NF >= 8 && NF <= 10 && $1 ~ /^[a-z0-9]+$/ && $2 != "" && $2 !~ /[\047"`$|\\]/ && $3 ~ /^(all|mac|linux|win)$/ && $4 ~ /^(plist|folder|npm|mcparg)$/
           if ($4 ~ /^(plist|folder)$/) ok = ok && path_ok($5); else ok = ok && $5 ~ /^(@[a-z0-9._~-]+\/)?[a-z0-9._~-]+$/
           if ($4 == "plist") ok = ok && $5 ~ /\/Info\.plist$/
           n = split($6, r, " ")
@@ -186,7 +186,9 @@ bad=$(awk '/^#pass$/ { if (!rows || last) print "data/keys.tsv: a #pass line wit
           ok = ok && ((n == 1 && r[1] ~ /^</ && ver(substr(r[1], 2))) || (n == 2 && r[1] ~ /^>=/ && ver(substr(r[1], 3)) && ((r[2] ~ /^<[0-9]/ && ver(substr(r[2], 2))) || (r[2] ~ /^<=/ && ver(substr(r[2], 3))))))
           ok = ok && $7 != "" && $7 !~ /[\047"`$|\\]/ && $8 ~ /^https:\/\/[^ \047"`$|\\]+$/
           if (($1 in same) && same[$1] != $2) ok = 0; same[$1] = $2
-          a = $1 "\t" $8; k = $6 "\t" $7; if ((a in adv) && adv[a] != k) ok = 0; adv[a] = k
+          if (NF >= 9) ok = ok && $9 ~ /^(critical|high|medium|low|-)$/
+          if (NF == 10) ok = ok && $10 ~ /^[A-Z].*\.$/ && $10 !~ /[\047"`$|\\]/
+          a = $1 "\t" $8; k = $6 "\t" $7 "\t" $9 "\t" $10; if ((a in adv) && adv[a] != k) ok = 0; adv[a] = k
           if (!ok) print "data/outdated.tsv: " $0 }'
       # An extension that shipped malware means a compromised machine: an update-level incident is refused.
       # The os column says where its malware could run; elsewhere it is a malicious extension to remove.
@@ -860,7 +862,7 @@ awk '/^# >>> agents[: ]/ { on = 1; next } /^# <<< agents$/ { exit }
     w = code($7); if ($4 != "all") w = w " (" oss($4) " only)"; if ($8 != "-") rfn[k] = esc($8)
     rff[k] = add(rff[k], w); rfp[k] = add(rfp[k], w ($8 != "-" ? " (" esc($8) ")" : "")); next }
   $1 == "auto-approve" { k = $2 "\t" $5; if (!(k in aa)) { aa[k] = 1; ao[++nao] = k }; af[k] = add(af[k], code($4)); next }
-  $1 == "outdated" { k = $2 "\t" $7 "\t" $8; if (!(k in oo)) { oo[k] = 1; ok[++no] = k; onm[k] = $3; orng[k] = range($7); ohole[k] = $8; oadv[k] = $9 }
+  $1 == "outdated" { k = $2 "\t" $7 "\t" $8; if (!(k in oo)) { oo[k] = 1; ok[++no] = k; onm[k] = $3; orng[k] = range($7); ohole[k] = $8; oadv[k] = $9; osev[k] = $10 == "" || $10 == "-" ? "not rated" : $10; oaft[k] = $11 }
     w = $5 == "plist" ? "the app" : $5 == "folder" ? "its version folder" : $5 == "npm" ? "npm installs" : "MCP configs"
     if (index(", " owh[k] ", ", ", " w ", ") == 0) owh[k] = add(owh[k], w)
     s = $4 == "all" ? "all" : oss($4); if (index(", " oos[k] ", ", ", " s ", ") == 0) oos[k] = add(oos[k], s); next }
@@ -906,10 +908,10 @@ awk '/^# >>> agents[: ]/ { on = 1; next } /^# <<< agents$/ { exit }
     print ""
     print "### Versions with a published security fix"
     print ""
-    print "| Tool | Versions | What the hole allows | Read from | Advisory |"
-    print "|---|---|---|---|---|"
+    print "| Tool | Versions | What the hole allows | Severity | Read from | Advisory |"
+    print "|---|---|---|---|---|---|"
     for (i = 1; i <= no; i++) { k = ok[i]; s = oos[k] == "all" ? "" : " (" oos[k] ")"; a = oadv[k]; t = a; sub(/\/$/, "", t); sub(/.*\//, "", t)
-      print "| " esc(onm[k]) s " | " esc(orng[k]) " | " esc(ohole[k]) " | " owh[k] " | [" t "](" a ") |" }
+      print "| " esc(onm[k]) s " | " esc(orng[k]) " | " esc(ohole[k]) (oaft[k] == "" ? "" : ". Also: " esc(oaft[k])) " | " osev[k] " | " owh[k] " | [" t "](" a ") |" }
     print ""
     print "## 2. MCP servers and project settings"
     print ""
