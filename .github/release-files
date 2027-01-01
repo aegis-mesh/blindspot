@@ -22,6 +22,6 @@ blindspot-fleet.sh built
 blindspot-fleet.ps1 built
 # The test suites and their helpers: maintainers and CI run them from a checkout.
 tests/* unreleased
-# The maintainers' tools (gen.sh, release.sh, the review guard, strip-comments.ps1, which gen.sh
-# runs to build blindspot-fleet.ps1): run from a checkout, never from a release.
+# The maintainers' tools (gen.sh, release.sh, the review guard, strip-comments.ps1 and
+# pack-check.ps1, which gen.sh runs to build blindspot-fleet.ps1): run from a checkout, never from a release.
 tools/* unreleased

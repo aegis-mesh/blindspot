@@ -5751,14 +5751,45 @@ else
   then ok "strip-comments: Windows PowerShell 5.1 parses the copy and prints the same SHA-256"
   else bad "strip-comments: Windows PowerShell 5.1 parses the copy and prints the same SHA-256" "parse: $(tr '\r\n' '  ' < "$SC/parse51.txt"); exit $_rc: $(head -c 200 "$SC/sha51.txt"); pwsh: $(cat "$SC/sha.txt")"; fi
 fi
+# tools/pack-check.ps1 gives back every byte: of the built check, and of a script with rows it groups,
+# rows it must not, a tab, no line end at the end, and one of each length mod 7, as base91 takes bits by 13 or 14.
+_ps=$("$PWSH" -NoProfile -NonInteractive -File tools/pack-check.ps1 -Unpack "$FW/bf/blindspot-fleet.ps1" "$SC/unpacked.ps1" 2>&1); _d=""
+[ "$_ps" = "$(cat "$SC/sha.txt")" ] && cmp -s "$SC/unpacked.ps1" "$SC/check.ps1" || _d=" the built check ($_ps)"
+for _n in 0 1 2 3 4 5 6; do
+  { printf "a 1 x\na 2 x\na 3 x\n\na 4 x\na 5 y\nb 5 y\nb 6 y z\nb 7 y z\n  c d\n  c d\n\ttab ~ ' \" \\ \140\n\n"; printf '%*s' "$_n" ''; printf 'end 1 2\nend 2 2'; } > "$SC/odd.ps1"
+  "$PWSH" -NoProfile -NonInteractive -File tools/pack-check.ps1 "$SC/odd.ps1" "$SC/odd.txt" > /dev/null 2>&1
+  { printf '$PackedCheck = \047'; cat "$SC/odd.txt"; printf '\047\n'; } > "$SC/odd-built.ps1"; rm -f "$SC/odd.out" "$SC/odd.txt"
+  "$PWSH" -NoProfile -NonInteractive -File tools/pack-check.ps1 -Unpack "$SC/odd-built.ps1" "$SC/odd.out" > /dev/null 2>&1
+  cmp -s "$SC/odd.ps1" "$SC/odd.out" || _d="$_d $_n"
+done
+if [ -z "$_d" ]; then ok "pack-check: what it packs unpacks to the same bytes"; else bad "pack-check: what it packs unpacks to the same bytes" "differs:$_d"; fi
+# Text that is damaged or cut short never starts a check, with the SHA-256 left as built.
+_d=""
+for _e in changed cut empty; do
+  python3 -c 'import re, sys
+kind, src, dst = sys.argv[1:]
+def edit(m):
+    t = m.group(2)
+    return m.group(1) + {"changed": t[:5000] + "####" + t[5004:], "cut": t[:5000], "empty": "#"}[kind] + m.group(3)
+open(dst, "w").write(re.sub(r"(?m)^(\$PackedCheck = \x27)(.*)(\x27)$", edit, open(src).read()))' "$_e" "$FW/bf/blindspot-fleet.ps1" "$FW/bfrun/blindspot-cut.ps1"; : > "$FW/argv.log"; rm -rf "$FW/bfcut"; fw_home bfcut
+  FW_SCRIPT="$FW/bfrun/blindspot-cut.ps1" fw_run bfcut "$FW/bfcut"
+  ! cmp -s "$FW/bf/blindspot-fleet.ps1" "$FW/bfrun/blindspot-cut.ps1" && grep -qE ' reason=unpack \| ' "$FW/bfcut.out" && [ ! -s "$FW/argv.log" ] && [ -z "$(find "$FW/bfcut" -name gird-check.ps1)" ] || _d="$_d [$_e: $(head -c 200 "$FW/bfcut.out")]"
+done
+if [ -z "$_d" ]; then ok "fleet: a packed check damaged or cut short is never written or started, reason=unpack"; else bad "fleet: a packed check damaged or cut short is never written or started, reason=unpack" "$_d"; fi
+if [ -n "$WINONLY" ]; then skip "pack-check: Windows PowerShell 5.1 unpacks the same bytes" "$WINONLY: Windows PowerShell 5.1 runs only on Windows"
+else
+  _ps=$("$_w51" -NoProfile -ExecutionPolicy Bypass -File 'tools\pack-check.ps1' -Unpack "$(cygpath -w "$FW/bf/blindspot-fleet.ps1")" < /dev/null 2>&1 | tr -d '\r\n')
+  if [ "$_ps" = "$(tr -d '\r\n' < "$SC/sha.txt")" ]; then ok "pack-check: Windows PowerShell 5.1 unpacks the same bytes"; else bad "pack-check: Windows PowerShell 5.1 unpacks the same bytes" "$(printf '%s' "$_ps" | head -c 200)"; fi
+fi
 # A packed copy edited by hand, its SHA-256 left as built, fails --check.
-{ cat "$SC/check.ps1"; printf 'Write-Output edited\n'; } | gzip -9 -n -c | base64 | tr -d '\n\r' > "$SC/edited.b64"
+{ cat "$SC/check.ps1"; printf 'Write-Output edited\n'; } > "$SC/edited.ps1"
+"$PWSH" -NoProfile -NonInteractive -File tools/pack-check.ps1 "$SC/edited.ps1" "$SC/edited.txt" 2> "$SC/edited.err"
 cp "$FW/bf/blindspot-fleet.ps1" "$SC/built.ps1"
-sed "s|^\\\$PackedCheck = '[A-Za-z0-9+/=]*'\$|\$PackedCheck = '$(sed 's/[|&]/\\&/g' "$SC/edited.b64")'|" "$SC/built.ps1" > "$FW/bf/blindspot-fleet.ps1"
+awk -v t="$SC/edited.txt" '/^\$PackedCheck = / { getline l < t; print "$PackedCheck = \047" l "\047"; next } { print }' "$SC/built.ps1" > "$FW/bf/blindspot-fleet.ps1"
 (cd "$FW/bf" && PWSH="$PWSH" bash tools/gen.sh --check > "$SC/edited-check.log" 2>&1); _rc=$?
 cp "$SC/built.ps1" "$FW/bf/blindspot-fleet.ps1"
 (cd "$FW/bf" && PWSH="$PWSH" bash tools/gen.sh --check > "$SC/built-check.log" 2>&1); _rc2=$?
-if [ "$_rc" -ne 0 ] && grep -q 'blindspot-fleet.ps1 is out of date .* or was edited' "$SC/edited-check.log" && [ "$_rc2" -eq 0 ]; then ok "fleet: a hand-edited packed copy fails tools/gen.sh --check"
+if [ -s "$SC/edited.txt" ] && [ "$_rc" -ne 0 ] && grep -q 'blindspot-fleet.ps1 is out of date .* or was edited' "$SC/edited-check.log" && [ "$_rc2" -eq 0 ]; then ok "fleet: a hand-edited packed copy fails tools/gen.sh --check"
 else bad "fleet: a hand-edited packed copy fails tools/gen.sh --check" "edited: exit $_rc $(head -n 2 "$SC/edited-check.log"); as built: exit $_rc2 $(head -n 2 "$SC/built-check.log")"; fi
 # A line added inside the packed block, beside its two lines, fails --check too.
 awk '{ print } /^\$PackedSha = / { print "[Console]::Out.WriteLine(\"injected\")" }' "$SC/built.ps1" > "$FW/bf/blindspot-fleet.ps1"

@@ -18,7 +18,7 @@
 # (data/account-run.tsv, written into the fleet scripts, and checked against what gird-check.sh and
 # gird-check.ps1 print), the OWASP Agentic Top 10 risk of each kind of finding (data/owasp.tsv), and the
 # MITRE references and NIST CSF outcomes gird-report.ps1 shows (data/mitre.tsv), with gird-report.ps1's
-# shared block copied into gird-intune.ps1. The
+# shared block copied into gird-intune.ps1, and gird-fleet.ps1's unpack block into tools/pack-check.ps1. The
 # scripts stay single files people can download and check. It also writes the lists in
 # docs/checks.md, between "<!-- >>> checks" and "<!-- <<< checks -->".
 #
@@ -1202,6 +1202,9 @@ splice() { # file block-name generated-file
 awk '/^# >>> shared[: ]/ { on = 1; print "# >>> shared: copied from gird-report.ps1 by tools/gen.sh. Edit it there, then run it."; next }
   on { print } /^# <<< shared$/ { exit }' gird-report.ps1 > "$WORK/shared.ps1"
 grep -q '^# <<< shared$' "$WORK/shared.ps1" || { echo "gird-report.ps1 has no shared block"; exit 1; }
+awk '/^# >>> unpack[: ]/ { on = 1; print "# >>> unpack: copied from gird-fleet.ps1 by tools/gen.sh. Edit it there, then run it."; next }
+  on { print } /^# <<< unpack$/ { exit }' gird-fleet.ps1 > "$WORK/unpack.ps1"
+grep -q '^# <<< unpack$' "$WORK/unpack.ps1" || { echo "gird-fleet.ps1 has no unpack block"; exit 1; }
 awk '/^# >>> owned-walk[: ]/ { on = 1; print "# >>> owned-walk: copied from gird-check.sh by tools/gen.sh. Edit it there, then run it."; next }
   on { print } /^# <<< owned-walk$/ { exit }' gird-check.sh > "$WORK/owned-walk.sh"
 grep -q '^# <<< owned-walk$' "$WORK/owned-walk.sh" || { echo "gird-check.sh has no owned-walk block"; exit 1; }
@@ -1210,11 +1213,12 @@ awk '/^# >>> owasp-derive[: ]/ { on = 1; print "# >>> owasp-derive: copied from 
 grep -q '^# <<< owasp-derive$' "$WORK/owasp-derive.sh" || { echo "gird-check.sh has no owasp-derive block"; exit 1; }
 
 RC=$AR_RC
-for f in gird-check.sh gird-check.ps1 gird-fleet.sh gird-fleet.ps1 gird-report.ps1 gird-intune.ps1; do
+for f in gird-check.sh gird-check.ps1 gird-fleet.sh gird-fleet.ps1 gird-report.ps1 gird-intune.ps1 tools/pack-check.ps1; do
   if [ "$f" = gird-fleet.sh ]; then blocks="owned-walk keys auto-approve remote-commands agents incidents indicators outdated platforms account-run-keys owasp owasp-derive"
   elif [ "$f" = gird-fleet.ps1 ]; then blocks="agents fleet-tables"
   elif [ "$f" = gird-report.ps1 ]; then blocks="mitre"
   elif [ "$f" = gird-intune.ps1 ]; then blocks="shared"
+  elif [ "$f" = tools/pack-check.ps1 ]; then blocks="unpack"
   else blocks="keys public-values sessions planted auto-approve remote-commands incidents bad-pypi indicators bad-npm bad-extensions ssh-keys outdated platforms actions folder-vars agents report-lists mcp-files term-programs owasp"; fi
   ext=${f##*.}; cp "$f" "$WORK/b"
   for blk in $blocks; do
@@ -1281,11 +1285,11 @@ fi
 
 # --- blindspot-fleet.ps1, the one file an MDM runs ------------------------------
 # gird-fleet.ps1 with gird-check.ps1 packed inside it, both without their comments (tools/strip-comments.ps1,
-# which needs PowerShell), the check gzip-compressed and base64-encoded, and the SHA-256 of that copy. Built from
+# which needs PowerShell), the check as the text tools/pack-check.ps1 makes of it, and the SHA-256 of that copy. Built from
 # the files as they are here and never checked in: tools/gen.sh builds it for each release. Intune
 # takes a script of under 200 KB, so --check builds it and fails at 200 KB or more (size_ok), or when the check
 # it unpacks is not gird-check.ps1 without its comments byte for byte. A blindspot-fleet.ps1 already
-# here must be that build too, apart from how gzip compressed it.
+# here must be that build too, apart from how deflate compressed it.
 PWSH=${PWSH:-$(command -v pwsh 2> /dev/null || true)}
 if [ -z "$PWSH" ] || [ ! -x "$PWSH" ]; then
   echo "blindspot-fleet.ps1 not built: removing gird-check.ps1's comments needs PowerShell. Put pwsh on PATH or set PWSH=/path/to/pwsh." >&2
@@ -1302,21 +1306,23 @@ if ! awk '$0 == "$PackedCheck = \047\047" { print "# >>> packed-check"; print; c
     on { if ($0 != "$PackedSha = \047\047") exit 1; print; print "# <<< packed-check"; on = 0; next } { print } END { if (c != 1 || on) exit 1 }' "$WORK/stripped-fleet.ps1" > "$WORK/fleet.ps1"; then
   echo "blindspot-fleet.ps1 not built: gird-fleet.ps1's packed-check block needs the lines \$PackedCheck = '' and \$PackedSha = '', once"; exit 1
 fi
-gzip -9 -n -c < "$WORK/stripped-check.ps1" | base64 | tr -d '\n\r' > "$WORK/packed.b64"
+if ! "$PWSH" -NoProfile -NonInteractive -File tools/pack-check.ps1 "$WORK/stripped-check.ps1" "$WORK/packed.txt"; then
+  echo "blindspot-fleet.ps1 not built: tools/pack-check.ps1 could not pack gird-check.ps1"; exit 1
+fi
 _sha=$(sha < "$WORK/stripped-check.ps1")
 { printf '# >>> packed-check: gird-check.ps1 without its comments, written into blindspot-fleet.ps1 by tools/gen.sh.\n'
-  printf '$PackedCheck = \047%s\047\n' "$(cat "$WORK/packed.b64")"
+  printf '$PackedCheck = \047%s\047\n' "$(cat "$WORK/packed.txt")"
   printf '$PackedSha = \047%s\047\n# <<< packed-check\n' "$_sha"; } > "$WORK/packed-check.ps1"
 splice "$WORK/fleet.ps1" packed-check "$WORK/packed-check.ps1" > "$WORK/blindspot-fleet.ps1" || exit 1
 _sz=$(wc -c < "$WORK/blindspot-fleet.ps1" | tr -d ' ')
 size_ok blindspot-fleet.ps1 "$_sz" 204800 204,800 "200 KB" Intune || RC=1
-unpacked() { sed -n "s|^\\\$PackedCheck = '\\([A-Za-z0-9+/=]*\\)'\$|\\1|p" "$1" | base64 -d 2> /dev/null | gzip -dc 2> /dev/null | sha; }
+unpacked() { "$PWSH" -NoProfile -NonInteractive -File tools/pack-check.ps1 -Unpack "$1" 2> /dev/null; }
 if [ "$(unpacked "$WORK/blindspot-fleet.ps1")" != "$_sha" ]; then echo "blindspot-fleet.ps1 does not unpack to gird-check.ps1 without its comments"; RC=1; fi
 if [ "$CHECK" -eq 1 ] && [ -f blindspot-fleet.ps1 ]; then
   splice blindspot-fleet.ps1 packed-check "$WORK/packed-check.ps1" > "$WORK/here.ps1" 2> /dev/null || : > "$WORK/here.ps1"
   # The packed block holds its two lines and nothing else: the rest of the file is compared above.
-  _pb=$(awk -v sha="$_sha" '/^# >>> packed-check[: ]/ { on = 1; next } /^# <<< packed-check$/ { on = 0; next }
-    on { n++; if ($0 ~ /^\$PackedCheck = \047[A-Za-z0-9+\/=]*\047$/) c++; else if ($0 == "$PackedSha = \047" sha "\047") h++; else x++ }
+  _pb=$(LC_ALL=C awk -v sha="$_sha" '/^# >>> packed-check[: ]/ { on = 1; next } /^# <<< packed-check$/ { on = 0; next }
+    on { n++; if ($0 ~ /^\$PackedCheck = \047[#-&(-~]*\047$/) c++; else if ($0 == "$PackedSha = \047" sha "\047") h++; else x++ }
     END { print (n == 2 && c == 1 && h == 1 && !x) ? "ok" : "no" }' blindspot-fleet.ps1)
   if ! cmp -s "$WORK/here.ps1" "$WORK/blindspot-fleet.ps1" || [ "$(unpacked blindspot-fleet.ps1)" != "$_sha" ] || [ "$_pb" != ok ]; then
     echo "blindspot-fleet.ps1 is out of date with gird-fleet.ps1 and gird-check.ps1, or was edited: run bash tools/gen.sh"; RC=1
