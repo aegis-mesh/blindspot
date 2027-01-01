@@ -129,6 +129,8 @@
 #     which SafeDep's post and GitHub's malware advisory GHSA-mhjf-v53x-7p87 (OpenSSF's MAL-2026-16476) name.
 #     0.1.22 and 0.1.24, published between them the same day, are clean. The Python package of the same
 #     attack is in data/bad-pypi.tsv (memtensorpy).
+#   vite-plugin-asset-stamp 1.0.0 and 1.0.1, 31 December 2026 (assetstamp): GitHub's malware advisory
+#     GHSA-752f-g3mq-7vrg (OpenSSF's MAL-2027-2). Both are the only versions published, after an empty 0.0.0-stage.
 # npm's registry dates every listed version of the AntV, Red Hat and Mini Shai-Hulud waves to its wave's
 # days (19 May, 1 June, and 29 and 30 April 2026), except @cap-js/openapi 1.4.1 (above). A version it
 # dates before a wave is not listed and has a skip line below.
@@ -3781,3 +3783,5 @@ mcp-sequential-thinking-kit	1.0.2	mcpkit
 @memtensor/memos-cloud-openclaw-plugin	0.1.21	memtensor
 @memtensor/memos-cloud-openclaw-plugin	0.1.23	memtensor
 @memtensor/memos-cloud-openclaw-plugin	0.1.25	memtensor
+vite-plugin-asset-stamp	1.0.0	assetstamp
+vite-plugin-asset-stamp	1.0.1	assetstamp

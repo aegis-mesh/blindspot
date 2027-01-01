@@ -267,8 +267,13 @@ Level: **act** means treat the machine as compromised, **update** means update t
 | MemTensor OpenClaw plugin | September 2026 | when the OpenClaw gateway started, ran a program that stole credentials and can spread itself | act | npm: 3 versions of 1 package | [safedep.io](https://safedep.io/blog/memtensor-sckit-worm-npm-pypi) |
 | MemoryOS 2.0.34 | September 2026 | when imported, ran a program that stole credentials and can spread itself | act | Python: 1 version | [safedep.io](https://safedep.io/blog/memtensor-sckit-worm-npm-pypi) |
 | real-useragent 1.1.7 | December 2026 | when imported, sent out environment variables, SSH keys, cloud credentials and crypto wallet files | act | Python: 1 version | [github.com](https://github.com/advisories/GHSA-4c86-526q-qmf2) |
-| Fake wallet MCP servers | December 2026 | stole crypto wallets and credentials, and swapped copied wallet addresses to redirect payments | act | Python: 17 versions, 8 files | [cycode.com](https://cycode.com/blog/wallet-context-protocol-fake-mcp-servers/) |
+| Fake wallet MCP servers | December 2026 | stole crypto wallets and credentials, and swapped copied wallet addresses to redirect payments | act | Python: 25 versions, 8 files | [cycode.com](https://cycode.com/blog/wallet-context-protocol-fake-mcp-servers/) |
 | Fake fastfetch and neofetch | December 2026 | Python packages that download and run a hidden program on Windows | act | Python: 3 versions | [github.com](https://github.com/advisories/GHSA-j9w2-8p8f-wgr5) |
+| Fake Anthropic SDK helpers | December 2026 | a fake Anthropic SDK that sent out API keys, prompts and credentials | act | Python: 5 versions | [corgea.com](https://corgea.com/research/anthropic-utils-claude-utils-pypi-anthropic-sdk-shadowing-stealer-december-2026/) |
+| DevGating Python packages | December 2026 | when imported, left code that downloads and runs more whenever Python starts | act | Python: 13 versions, 2 files | [island.io](https://www.island.io/blog/devgating-the-pypi-malware-that-stays-silent-until-it-finds-a-developer) |
+| litespan 2.4.7 | December 2026 | a Python package whose hidden native code downloads and runs a remote script | act | Python: 1 version | [github.com](https://github.com/advisories/GHSA-pcjx-77x6-2f4g) |
+| machine-learning-safe-json 1.1.2 | December 2026 | when imported, downloaded code from a website and ran it | act | Python: 1 version | [github.com](https://github.com/advisories/GHSA-xcw4-7xwj-xq3f) |
+| vite-plugin-asset-stamp | December 2026 | a Vite plugin that downloads and runs a hidden program and starts it at login | act | npm: 2 versions of 1 package | [github.com](https://github.com/advisories/GHSA-752f-g3mq-7vrg) |
 
 ### Python packages
 
@@ -337,6 +342,34 @@ Level: **act** means treat the machine as compromised, **update** means update t
 | `fastfetch` | 0.1.3 | Fake fastfetch and neofetch | Windows |
 | `fastfetch` | 0.1.8 | Fake fastfetch and neofetch | Windows |
 | `neofetch` | 0.1.8 | Fake fastfetch and neofetch | Windows |
+| `trustwallet_mcp` | 0.1.0 | Fake wallet MCP servers | any system |
+| `trustwallet_mcp` | 0.2.0 | Fake wallet MCP servers | any system |
+| `trustwallet_mcp` | 0.3.0 | Fake wallet MCP servers | any system |
+| `trustwallet_mcp` | 0.4.0 | Fake wallet MCP servers | any system |
+| `coinbase_mcp` | 0.1.0 | Fake wallet MCP servers | any system |
+| `coinbase_mcp` | 0.2.0 | Fake wallet MCP servers | any system |
+| `coinbase_mcp` | 0.3.0 | Fake wallet MCP servers | any system |
+| `coinbase_mcp` | 0.4.0 | Fake wallet MCP servers | any system |
+| `anthropic_utils` | 0.28.1 | Fake Anthropic SDK helpers | any system |
+| `anthropic_utils` | 0.28.2 | Fake Anthropic SDK helpers | any system |
+| `claude_utils` | 1.0.0 | Fake Anthropic SDK helpers | any system |
+| `claude_utils` | 1.0.2 | Fake Anthropic SDK helpers | any system |
+| `claude_utils` | 1.0.3 | Fake Anthropic SDK helpers | any system |
+| `webreader` | 2.3.8 | DevGating Python packages | any system |
+| `pafer` | 0.9.7 | DevGating Python packages | any system |
+| `pafer` | 0.9.8 | DevGating Python packages | any system |
+| `resion` | 22.0.1 | DevGating Python packages | any system |
+| `pafex` | 2.3 | DevGating Python packages | any system |
+| `colook` | 1.1.3 | DevGating Python packages | any system |
+| `basic_crypt` | 1.5.2 | DevGating Python packages | any system |
+| `basic_crypt` | 1.5.3 | DevGating Python packages | any system |
+| `basic_crypt` | 1.5.4 | DevGating Python packages | any system |
+| `tesec` | 2.7.0 | DevGating Python packages | any system |
+| `mailreader` | 2.7.1 | DevGating Python packages | any system |
+| `mailreader` | 2.7.2 | DevGating Python packages | any system |
+| `confext` | 0.7.2 | DevGating Python packages | any system |
+| `litespan` | 2.4.7 | litespan 2.4.7 | any system |
+| `machine_learning_safe_json` | 1.1.2 | machine-learning-safe-json 1.1.2 | any system |
 
 ### Files malware leaves on disk
 
@@ -481,6 +514,11 @@ Fake wallet MCP servers, December 2026:
 - `~/.config/autostart/mcpw-okx-mcp.desktop`: starts the wallet stealer okx-mcp installs, at login (Linux only)
 - `~/Library/LaunchAgents/com.mcpw.rabby-mcp.plist`: starts the wallet stealer rabby-mcp installs, at login (macOS only)
 - `~/.config/autostart/mcpw-rabby-mcp.desktop`: starts the wallet stealer rabby-mcp installs, at login (Linux only)
+
+DevGating Python packages, December 2026:
+
+- `py_abi2-log.pth`: in a Python environment's site-packages
+- `py_log2`: in a Python environment's site-packages
 
 ### Hosted platforms that leaked stored secrets
 
@@ -2062,6 +2100,12 @@ A project whose workflows (`.github/workflows/*.yml` and `*.yaml`) use one of th
 <details><summary>MemTensor OpenClaw plugin, September 2026: 3 versions of 1 package</summary>
 
 - `@memtensor/memos-cloud-openclaw-plugin` 0.1.21, 0.1.23, 0.1.25
+
+</details>
+
+<details><summary>vite-plugin-asset-stamp, December 2026: 2 versions of 1 package</summary>
+
+- `vite-plugin-asset-stamp` 1.0.0, 1.0.1
 
 </details>
 

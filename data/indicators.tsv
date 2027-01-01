@@ -120,6 +120,11 @@
 # LaunchAgent (macOS) the first four packages add, mcpw-<package>.desktop and com.mcpw.<package>.plist. No line for
 # the later packages, as no source gives their full file names, nor for the WalletMCP value in Windows' Run key
 # (no kind reads the registry): the incident's fix names all of them.
+# DevGating: Island's post, which names the py_abi2-log.pth and the py_log2 folder mailreader leaves in site-packages.
+# No line for _distutils_hack/__base__.py, which colook's helper leaves (a site line is one name, and setuptools has that
+# folder too), nor for ~/pip3-update.py, which starts nothing at login: the incident's fix names both.
+# vite-plugin-asset-stamp (assetstamp): its advisory names a systemd user unit and an autostart entry, but not their
+# folders, and cache-update is a name other software could use, so they have no line: the incident's fix names them.
 # MemTensor (memtensor, memtensorpy): SafeDep names two state folders, ~/.openclaw/.cache/runtime and
 # ~/.memos/.cache/runtime, but nothing that starts at login, so they have no line: each incident's fix names one.
 # alone     optional, a startup line of an incident whose packages are only editor extensions: the file
@@ -202,3 +207,5 @@ mcpwallet	mac	startup	no	~/Library/LaunchAgents/com.mcpw.okx-mcp.plist	starts th
 mcpwallet	linux	startup	no	~/.config/autostart/mcpw-okx-mcp.desktop	starts the wallet stealer okx-mcp installs, at login
 mcpwallet	mac	startup	no	~/Library/LaunchAgents/com.mcpw.rabby-mcp.plist	starts the wallet stealer rabby-mcp installs, at login
 mcpwallet	linux	startup	no	~/.config/autostart/mcpw-rabby-mcp.desktop	starts the wallet stealer rabby-mcp installs, at login
+devgating	all	site	no	py_abi2-log.pth	-
+devgating	all	site	no	py_log2	-
