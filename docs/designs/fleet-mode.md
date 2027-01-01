@@ -894,8 +894,9 @@ the SHA-256 of what is inside, and writes it to the second path:
 pwsh -NoProfile -File tools/pack-check.ps1 -Unpack blindspot-fleet.ps1 inside.ps1
 ```
 
-Unpacking is written for Windows PowerShell 5.1 too, with a Windows-only test. Comparing `inside.ps1` with the copy `strip-comments.ps1`
-writes shows they are the same file.
+Comparing `inside.ps1` with the copy `strip-comments.ps1` writes shows they are the same file. This only
+reads what is packed. It does not show that the rest of the file is unchanged: `SHA256SUMS` and
+`tools/gen.sh --check` do.
 
 The SHA-256 is the same on every machine that builds it. The packed text in `$PackedCheck` may not
 be: two versions of PowerShell can compress the same file differently. That is why `--check` compares
@@ -922,7 +923,8 @@ of what it unpacked with `$PackedSha` before it writes the copy, and again befor
 that is damaged or cut short is a failed run with `reason=unpack`.
 
 `Unpack-Check` is plain PowerShell and the .NET classes Windows PowerShell 5.1 has: no `Add-Type`.
-It takes about 0.3 seconds in PowerShell 7.4 on a Mac; it has not been timed on Windows PowerShell 5.1.
+It takes about 0.3 seconds in PowerShell 7.4 on a Mac. `tests/windows-5.1.ps1` runs it on Windows
+PowerShell 5.1 in CI and prints the time it took.
 Its home is `gird-fleet.ps1`, and `tools/gen.sh` copies it into `tools/pack-check.ps1`.
 
 The rest of `blindspot-fleet.ps1` is not packed, though that would save some more: an admin reads it before
@@ -1209,8 +1211,9 @@ must never touch.
   `gird-fleet.ps1` without its comments. A packed copy edited by hand fails `tools/gen.sh --check`.
 - `tools/pack-check.ps1` gives back every byte of the check, and of small scripts with rows it must
   group, rows it must not, and lengths that end base91 at each place. Packed text that is changed, cut
-  short or empty starts nothing and writes no check: `reason=unpack`. On Windows, Windows PowerShell
-  5.1 unpacks the same bytes.
+  in half or replaced by one character starts nothing and writes no check: `reason=unpack`. A script
+  that could not come back the same is refused, and nothing is written. Windows PowerShell 5.1 unpacks
+  the same bytes.
 - `gird-check.ps1` without its comments parses, prints the same `-AccountRun` lines and the same
   `-Offline -Full` report for the suites' fixtures, and has the same strings, here-strings and
   tables, token for token. In a small script, a `#` in a string, a here-string and a regex stays,

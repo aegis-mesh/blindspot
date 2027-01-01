@@ -215,8 +215,8 @@ when its SHA-256 matches its line in `SHA256SUMS`:
 (Get-FileHash .\blindspot-fleet.ps1).Hash -eq ((Select-String -Path .\SHA256SUMS -Pattern ' blindspot-fleet.ps1$').Line -split ' ')[0]
 ```
 
-The file is plain text. The part that starts the check, `gird-fleet.ps1`, keeps its comments, so you
-can read it before you deploy it.
+The file is plain text. To read it with its comments before you deploy it, open `gird-fleet.ps1` and
+`gird-check.ps1` from the same release: it is those two files without their comments, the second one packed.
 
 ### 2. Add it to your MDM
 

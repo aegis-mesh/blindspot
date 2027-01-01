@@ -5763,6 +5763,15 @@ for _n in 0 1 2 3 4 5 6; do
   cmp -s "$SC/odd.ps1" "$SC/odd.out" || _d="$_d $_n"
 done
 if [ -z "$_d" ]; then ok "pack-check: what it packs unpacks to the same bytes"; else bad "pack-check: what it packs unpacks to the same bytes" "differs:$_d"; fi
+# A script that could not come back the same is refused, and no text is written: byte 1, a byte above
+# 127, and two rows that differ only by a NUL, which PowerShell's -ceq reads as equal.
+_d=""
+for _e in 'a\001b\n' 'caf\303\251\n' 'a 1 x\na 2 x\000\na 3 x\n'; do
+  printf "$_e" > "$SC/no.ps1"; rm -f "$SC/no.txt"
+  "$PWSH" -NoProfile -NonInteractive -File tools/pack-check.ps1 "$SC/no.ps1" "$SC/no.txt" > "$SC/no.log" 2>&1; _rc=$?
+  [ "$_rc" -eq 1 ] && grep -q '^pack-check: ' "$SC/no.log" && [ ! -e "$SC/no.txt" ] || _d="$_d [$_e: exit $_rc $(head -c 200 "$SC/no.log")]"
+done
+if [ -z "$_d" ]; then ok "pack-check: a script it could not give back unchanged is refused"; else bad "pack-check: a script it could not give back unchanged is refused" "$_d"; fi
 # Text that is damaged or cut short never starts a check, with the SHA-256 left as built.
 _d=""
 for _e in changed cut empty; do

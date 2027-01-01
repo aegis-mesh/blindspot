@@ -126,7 +126,7 @@ PWSH=/path/to/pwsh bash tests/parity-run.sh
 - `tests/run-ps.sh` runs the same checks for `gird-check.ps1`, under PowerShell 7.
 - `tests/parity-run.sh` runs both suites, then checks every bash test has a twin.
 
-`bash tools/ci-local.sh` runs every job in `.github/workflows/ci.yml` on your machine, one at a time. The Ubuntu jobs run in a Linux container when `docker` answers (on a Mac, for example `brew install colima docker && colima start`); without it they are listed as skipped and the run is not a full CI run (exit 2). It exits 1 when a job fails. It runs your working tree, uncommitted changes included, and keeps PowerShell's download in `~/.cache/blindspot-ci`.
+`bash tools/ci-local.sh` runs every job in `.github/workflows/ci.yml` but the Windows one on your machine, one at a time. The Ubuntu jobs run in a Linux container when `docker` answers (on a Mac, for example `brew install colima docker && colima start`); without it they are listed as skipped and the run is not a full CI run (exit 2). It exits 1 when a job fails. It runs your working tree, uncommitted changes included, and keeps PowerShell's download in `~/.cache/blindspot-ci`.
 
 Run the suites above before you open a pull request, one at a time, never two at once. They run the scripts with `--offline` or against a local stand-in for gird.ai, so a test run never reaches the live counts. `tests/run.sh` and `tests/interactive.sh` each run on the bash that ships with macOS (3.2) and on a newer bash from your PATH if you have one. Maintainers run them again before merging.
 
