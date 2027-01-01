@@ -30,6 +30,8 @@ WORK=$(mktemp -d 2>/dev/null || mktemp -d -t blindspot)
 MOCK_PID=""
 trap '[ -n "$MOCK_PID" ] && { kill "$MOCK_PID"; wait "$MOCK_PID"; } 2>/dev/null; rm -rf "$WORK"' EXIT
 . tests/lib.sh
+. tests/data-values.sh
+case "$(uname -s)" in Darwin) DATA_OS=mac ;; *) DATA_OS=linux ;; esac   # the system pwsh runs the script on
 PATH=$(hide_platform_clis "$WORK/hostpath")
 command -v python3 >/dev/null 2>&1 || { echo "tests/run-ps.sh needs python3: it builds fixtures and runs the local mock with it"; exit 1; }
 
@@ -430,7 +432,7 @@ for E in net rg; do
   psrun "$SE/nldir" PATH="$WORK/bin:$SE/rgbin" GIRD_CHECK_SESSIONS_ENGINE=$E -- -Offline -AllSessions > "$SE/nldir-$E.txt" 2>&1
   has    "$E: a session folder name with a newline keeps the key with its agent" 'Claude Code +1 file: AWS' "$SE/nldir-$E.txt"
   _t0=$SECONDS
-  psrun "$SE/long" PATH="$WORK/bin:$SE/rgbin" GIRD_CHECK_SESSIONS_ENGINE=$E -- -Offline -AllSessions > "$SE/long-$E.txt" 2>&1
+  psrun "$SE/long" PATH="$WORK/bin:$SE/rgbin" GIRD_CHECK_SESSIONS_ENGINE=$E GIRD_CHECK_REGEX_TIMEOUT_MS=20000 -- -Offline -AllSessions > "$SE/long-$E.txt" 2>&1
   _dt=$((SECONDS - _t0))
   if grep -aq 'No keys in 2 agent session files' "$SE/long-$E.txt" && [ "$_dt" -lt 120 ]; then ok "$E: a key-shaped run of 2 MB is not a key and does not slow the check" "${_dt}s"
   else bad "$E: a key-shaped run of 2 MB is not a key and does not slow the check" "${_dt}s: $(grep -a 'agent session' "$SE/long-$E.txt" | head -n 2 | tr -s ' \n' '  ')"; fi
@@ -2431,7 +2433,7 @@ printf '{"permissions":{"allow":["Bash(OPENAI_API_KEY=your-openai-key-goes-here 
 psrun "$WORK/ph" GIRD_CHECK_COMPACT=1 -- -Offline 2>&1 | tr -s ' \n' '  ' > "$WORK/ph.txt"
 has    "a placeholder token is not a token"    'MCP servers +1 server, no tokens in their configs' "$WORK/ph.txt"
 has    "a placeholder key in an allow list is not a key" 'Allow lists +no saved commands with keys' "$WORK/ph.txt"
-has    "no leaks found: row 05 counts the leaks it checks" 'none of the 14 recent leaks or malware it checks' "$WORK/ph.txt"
+has    "no leaks found: row 05 counts the leaks it checks" 'none of the '"$(leaks_checked)"' recent leaks or malware it checks' "$WORK/ph.txt"
 
 echo "Zeabur and the LiteLLM leftovers"
 lp()  { psrun "$1" GIRD_CHECK_COMPACT=1 -- -Offline 2>&1 | tr -s ' \n' '  '; }
@@ -2442,7 +2444,7 @@ hasnot "no pyc, no malware flag"               'Act now|possible LiteLLM leftove
 # The editor-extension check is counted and has a row when clean; a folder that can't be read is said.
 lpf "$WORK/zb-none" > "$WORK/zb-none-full.txt"
 has    "a clean run shows the editor-extension check" 'Editor extensions +none of [0-9]+ bad versions or [0-9]+ bad extensions checked the extension folders of VS Code, Cursor, Windsurf, Devin Desktop, VSCodium, Kiro, Antigravity and Positron' "$WORK/zb-none-full.txt"
-has    "and section 5 counts it"                      'RECENT KEY LEAKS +14 checked' "$WORK/zb-none-full.txt"
+has    "and section 5 counts it"                      'RECENT KEY LEAKS +'"$(leaks_checked)"' checked' "$WORK/zb-none-full.txt"
 cp -R "$WORK/zb-none" "$WORK/zb-ext"; mkdir -p "$WORK/zb-ext/.cursor/extensions/some.theme-1.0.0"; chmod 000 "$WORK/zb-ext/.cursor/extensions"
 lpf "$WORK/zb-ext" > "$WORK/zb-ext.txt"; lp "$WORK/zb-ext" > "$WORK/zb-ext-c.txt"
 chmod 755 "$WORK/zb-ext/.cursor/extensions"
@@ -2616,12 +2618,12 @@ hasnot "a workspace set to false is not listed"       'p/calm/' "$D"
 has    "with the advice"                              'A prompt injection in anything the agent reads can then run commands on this computer\. Turn it off unless the agent runs in a sandbox\.' "$D"
 has    "and the fix"                                  'Turn off run-without-asking in the agents listed in section 1, unless they run in a sandbox\.' "$D"
 [ "$(uname -s)" = Darwin ] || SKIPPING="needs pwsh on macOS: Cursor's version is read from its app bundle"
-has    "Cursor below the fixed version" '! Cursor 2\.9\.1, update to 3\.1\.2 or later A malicious agent could escape the sandbox\. github\.com/cursor/cursor/security/advisories/GHSA-3p48-7v9f-v5cw An agent could replace the Python of a virtual environment to run commands outside the sandbox\. github\.com/cursor/cursor/security/advisories/GHSA-p9g2-cr55-cw9c' "$D"
+has    "Cursor below the fixed version" '! Cursor ([0-9.]+, )*2\.9\.1(, [0-9.]+)*, update to '"$(re "$(fix_for cursor 2.9.1 "$DATA_OS")")"' or later A malicious agent could escape the sandbox\. github\.com/cursor/cursor/security/advisories/GHSA-3p48-7v9f-v5cw An agent could replace the Python of a virtual environment to run commands outside the sandbox\. github\.com/cursor/cursor/security/advisories/GHSA-p9g2-cr55-cw9c An extension installed from outside the marketplace could run code though signature checks were on\. github\.com/cursor/cursor/security/advisories/GHSA-9c7f-cw7v-hw39' "$D"
 SKIPPING=""
-has    "Amazon Q language server: the highest version folder, compared as numbers" '! Amazon Q language server 1\.68\.0, update to 1\.69\.0 or later A link in a workspace can let the agent write files outside it' "$D"
-has    "Claude Code installed with npm"               '! Claude Code 1\.0\.3, update to 2\.1\.260 or later A web page could reach the editor connection\. github\.com/advisories/GHSA-9f65-56v6-gxw7 A plugin repository could install code that bypasses its pinned hash\. github\.com/advisories/GHSA-pq7j-f95f-qfcv' "$D"
-has    "mcp-remote installed and in an MCP config's args" '! mcp-remote 0\.0\.5, 0\.1\.10, update to 0\.1\.16 or later A hostile MCP server could run commands\. github\.com/advisories/GHSA-6xpm-ggf7-wc3p' "$D"
-has    "and that no version fixes a later advisory that covers 0.1.16" 'update to 0\.1\.16 or later A hostile MCP server could run commands\. github\.com/advisories/GHSA-6xpm-ggf7-wc3p No version fixes this yet: a hostile server could open an internal address in your browser\. github\.com/advisories/GHSA-v65w-6crh-cp3h No version fixes this yet: a weak hash, MD5, keeps the saved tokens of each server apart\. github\.com/advisories/GHSA-mvq8-g2rm-4rhm' "$D"
+has    "Amazon Q language server: the highest version folder, compared as numbers" '! Amazon Q language server ([0-9.]+, )*1\.68\.0(, [0-9.]+)*, update to '"$(re "$(fix_for amazonq 1.68.0 "$DATA_OS")")"' or later A link in a workspace can let the agent write files outside it' "$D"
+has    "Claude Code installed with npm"               '! Claude Code ([0-9.]+, )*1\.0\.3(, [0-9.]+)*, update to '"$(re "$(fix_for claudecode 1.0.3 "$DATA_OS")")"' or later A web page could reach the editor connection\. github\.com/advisories/GHSA-9f65-56v6-gxw7 A plugin repository could install code that bypasses its pinned hash\. github\.com/advisories/GHSA-pq7j-f95f-qfcv' "$D"
+has    "mcp-remote installed and in an MCP config's args" '! mcp-remote ([0-9.]+, )*0\.0\.5, 0\.1\.10(, [0-9.]+)*, update to '"$(re "$(fix_for mcpremote 0.1.10 "$DATA_OS")")"' or later A hostile MCP server could run commands\. github\.com/advisories/GHSA-6xpm-ggf7-wc3p' "$D"
+has    "and that no version fixes a later advisory that covers 0.1.16" 'update to '"$(re "$(fix_for mcpremote 0.1.10 "$DATA_OS")")"' or later A hostile MCP server could run commands\. github\.com/advisories/GHSA-6xpm-ggf7-wc3p No version fixes this yet: a hostile server could open an internal address in your browser\. github\.com/advisories/GHSA-v65w-6crh-cp3h No version fixes this yet: a weak hash, MD5, keeps the saved tokens of each server apart\. github\.com/advisories/GHSA-mvq8-g2rm-4rhm' "$D"
 has    "with the fix"                                 'Update the tools listed in section 1 that have a security fix\.' "$D"
 has    "a link to authorized_keys"                    'Files that link to your SSH logins ✗ ~/code/links/notes\.txt An agent that edits this file adds a login to this computer\. Delete the link\.' "$D"
 has    "with the fix to delete the link"              'Delete the links to ~/\.ssh/authorized_keys listed in section 2\.' "$D"
@@ -3034,27 +3036,36 @@ has    "with a fix to uninstall the extension"      'Uninstall the editor extens
 has    "row 05 says an editor extension to remove"  'Recent leaks +an editor extension to remove, see section 5' "$WORK/dz-os-sum.txt"
 has    "the link does not flag an extension hit"    '&nm=0&py=0&ex=0&wp=0' "$WORK/dz-os.txt"
 # A tool's newest fix is what its row says to update to, with each hole its version has: Cursor between
-# its two fixes, and Claude Code in the range of a sandbox escape, which the newest fix covers too.
+# two of its fixes, and Claude Code in the range of a sandbox escape, which the newest fix covers too.
 rm -rf "$WORK/dz-old"; cp -R "$WORK/clean" "$WORK/dz-old"; mkdir -p "$WORK/dz-old/Applications/Cursor.app/Contents" "$WORK/dz-old/.npm-global/lib/node_modules/@anthropic-ai/claude-code"
 printf '<?xml version="1.0" encoding="UTF-8"?>\n<plist version="1.0">\n<dict>\n\t<key>CFBundleShortVersionString</key>\n\t<string>3.0.5</string>\n</dict>\n</plist>\n' > "$WORK/dz-old/Applications/Cursor.app/Contents/Info.plist"
 printf '{\n  "name": "@anthropic-ai/claude-code",\n  "version": "2.1.100"\n}\n' > "$WORK/dz-old/.npm-global/lib/node_modules/@anthropic-ai/claude-code/package.json"
 dzrun "$WORK/dz-old" | tr -s ' \n' '  ' > "$WORK/dz-old.txt"
 [ "$(uname -s)" = Darwin ] || SKIPPING="needs pwsh on macOS: Cursor's version is read from its app bundle"
-has    "Cursor between two fixes is told the newest" '! Cursor 3\.0\.5, update to 3\.1\.2 or later An agent could replace the Python of a virtual environment to run commands outside the sandbox\. github\.com/cursor/cursor/security/advisories/GHSA-p9g2-cr55-cw9c' "$WORK/dz-old.txt"
-hasnot "and not the hole its version already has the fix for" 'update to 3\.1\.2 or later A malicious agent' "$WORK/dz-old.txt"
+has    "Cursor between two fixes is told the newest" '! Cursor ([0-9.]+, )*3\.0\.5(, [0-9.]+)*, update to '"$(re "$(fix_for cursor 3.0.5 "$DATA_OS")")"' or later An agent could replace the Python of a virtual environment to run commands outside the sandbox\. github\.com/cursor/cursor/security/advisories/GHSA-p9g2-cr55-cw9c An extension installed from outside the marketplace could run code though signature checks were on\. github\.com/cursor/cursor/security/advisories/GHSA-9c7f-cw7v-hw39' "$WORK/dz-old.txt"
+hasnot "and not the hole its version already has the fix for" '! Cursor 3\.0\.5, update to [0-9.]+ or later A malicious agent' "$WORK/dz-old.txt"
 SKIPPING=""
-has    "Claude Code in a sandbox escape's range: its hole, the newest fix's, and that fix" '! Claude Code 2\.1\.100, update to 2\.1\.260 or later A malicious repository could run code outside the sandbox\. github\.com/advisories/GHSA-7835-87q9-rgvv A plugin repository could install code that bypasses its pinned hash\. github\.com/advisories/GHSA-pq7j-f95f-qfcv A stored API key could start sessions without the managed settings of an Enterprise or Team organization\. github\.com/anthropics/claude-code/security/advisories/GHSA-gfvf-j8jh-' "$WORK/dz-old.txt"
+has    "Claude Code in a sandbox escape's range: its hole, the newest fix's, and that fix" '! Claude Code ([0-9.]+, )*2\.1\.100(, [0-9.]+)*, update to '"$(re "$(fix_for claudecode 2.1.100 "$DATA_OS")")"' or later A malicious repository could run code outside the sandbox\. github\.com/advisories/GHSA-7835-87q9-rgvv A plugin repository could install code that bypasses its pinned hash\. github\.com/advisories/GHSA-pq7j-f95f-qfcv A stored API key could start sessions without the managed settings of an Enterprise or Team organization\. github\.com/anthropics/claude-code/security/advisories/GHSA-gfvf-j8jh-' "$WORK/dz-old.txt"
+# The other agents installed with npm: Codex below its older advisory's range is told the newest fix, and
+# OpenClaw in the second range of an advisory that names two is told that range's fix.
+rm -rf "$WORK/dz-npm"; cp -R "$WORK/clean" "$WORK/dz-npm"; mkdir -p "$WORK/dz-npm/.npm-global/lib/node_modules/@openai/codex" "$WORK/dz-npm/.npm-global/lib/node_modules/openclaw"
+printf '{\n  "name": "@openai/codex",\n  "version": "0.1.2504301751"\n}\n' > "$WORK/dz-npm/.npm-global/lib/node_modules/@openai/codex/package.json"
+printf '{\n  "name": "openclaw",\n  "version": "2026.11.2"\n}\n' > "$WORK/dz-npm/.npm-global/lib/node_modules/openclaw/package.json"
+dzrun "$WORK/dz-npm" | tr -s ' \n' '  ' > "$WORK/dz-npm.txt"
+has    "Codex below its newest fix's range is told that fix, with its own hole" '! Codex ([0-9.]+, )*0\.1\.2504301751(, [0-9.]+)*, update to '"$(re "$(fix_for codex 0.1.2504301751 "$DATA_OS")")"' or later A malicious repository could run commands through its Codex settings\. github\.com/advisories/GHSA-xrxf-jgv3-qmrm' "$WORK/dz-npm.txt"
+has    "OpenClaw in the second range of one advisory is told that range's fix" '! OpenClaw ([0-9.]+, )*2026\.11\.2(, [0-9.]+)*, update to '"$(re "$(fix_for openclaw 2026.11.2 "$DATA_OS")")"' or later A restricted agent could change settings without approval\. github\.com/openclaw/openclaw/security/advisories/GHSA-pw3x-g8v8-fvj2' "$WORK/dz-npm.txt"
 # Claude Desktop's version is read from Claude.app's Info.plist on macOS, as Cursor's is: a version in both
 # its advisories' ranges is told the newest fix, with each hole; the fixed version and one older than both
 # ranges are not listed.
-for V in 1.4000.0 1.15962.0 1.1.3917; do
+CDFIX=$(newest_fix claudedesktop "$DATA_OS")
+for V in 1.4000.0 "$CDFIX" 1.1.3917; do
   rm -rf "$WORK/dz-cd$V"; cp -R "$WORK/clean" "$WORK/dz-cd$V"; mkdir -p "$WORK/dz-cd$V/Applications/Claude.app/Contents"
   printf '<?xml version="1.0" encoding="UTF-8"?>\n<plist version="1.0">\n<dict>\n\t<key>CFBundleShortVersionString</key>\n\t<string>%s</string>\n</dict>\n</plist>\n' "$V" > "$WORK/dz-cd$V/Applications/Claude.app/Contents/Info.plist"
   dzrun "$WORK/dz-cd$V" | tr -s ' \n' '  ' > "$WORK/dz-cd$V.txt"
 done
 [ "$(uname -s)" = Darwin ] || SKIPPING="needs pwsh on macOS: Claude Desktop's version is read from its app bundle"
-has    "Claude Desktop in both its advisories' ranges: the newest fix and each hole" '! Claude Desktop 1\.4000\.0, update to 1\.15962\.0 or later A file an agent leaves in a Cowork folder could run commands on the Mac when opened\. github\.com/anthropics/claude-code/security/advisories/GHSA-v234-4jrq-mgg6 An attacker on the network could intercept its remote SSH sessions\. github\.com/anthropics/claude-code/security/advisories/GHSA-3rwf-2g6p-c2f9' "$WORK/dz-cd1.4000.0.txt"
-hasnot "Claude Desktop at that fix is not listed"     '! Claude Desktop' "$WORK/dz-cd1.15962.0.txt"
+has    "Claude Desktop in both its advisories' ranges: the newest fix and each hole" '! Claude Desktop ([0-9.]+, )*1\.4000\.0(, [0-9.]+)*, update to '"$(re "$(fix_for claudedesktop 1.4000.0 "$DATA_OS")")"' or later A file an agent leaves in a Cowork folder could run commands on the Mac when opened\. github\.com/anthropics/claude-code/security/advisories/GHSA-v234-4jrq-mgg6 An attacker on the network could intercept its remote SSH sessions\. github\.com/anthropics/claude-code/security/advisories/GHSA-3rwf-2g6p-c2f9' "$WORK/dz-cd1.4000.0.txt"
+hasnot "Claude Desktop at that fix is not listed"     '! Claude Desktop' "$WORK/dz-cd$CDFIX.txt"
 hasnot "nor one older than both ranges"               '! Claude Desktop' "$WORK/dz-cd1.1.3917.txt"
 SKIPPING=""
 # The newest fix covers 2.0.68 and later: 2.1.259 has only its hole. Below 2.0.68 the highest fix of the
@@ -3064,8 +3075,8 @@ for V in 2.1.259 2.0.67; do
   printf '{\n  "name": "@anthropic-ai/claude-code",\n  "version": "%s"\n}\n' "$V" > "$WORK/dz-cc$V/.npm-global/lib/node_modules/@anthropic-ai/claude-code/package.json"
   dzrun "$WORK/dz-cc$V" | tr -s ' \n' '  ' > "$WORK/dz-cc$V.txt"
 done
-has    "Claude Code past 2.1.179 is told the newest fix, with its hole" '! Claude Code 2\.1\.259, update to 2\.1\.260 or later A stored API key could start sessions without the managed settings of an Enterprise or Team organization\. github\.com/anthropics/claude-code/security/advisories/GHSA-gfvf-j8jh-' "$WORK/dz-cc2.1.259.txt"
-has    "below the newest fix's range the row still names it, not 2.1.179, which has a hole of its own" '! Claude Code 2\.0\.67, update to 2\.1\.260 or later A plugin repository could install code that bypasses its pinned hash\. github\.com/advisories/GHSA-pq7j-f95f-qfcv' "$WORK/dz-cc2.0.67.txt"
+has    "Claude Code past 2.1.179 is told the newest fix, with its hole" '! Claude Code ([0-9.]+, )*2\.1\.259(, [0-9.]+)*, update to '"$(re "$(fix_for claudecode 2.1.259 "$DATA_OS")")"' or later A stored API key could start sessions without the managed settings of an Enterprise or Team organization\. github\.com/anthropics/claude-code/security/advisories/GHSA-gfvf-j8jh-' "$WORK/dz-cc2.1.259.txt"
+has    "below the newest fix's range the row still names it, not 2.1.179, which has a hole of its own" '! Claude Code ([0-9.]+, )*2\.0\.67(, [0-9.]+)*, update to '"$(re "$(fix_for claudecode 2.0.67 "$DATA_OS")")"' or later A plugin repository could install code that bypasses its pinned hash\. github\.com/advisories/GHSA-pq7j-f95f-qfcv' "$WORK/dz-cc2.0.67.txt"
 hasnot "and it does not show the newest fix's hole, which that version does not have" 'A stored API key could start sessions' "$WORK/dz-cc2.0.67.txt"
 # GHSA-5xjx-9qx6-jcrv, below 2.1.251: the Edit tool race its advisory describes on macOS. On a Mac, 2.1.250 has
 # that hole beside the newest fix's; 2.1.251 does not; on Linux it is not listed.
@@ -3076,9 +3087,9 @@ for V in 2.1.250 2.1.251; do
 done
 cp "$WORK/dz-cc2.1.250-mac.txt" "$WORK/dz-cc2.1.250-linux.txt"
 [ "$(uname -s)" = Darwin ] || SKIPPING="needs pwsh on macOS"
-has    "on a Mac, Claude Code below 2.1.251 shows the Edit tool race" '! Claude Code 2\.1\.250, update to 2\.1\.260 or later A stored API key could start sessions without the managed settings of an Enterprise or Team organization\. github\.com/anthropics/claude-code/security/advisories/GHSA-gfvf-j8jh-[a-z0-9]+ Code a malicious repository runs in its sandbox could make it write files outside the workspace\. github\.com/anthropics/claude-code/security/advisories/GHSA-5xjx-9qx6-jcrv' "$WORK/dz-cc2.1.250-mac.txt"
+has    "on a Mac, Claude Code below 2.1.251 shows the Edit tool race" '! Claude Code ([0-9.]+, )*2\.1\.250(, [0-9.]+)*, update to '"$(re "$(fix_for claudecode 2.1.250 "$DATA_OS")")"' or later A stored API key could start sessions without the managed settings of an Enterprise or Team organization\. github\.com/anthropics/claude-code/security/advisories/GHSA-gfvf-j8jh-[a-z0-9]+ Code a malicious repository runs in its sandbox could make it write files outside the workspace\. github\.com/anthropics/claude-code/security/advisories/GHSA-5xjx-9qx6-jcrv' "$WORK/dz-cc2.1.250-mac.txt"
 SKIPPING=""
-has    "2.1.251, its fix, shows only the newest fix's hole" '! Claude Code 2\.1\.251, update to 2\.1\.260 or later A stored API key' "$WORK/dz-cc2.1.251-mac.txt"
+has    "2.1.251, its fix, shows only the newest fix's hole" '! Claude Code ([0-9.]+, )*2\.1\.251(, [0-9.]+)*, update to '"$(re "$(fix_for claudecode 2.1.251 "$DATA_OS")")"' or later A stored API key' "$WORK/dz-cc2.1.251-mac.txt"
 hasnot "and not the Edit tool race"                    'write files outside the workspace' "$WORK/dz-cc2.1.251-mac.txt"
 [ "$(uname -s)" = Linux ] || SKIPPING="needs pwsh on Linux, as in CI"
 hasnot "on Linux the Edit tool race is not listed"     'write files outside the workspace' "$WORK/dz-cc2.1.250-linux.txt"
@@ -3160,8 +3171,8 @@ printf '{"name":"@anthropic-ai/claude-code","version":"2.0.0"}\n' > "$WORK/ccl/.
 printf '{"name":"@anthropic-ai/claude-code","version":"1.0.3"}\n' > "$WORK/ccl/cfg/local/node_modules/@anthropic-ai/claude-code/package.json"
 psrun "$WORK/ccl" -- -Offline 2>&1 | tr -s ' \n' '  ' > "$WORK/ccl.txt"
 psrun "$WORK/ccl" CLAUDE_CONFIG_DIR="$WORK/ccl/cfg" -- -Offline 2>&1 | tr -s ' \n' '  ' > "$WORK/ccl-cfg.txt"
-has    "Claude Code's npm local install in ~/.claude/local is read" '! Claude Code 2\.0\.0, update to 2\.1\.260 or later' "$WORK/ccl.txt"
-has    "and the one in CLAUDE_CONFIG_DIR's local folder when that is set" '! Claude Code 1\.0\.3, update to 2\.1\.260 or later' "$WORK/ccl-cfg.txt"
+has    "Claude Code's npm local install in ~/.claude/local is read" '! Claude Code ([0-9.]+, )*2\.0\.0(, [0-9.]+)*, update to '"$(re "$(fix_for claudecode 2.0.0 "$DATA_OS")")"' or later' "$WORK/ccl.txt"
+has    "and the one in CLAUDE_CONFIG_DIR's local folder when that is set" '! Claude Code ([0-9.]+, )*1\.0\.3(, [0-9.]+)*, update to '"$(re "$(fix_for claudecode 1.0.3 "$DATA_OS")")"' or later' "$WORK/ccl-cfg.txt"
 hasnot "the old chat.tools.autoApprove in user settings is not reported: VS Code 1.104 and later ignore it" 'Code/User/settings\.json' "$D"
 hasnot "a project's chat.tools.global.autoApprove is not reported: VS Code reads it from user settings only" 'p/global/' "$D"
 # A link to an authorized_keys that does not exist yet still counts: an agent writing through it
@@ -3759,7 +3770,7 @@ mups() { # home out [compact]
 mups "$WORK/mu-home" "$WORK/mu.txt"
 has    "made-up platform: its row and advice"         'Madeplat +CLI found Madeplat asked customers to rotate stored secrets\.' "$WORK/mu.txt"
 has    "made-up platform: named in the shared fix"    'If you used .*Made Platform, rotate the keys stored there' "$WORK/mu.txt"
-has    "made-up platform: section 5 counts its row"   'RECENT KEY LEAKS +16 checked' "$WORK/mu.txt"
+has    "made-up platform: section 5 counts its row"   'RECENT KEY LEAKS +'"$(($(leaks_checked) + 2))"' checked' "$WORK/mu.txt"
 has    "made-up startup file and its note"            '~/\.config/madeworm/boot\.cjs starts the Made worm at login' "$WORK/mu.txt"
 has    "a new gh-token-monitor file is a waiting wiper" 'a wiper is waiting ~/\.config/gh-token-monitor-made ' "$WORK/mu.txt"
 has    "made-up npm incident: its sourced line"       'Made npm worm, October 2026: a made-up npm worm for the tests\. example\.com' "$WORK/mu.txt"
@@ -3783,7 +3794,7 @@ has    "and row 05 names it"                          'signs of the Madepkg malw
 rm -rf "$WORK/mu-plat"; cp -R "$WORK/clean" "$WORK/mu-plat"; rm -rf "$WORK/mu-plat/.config/opencode" "$WORK/mu-plat/.railway"
 mups "$WORK/mu-plat" "$WORK/mu-none.txt" compact
 # The summary row is cut at 80 columns, so only its start is checked.
-has    "a clean home: row 05 counts the made-up ones" 'none of the 16 recent leaks or malware it checks' "$WORK/mu-none.txt"
+has    "a clean home: row 05 counts the made-up ones" 'none of the '"$(($(leaks_checked) + 2))"' recent leaks or malware it checks' "$WORK/mu-none.txt"
 mkdir -p "$WORK/mu-plat/.config/madeplat"
 mups "$WORK/mu-plat" "$WORK/mu-plat.txt" compact
 has    "a made-up platform alone gives its summary"   'Madeplat CLI found: rotate secrets stored there' "$WORK/mu-plat.txt"
@@ -4795,7 +4806,7 @@ else bad "fleet: a slow tool the account run started is stopped by the account r
 fw_home rgstop; mkdir -p "$FW/rgstop/.claude/projects/p" "$FW/rgquiet" "$FW/rgloud"; printf '{}\n' > "$FW/rgstop/.claude/projects/p/a.jsonl"
 _w='#!/bin/bash\necho "$$" > "$RGT_DIR/rg.pid"; me=$$\n( while kill -0 "$me" 2>/dev/null; do /bin/sleep 0.2; done; /bin/date +%%s > "$RGT_DIR/rg.end" ) < /dev/null > /dev/null 2>&1 &\n'
 printf "$_w"'exec /bin/sleep 300\n' > "$FW/rgquiet/rg"
-printf "$_w"'exec %s -e '\''print "f\\0nokey\\n" while 1'\''\n' "$(command -v perl)" > "$FW/rgloud/rg"; chmod +x "$FW/rgquiet/rg" "$FW/rgloud/rg"
+printf "$_w"'exec "%s" -e '\''print "f\\0nokey\\n" while 1'\''\n' "$(perl -e 'print $^X')" > "$FW/rgloud/rg"; chmod +x "$FW/rgquiet/rg" "$FW/rgloud/rg"
 for _m in quiet loud; do
   rm -f "$FW/rg.pid" "$FW/rg.end"; _t0=$(date +%s)
   psrun "$FW/rgstop" PATH="$FW/rg$_m:$WORK/bin" RGT_DIR="$FW" GIRD_CHECK_SESSIONS_ENGINE=rg GIRD_CHECK_TEST_PAUSE_MS=20000 -- -AccountRun --account-seconds=8 > "$FW/rg$_m.out" 2> /dev/null; _rc=$?
@@ -5630,13 +5641,35 @@ fw_home bfbad; : > "$FW/argv.log"
 FW_SCRIPT="$FW/bfrun/blindspot-bad.ps1" fw_run bfbad "$FW/bfbad"
 if ! cmp -s "$FW/bf/blindspot-fleet.ps1" "$FW/bfrun/blindspot-bad.ps1" && grep -qE ' reason=unpack \| ' "$FW/bfbad.out" && [ ! -s "$FW/argv.log" ]; then ok "fleet: a packed check whose SHA-256 differs is never started, reason=unpack"
 else bad "fleet: a packed check whose SHA-256 differs is never started, reason=unpack" "$(cat "$FW/bfbad.out" "$FW/argv.log")"; fi
-# The 80% warning (size_ok in tools/gen.sh, as for blindspot-fleet.sh), both ways: the build as it is
-# (under 80% today, so no warning), and a copy whose
-# gird-fleet.ps1 carries comment lines that put blindspot-fleet.ps1 at about 190,000 bytes.
+# The same built from gird-fleet.ps1 with its comments must run the same: every option, on a home with
+# findings and on one with none. Only the times may differ.
+awk -v gen="$FW/bf/blindspot-fleet.ps1" '/^# >>> packed-check[: ]/ { while ((getline l < gen) > 0) { if (l ~ /^# >>> packed-check[: ]/) p = 1; if (p) print l; if (l == "# <<< packed-check") p = 0 }; skip = 1; next }
+  skip && $0 == "# <<< packed-check" { skip = 0; next } !skip { print }' "$FLEETPS" > "$FW/bfrun/with-comments.ps1"
+bf_same() { sed -E 's/[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:]+Z/TIME/g; s/("[a-z_]*(epoch|seconds)[a-z_]*": *)[0-9]+/\1N/g' "$1.out"; printf 'err\n'; cat "$1.err"; printf 'rc\n'; cat "$1.rc"; }
+_n=0; _d=""
+for _hm in home clean; do for _o in "" -Json -Summary "-Json -MacExitCodes" -ExitZero -Help -All --no-such-option; do
+  for _b in blindspot-fleet with-comments; do
+    rm -rf "$FW/bfs"; cp -R "$WORK/$_hm" "$FW/bfs"; fw_home bfs
+    # shellcheck disable=SC2086 # the options are words
+    FW_SCRIPT="$FW/bfrun/$_b.ps1" fw_run "bfs-$_b" "$FW/bfs" -- $_o
+    bf_same "$FW/bfs-$_b" > "$FW/bfs-$_b.txt"
+  done
+  if cmp -s "$FW/bfs-blindspot-fleet.txt" "$FW/bfs-with-comments.txt" && [ "$(wc -c < "$FW/bfs-blindspot-fleet.txt")" -gt 20 ]; then _n=$((_n + 1)); else _d="$_d [$_hm $_o: $(diff "$FW/bfs-with-comments.txt" "$FW/bfs-blindspot-fleet.txt" | head -n 3 | tr '\n' ' ')]"; fi
+done; done
+if [ "$_n" -eq 16 ] && ! cmp -s "$FW/bfrun/blindspot-fleet.ps1" "$FW/bfrun/with-comments.ps1"; then ok "fleet: blindspot-fleet.ps1 prints and exits as it does with gird-fleet.ps1's comments left in" "$_n runs"
+else bad "fleet: blindspot-fleet.ps1 prints and exits as it does with gird-fleet.ps1's comments left in" "$_n of 16 the same;$(printf '%s' "$_d" | head -c 600)"; fi
+rm -rf "$FW/bfs"
+# Outside its packed block it is gird-fleet.ps1 as strip-comments leaves it.
+"$PWSH" -NoProfile -NonInteractive -File tools/strip-comments.ps1 "$FLEETPS" "$FW/bf/fleet-stripped.ps1" > /dev/null 2>&1
+awk '/^# >>> packed-check[: ]/ { skip = 1; next } skip && $0 == "# <<< packed-check" { skip = 0; next } !skip { print }' "$FW/bf/blindspot-fleet.ps1" > "$FW/bf/outside.txt"
+if [ -s "$FW/bf/outside.txt" ] && grep -vxE "[$]Packed(Check|Sha) = ''" "$FW/bf/fleet-stripped.ps1" | cmp -s - "$FW/bf/outside.txt"; then ok "fleet: and outside its packed block it is gird-fleet.ps1 without its comments"
+else bad "fleet: and outside its packed block it is gird-fleet.ps1 without its comments" "$(grep -vxE "[$]Packed(Check|Sha) = ''" "$FW/bf/fleet-stripped.ps1" | diff - "$FW/bf/outside.txt" | head -n 3)"; fi
+# The 80% warning (size_ok in tools/gen.sh, as for blindspot-fleet.sh), both ways: the build as it is,
+# and a copy whose gird-fleet.ps1 carries lines of code that put blindspot-fleet.ps1 at 190,000 bytes or more.
 (cd "$FW/bf" && PWSH="$PWSH" bash tools/gen.sh --check > "$FW/bf-check.log" 2>&1); _rc=$?
 _sz=$(wc -c < "$FW/bf/blindspot-fleet.ps1" | tr -d ' ')
 mkdir -p "$FW/bf90"; cp -R gird-check.sh gird-check.ps1 gird-fleet.sh gird-fleet.ps1 gird-report.ps1 gird-intune.ps1 tools data "$FW/bf90/"
-python3 -c "import sys; n = 190000 - int(sys.argv[2]); open(sys.argv[1], 'a').write(('# ' + 'x' * 97 + '\n') * (n // 100))" "$FW/bf90/gird-fleet.ps1" "$_sz"
+python3 -c "import sys; n = 190000 - int(sys.argv[2]); open(sys.argv[1], 'a').write((chr(36) + 'null = \'' + 'x' * 89 + '\'\n') * (n // 100))" "$FW/bf90/gird-fleet.ps1" "$_sz"
 (cd "$FW/bf90" && PWSH="$PWSH" bash tools/gen.sh > "$FW/bf90.log" 2>&1); _rc90=$?
 _sz90=$(wc -c < "$FW/bf90/blindspot-fleet.ps1" 2> /dev/null | tr -d ' ')
 if [ "$_rc" -eq 0 ] && { { [ "$_sz" -lt 163840 ] && ! grep -q 'blindspot-fleet.ps1 is .* past 80%' "$FW/bf-check.log"; } || { [ "$_sz" -ge 163840 ] && grep -q 'blindspot-fleet.ps1 is .* past 80%' "$FW/bf-check.log"; }; } \
@@ -5718,14 +5751,54 @@ else
   then ok "strip-comments: Windows PowerShell 5.1 parses the copy and prints the same SHA-256"
   else bad "strip-comments: Windows PowerShell 5.1 parses the copy and prints the same SHA-256" "parse: $(tr '\r\n' '  ' < "$SC/parse51.txt"); exit $_rc: $(head -c 200 "$SC/sha51.txt"); pwsh: $(cat "$SC/sha.txt")"; fi
 fi
+# tools/pack-check.ps1 gives back every byte: of the built check, and of a script with rows it groups,
+# rows it must not, a tab, no line end at the end, and one of each length mod 7, as base91 takes bits by 13 or 14.
+_ps=$("$PWSH" -NoProfile -NonInteractive -File tools/pack-check.ps1 -Unpack "$FW/bf/blindspot-fleet.ps1" "$SC/unpacked.ps1" 2>&1); _d=""
+[ "$_ps" = "$(cat "$SC/sha.txt")" ] && cmp -s "$SC/unpacked.ps1" "$SC/check.ps1" || _d=" the built check ($_ps)"
+for _n in 0 1 2 3 4 5 6; do
+  { printf "a 1 x\na 2 x\na 3 x\n\na 4 x\na 5 y\nb 5 y\nb 6 y z\nb 7 y z\n  c d\n  c d\n\ttab ~ ' \" \\ \140\n\n"; printf '%*s' "$_n" ''; printf 'end 1 2\nend 2 2'; } > "$SC/odd.ps1"
+  "$PWSH" -NoProfile -NonInteractive -File tools/pack-check.ps1 "$SC/odd.ps1" "$SC/odd.txt" > /dev/null 2>&1
+  { printf '$PackedCheck = \047'; cat "$SC/odd.txt"; printf '\047\n'; } > "$SC/odd-built.ps1"; rm -f "$SC/odd.out" "$SC/odd.txt"
+  "$PWSH" -NoProfile -NonInteractive -File tools/pack-check.ps1 -Unpack "$SC/odd-built.ps1" "$SC/odd.out" > /dev/null 2>&1
+  cmp -s "$SC/odd.ps1" "$SC/odd.out" || _d="$_d $_n"
+done
+if [ -z "$_d" ]; then ok "pack-check: what it packs unpacks to the same bytes"; else bad "pack-check: what it packs unpacks to the same bytes" "differs:$_d"; fi
+# A script that could not come back the same is refused, and no text is written: byte 1, a byte above
+# 127, and two rows that differ only by a NUL, which PowerShell's -ceq reads as equal.
+_d=""
+for _e in 'a\001b\n' 'caf\303\251\n' 'a 1 x\na 2 x\000\na 3 x\n'; do
+  printf "$_e" > "$SC/no.ps1"; rm -f "$SC/no.txt"
+  "$PWSH" -NoProfile -NonInteractive -File tools/pack-check.ps1 "$SC/no.ps1" "$SC/no.txt" > "$SC/no.log" 2>&1; _rc=$?
+  [ "$_rc" -eq 1 ] && grep -q '^pack-check: ' "$SC/no.log" && [ ! -e "$SC/no.txt" ] || _d="$_d [$_e: exit $_rc $(head -c 200 "$SC/no.log")]"
+done
+if [ -z "$_d" ]; then ok "pack-check: a script it could not give back unchanged is refused"; else bad "pack-check: a script it could not give back unchanged is refused" "$_d"; fi
+# Text that is damaged or cut short never starts a check, with the SHA-256 left as built.
+_d=""
+for _e in changed cut empty; do
+  python3 -c 'import re, sys
+kind, src, dst = sys.argv[1:]
+def edit(m):
+    t = m.group(2)
+    return m.group(1) + {"changed": t[:5000] + "####" + t[5004:], "cut": t[:5000], "empty": "#"}[kind] + m.group(3)
+open(dst, "w").write(re.sub(r"(?m)^(\$PackedCheck = \x27)(.*)(\x27)$", edit, open(src).read()))' "$_e" "$FW/bf/blindspot-fleet.ps1" "$FW/bfrun/blindspot-cut.ps1"; : > "$FW/argv.log"; rm -rf "$FW/bfcut"; fw_home bfcut
+  FW_SCRIPT="$FW/bfrun/blindspot-cut.ps1" fw_run bfcut "$FW/bfcut"
+  ! cmp -s "$FW/bf/blindspot-fleet.ps1" "$FW/bfrun/blindspot-cut.ps1" && grep -qE ' reason=unpack \| ' "$FW/bfcut.out" && [ ! -s "$FW/argv.log" ] && [ -z "$(find "$FW/bfcut" -name gird-check.ps1)" ] || _d="$_d [$_e: $(head -c 200 "$FW/bfcut.out")]"
+done
+if [ -z "$_d" ]; then ok "fleet: a packed check damaged or cut short is never written or started, reason=unpack"; else bad "fleet: a packed check damaged or cut short is never written or started, reason=unpack" "$_d"; fi
+if [ -n "$WINONLY" ]; then skip "pack-check: Windows PowerShell 5.1 unpacks the same bytes" "$WINONLY: Windows PowerShell 5.1 runs only on Windows"
+else
+  _ps=$("$_w51" -NoProfile -ExecutionPolicy Bypass -File 'tools\pack-check.ps1' -Unpack "$(cygpath -w "$FW/bf/blindspot-fleet.ps1")" < /dev/null 2>&1 | tr -d '\r\n')
+  if [ "$_ps" = "$(tr -d '\r\n' < "$SC/sha.txt")" ]; then ok "pack-check: Windows PowerShell 5.1 unpacks the same bytes"; else bad "pack-check: Windows PowerShell 5.1 unpacks the same bytes" "$(printf '%s' "$_ps" | head -c 200)"; fi
+fi
 # A packed copy edited by hand, its SHA-256 left as built, fails --check.
-{ cat "$SC/check.ps1"; printf 'Write-Output edited\n'; } | gzip -9 -n -c | base64 | tr -d '\n\r' > "$SC/edited.b64"
+{ cat "$SC/check.ps1"; printf 'Write-Output edited\n'; } > "$SC/edited.ps1"
+"$PWSH" -NoProfile -NonInteractive -File tools/pack-check.ps1 "$SC/edited.ps1" "$SC/edited.txt" 2> "$SC/edited.err"
 cp "$FW/bf/blindspot-fleet.ps1" "$SC/built.ps1"
-sed "s|^\\\$PackedCheck = '[A-Za-z0-9+/=]*'\$|\$PackedCheck = '$(sed 's/[|&]/\\&/g' "$SC/edited.b64")'|" "$SC/built.ps1" > "$FW/bf/blindspot-fleet.ps1"
+awk -v t="$SC/edited.txt" '/^\$PackedCheck = / { getline l < t; print "$PackedCheck = \047" l "\047"; next } { print }' "$SC/built.ps1" > "$FW/bf/blindspot-fleet.ps1"
 (cd "$FW/bf" && PWSH="$PWSH" bash tools/gen.sh --check > "$SC/edited-check.log" 2>&1); _rc=$?
 cp "$SC/built.ps1" "$FW/bf/blindspot-fleet.ps1"
 (cd "$FW/bf" && PWSH="$PWSH" bash tools/gen.sh --check > "$SC/built-check.log" 2>&1); _rc2=$?
-if [ "$_rc" -ne 0 ] && grep -q 'blindspot-fleet.ps1 is out of date .* or was edited' "$SC/edited-check.log" && [ "$_rc2" -eq 0 ]; then ok "fleet: a hand-edited packed copy fails tools/gen.sh --check"
+if [ -s "$SC/edited.txt" ] && [ "$_rc" -ne 0 ] && grep -q 'blindspot-fleet.ps1 is out of date .* or was edited' "$SC/edited-check.log" && [ "$_rc2" -eq 0 ]; then ok "fleet: a hand-edited packed copy fails tools/gen.sh --check"
 else bad "fleet: a hand-edited packed copy fails tools/gen.sh --check" "edited: exit $_rc $(head -n 2 "$SC/edited-check.log"); as built: exit $_rc2 $(head -n 2 "$SC/built-check.log")"; fi
 # A line added inside the packed block, beside its two lines, fails --check too.
 awk '{ print } /^\$PackedSha = / { print "[Console]::Out.WriteLine(\"injected\")" }' "$SC/built.ps1" > "$FW/bf/blindspot-fleet.ps1"

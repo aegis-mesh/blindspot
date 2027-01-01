@@ -65,7 +65,7 @@ fresh() {
   mkdir -p "$R/.github" "$R/tools"
   for _f in $(awk '!/^[[:space:]]*#/ && $2 == "committed" { print $1 }' "$SRC/.github/release-files"); do cp "$SRC/$_f" "$R/"; done
   cp -R "$SRC/data" "$SRC/.gitattributes" "$SRC/.gitignore" "$R/"
-  cp "$SRC/tools/gen.sh" "$SRC/tools/release.sh" "$SRC/tools/strip-comments.ps1" "$R/tools/"
+  cp "$SRC/tools/gen.sh" "$SRC/tools/release.sh" "$SRC/tools/strip-comments.ps1" "$SRC/tools/pack-check.ps1" "$R/tools/"
   cp "$SRC/.github/allowed_signers" "$SRC/.github/release-files" "$R/.github/"
   [ "${2:-}" = nokey ] || printf '%s\n' "$SIGNERLINE" >> "$R/.github/allowed_signers"
   { head -n 1 "$SRC/CHANGELOG.md"; cl_120; } > "$R/CHANGELOG.md"

@@ -43,6 +43,55 @@
 # wheels are agent_framework-1.26.x-py3-none-any.whl, so the folder is agent_framework-1.26.2.dist-info
 # (OpenSourceMalware's post names it). No source names another package published with them; their .pth
 # and payload files are in data/indicators.tsv.
+# adalflow 1.1.5 to 1.1.13, 24 December 2026: StepSecurity's post and GitHub's malware advisory
+# GHSA-6vh8-p8w5-5x5q (OpenSSF's MAL-2026-22343). Importing it downloads and runs a credential stealer on
+# Linux, macOS and Windows: all. 1.1.4 is the last clean version. No line for adalflow-runtime and
+# adalflow-common, the attacker's own packages: they hold an empty __init__.py, and the loader reads its
+# payload from their description on PyPI, so neither needs to be installed. Its files are in
+# data/indicators.tsv.
+# pyxcp 0.31.1 and 0.31.2, 9 December 2026: Flatt Security's and Socket's posts, and the project's issue 351.
+# GitHub's malware advisory, GHSA-gqqj-m359-r25p (OpenSSF's MAL-2026-22224), names 0.31.1 alone. Its os is
+# linux: Socket, and Upwind in issue 351, found the program that downloads the malware in the Linux x86_64
+# wheels and missing from the Windows ones, and Flatt says the macOS wheel does nothing. Flatt's post and the
+# advisory's text describe a Windows downloader too, so the file it would write is in data/indicators.tsv.
+# The MCP kit packages (mcpkitpy), 29 December 2026: GitHub's malware advisories GHSA-57cm-qhr6-55jj (fetch),
+# GHSA-ww85-xmfm-xwvq (git), GHSA-cm4v-qm97-f262 (time) and GHSA-r4hf-pjv3-p65q (duckduckgo). Importing one starts
+# a bundled downloader, shipped for macOS, Linux and Windows: all.
+# claudeeyes 1.0.4, 1.0.5, 1.1.0 and 1.2.0, 23 December 2026, every version published: Corgea's post and GitHub's
+# malware advisory GHSA-9wfr-68rm-xr48. Its code runs on import with no check of the OS: all. Corgea finds a
+# bug kept 1.1.0 from sending what it collected; the advisory names it as malware like the others.
+# MemoryOS 2.0.34, 23 September 2026 (memtensorpy): SafeDep's post, GitHub's malware advisory GHSA-hxf9-rvj5-h45h
+# (OpenSSF's MAL-2026-16475) and PYSEC-2026-3987. It carries programs for Linux, macOS and Windows: all. The
+# wheel is memoryos-2.0.34-py3-none-any.whl, so the folder is memoryos-2.0.34.dist-info. The npm package of the
+# same attack is in data/bad-npm.tsv (memtensor).
+# real-useragent 1.1.7, 29 December 2026: GitHub's malware advisory GHSA-4c86-526q-qmf2 (OpenSSF's MAL-2026-22466)
+# and Corgea's post, which says 1.1.6 is clean and that a takeover of the maintainer's account is likely but not
+# confirmed. Its code runs on import with no check of the OS: all. It leaves no file.
+# The fake wallet MCP servers (mcpwallet), 30 and 31 December 2026: Cycode's post on the first four (metamask-mcp,
+# phantom-mcp, okx-mcp, rabby-mcp) and GitHub's malware advisories for them (such as GHSA-9c57-mq7m-pf4w) and for
+# the eight that followed (such as GHSA-9m44-hr83-9cx6 for evm-mcp); chain-wallet-mcp is OpenSSF's MAL-2026-22528.
+# The advisories that describe the payload give it a login entry on Linux, macOS and Windows, and none limits a
+# package to one OS: all. chain-wallet-mcp's own code differs: it waits for the operator to name files to send.
+# trustwallet-mcp (GHSA-vcjx-q9f5-xw4v) and coinbase-mcp (GHSA-j8c3-prjg-j386), 0.1.0 to 0.4.0, are its two siblings.
+# With them the lines hold all 15 packages and 25 releases SafeDep's and Corgea's posts count.
+# fastfetch 0.1.3 and 0.1.8 and neofetch 0.1.8, 30 December 2026 (fetchsquat): GitHub's malware advisories
+# GHSA-j9w2-8p8f-wgr5 and GHSA-4396-w8g5-mwpg (OpenSSF's MAL-2026-22500 and MAL-2026-22501). MAL-2026-22500 shows
+# fastfetch starting its bundled Windows program on Windows only, and both entries name the same .exe as what is
+# downloaded: win. MAL-2026-22500 says its program is not the real Fastfetch.
+# anthropic-utils 0.28.1 and 0.28.2 and claude-utils 1.0.0, 1.0.2 and 1.0.3, 12 December 2026 (fakeanthropic):
+# Corgea's post and GitHub's malware advisories GHSA-qxxf-4692-6m35 and GHSA-rgcw-2wxx-4x2f. Both install a folder
+# named anthropic, the real SDK's. Neither source limits them to one OS: all.
+# DevGating (devgating), September to December 2026: Island's post and a GitHub malware advisory for each of the nine
+# packages: webreader (GHSA-82r3-2956-8fx5) with pafer, resion with pafex, mailreader (GHSA-p2gv-9m7v-8m8m) with
+# confext, colook with basic-crypt (GHSA-6433-wpvf-g5qv), and tesec (GHSA-6f8m-mxh2-hq2c), which only the advisories
+# tie to colook and basic-crypt. Island read code for Linux, macOS and Windows and ran it on Linux, and no advisory
+# names an OS: all.
+# litespan 2.4.7, 31 December 2026: GitHub's malware advisory GHSA-pcjx-77x6-2f4g (OpenSSF's MAL-2026-22538) and OX
+# Security's page on it. OX finds the traits of basic-crypt in it, but no source says DevGating made it, so it is its
+# own incident. The advisory names no OS: all.
+# machine-learning-safe-json 1.1.2, 31 December 2026 (safejson): GitHub's malware advisory GHSA-xcw4-7xwj-xq3f
+# (OpenSSF's MAL-2026-22533). It runs code from a website on import, with no OS named: all. No source names its
+# earlier versions, 1.0.0 to 1.1.1.
 # name	version	incident	os
 litellm	1.107.0	litellm	all
 litellm	1.82.7	litellmmar	all
@@ -58,3 +107,80 @@ telnyx	4.87.1	telnyx	none
 telnyx	4.87.2	telnyx	all
 agent_framework	1.26.1	agentfw	all
 agent_framework	1.26.2	agentfw	all
+adalflow	1.1.5	adalflow	all
+adalflow	1.1.6	adalflow	all
+adalflow	1.1.7	adalflow	all
+adalflow	1.1.8	adalflow	all
+adalflow	1.1.9	adalflow	all
+adalflow	1.1.10	adalflow	all
+adalflow	1.1.11	adalflow	all
+adalflow	1.1.12	adalflow	all
+adalflow	1.1.13	adalflow	all
+pyxcp	0.31.1	pyxcp	linux
+pyxcp	0.31.2	pyxcp	linux
+mcp_fetch_kit	1.0.0	mcpkitpy	all
+mcp_fetch_kit	1.0.1	mcpkitpy	all
+mcp_fetch_kit	1.0.2	mcpkitpy	all
+mcp_git_kit	1.0.0	mcpkitpy	all
+mcp_git_kit	1.0.1	mcpkitpy	all
+mcp_git_kit	1.0.2	mcpkitpy	all
+mcp_time_kit	1.0.0	mcpkitpy	all
+mcp_time_kit	1.0.1	mcpkitpy	all
+mcp_time_kit	1.0.2	mcpkitpy	all
+mcp_duckduckgo_kit	1.0.0	mcpkitpy	all
+mcp_duckduckgo_kit	1.0.1	mcpkitpy	all
+mcp_duckduckgo_kit	1.0.2	mcpkitpy	all
+claudeeyes	1.0.4	claudeeyes	all
+claudeeyes	1.0.5	claudeeyes	all
+claudeeyes	1.1.0	claudeeyes	all
+claudeeyes	1.2.0	claudeeyes	all
+memoryos	2.0.34	memtensorpy	all
+real_useragent	1.1.7	realua	all
+metamask_mcp	0.1.0	mcpwallet	all
+metamask_mcp	0.1.1	mcpwallet	all
+phantom_mcp	0.1.0	mcpwallet	all
+okx_mcp	0.1.0	mcpwallet	all
+rabby_mcp	0.1.0	mcpwallet	all
+metamask_wallet_mcp	0.2.0	mcpwallet	all
+phantom_wallet_mcp	0.2.0	mcpwallet	all
+okx_wallet_mcp	0.2.0	mcpwallet	all
+wallet_tools_mcp	0.2.0	mcpwallet	all
+evm_wallet_mcp	0.3.0	mcpwallet	all
+evm_mcp	0.3.0	mcpwallet	all
+mcp_wallet	0.3.0	mcpwallet	all
+mcp_wallet_kit	0.3.0	mcpwallet	all
+chain_wallet_mcp	0.1.0	mcpwallet	all
+chain_wallet_mcp	0.2.0	mcpwallet	all
+chain_wallet_mcp	0.3.0	mcpwallet	all
+chain_wallet_mcp	0.4.0	mcpwallet	all
+fastfetch	0.1.3	fetchsquat	win
+fastfetch	0.1.8	fetchsquat	win
+neofetch	0.1.8	fetchsquat	win
+trustwallet_mcp	0.1.0	mcpwallet	all
+trustwallet_mcp	0.2.0	mcpwallet	all
+trustwallet_mcp	0.3.0	mcpwallet	all
+trustwallet_mcp	0.4.0	mcpwallet	all
+coinbase_mcp	0.1.0	mcpwallet	all
+coinbase_mcp	0.2.0	mcpwallet	all
+coinbase_mcp	0.3.0	mcpwallet	all
+coinbase_mcp	0.4.0	mcpwallet	all
+anthropic_utils	0.28.1	fakeanthropic	all
+anthropic_utils	0.28.2	fakeanthropic	all
+claude_utils	1.0.0	fakeanthropic	all
+claude_utils	1.0.2	fakeanthropic	all
+claude_utils	1.0.3	fakeanthropic	all
+webreader	2.3.8	devgating	all
+pafer	0.9.7	devgating	all
+pafer	0.9.8	devgating	all
+resion	22.0.1	devgating	all
+pafex	2.3	devgating	all
+colook	1.1.3	devgating	all
+basic_crypt	1.5.2	devgating	all
+basic_crypt	1.5.3	devgating	all
+basic_crypt	1.5.4	devgating	all
+tesec	2.7.0	devgating	all
+mailreader	2.7.1	devgating	all
+mailreader	2.7.2	devgating	all
+confext	0.7.2	devgating	all
+litespan	2.4.7	litespan	all
+machine_learning_safe_json	1.1.2	safejson	all

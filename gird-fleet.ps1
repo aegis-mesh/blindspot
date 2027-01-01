@@ -6,7 +6,7 @@ It starts gird-check.ps1 -AccountRun as a separate Windows PowerShell process, a
 is signed in, with that person's rights only, checks every line it sends back and builds the
 result itself. It also looks for agents installed under %ProgramFiles% and for malware markers in
 %ProgramData%. The result is saved in %LOCALAPPDATA%\Blindspot\last.json. Nothing is sent anywhere.
-An MDM runs blindspot-fleet.ps1, which is this file with gird-check.ps1 packed inside.
+An MDM runs blindspot-fleet.ps1: this file without its comments, gird-check.ps1 packed inside.
 
   powershell -ExecutionPolicy Bypass -File blindspot-fleet.ps1                the inventory value
   powershell -ExecutionPolicy Bypass -File blindspot-fleet.ps1 -Json          the result as JSON
@@ -134,12 +134,12 @@ $Agents = @(
 )
 # <<< agents
 # >>> fleet-tables: generated from data/ by tools/gen.sh. Edit those files, then run it.
-$FlIncidents = @{ 'axios' = 'act'; 'tanstack' = 'act'; 'mistral' = 'update'; 'uipath' = 'update'; 'mistralpy' = 'act'; 'guardrails' = 'act'; 'opensearch' = 'act'; 'bitwarden' = 'act'; 'minishai' = 'act'; 'lightning' = 'act'; 'durabletask' = 'act'; 'telnyx' = 'act'; 'mastra' = 'act'; 'antv' = 'act'; 'nxconsole' = 'act'; 'redhat' = 'act'; 'keyv' = 'act'; 'keyvscope' = 'act'; 'keyvspread' = 'act'; 'sandworm' = 'act'; 'sandsleep' = 'act'; 'tensorlake' = 'act'; 'litellm' = 'act'; 'litellmmar' = 'act'; 'opencode' = 'leak'; 'railway' = 'leak'; 'zeabur' = 'leak'; 'glassworm' = 'act'; 'glasswormmar' = 'act'; 'glasswormvsix' = 'act'; 'glasswormapr' = 'act'; 'glasswormzig' = 'act'; 'glasswormdec' = 'act'; 'glasswormoct' = 'act'; 'glasswormuni' = 'act'; 'glasswasm' = 'act'; 'checkmarxvsx' = 'act'; 'injective' = 'update'; 'claudeext' = 'act'; 'agentfw' = 'act' }
+$FlIncidents = @{ 'axios' = 'act'; 'tanstack' = 'act'; 'mistral' = 'update'; 'uipath' = 'update'; 'mistralpy' = 'act'; 'guardrails' = 'act'; 'opensearch' = 'act'; 'bitwarden' = 'act'; 'minishai' = 'act'; 'lightning' = 'act'; 'durabletask' = 'act'; 'telnyx' = 'act'; 'mastra' = 'act'; 'antv' = 'act'; 'nxconsole' = 'act'; 'redhat' = 'act'; 'keyv' = 'act'; 'keyvscope' = 'act'; 'keyvspread' = 'act'; 'sandworm' = 'act'; 'sandsleep' = 'act'; 'tensorlake' = 'act'; 'litellm' = 'act'; 'litellmmar' = 'act'; 'opencode' = 'leak'; 'railway' = 'leak'; 'zeabur' = 'leak'; 'glassworm' = 'act'; 'glasswormmar' = 'act'; 'glasswormvsix' = 'act'; 'glasswormapr' = 'act'; 'glasswormzig' = 'act'; 'glasswormdec' = 'act'; 'glasswormoct' = 'act'; 'glasswormuni' = 'act'; 'glasswasm' = 'act'; 'checkmarxvsx' = 'act'; 'injective' = 'update'; 'claudeext' = 'act'; 'agentfw' = 'act'; 'wppconnect' = 'act'; 'apireactor' = 'act'; 'northflank' = 'leak'; 'acquia' = 'leak'; 'dforgemcp' = 'act'; 'eqcompromise' = 'act'; 'adalflow' = 'act'; 'pyxcp' = 'act'; 'beejs' = 'act'; 'etherduck' = 'act'; 'wasmer' = 'leak'; 'ironwallet' = 'act'; 'subql' = 'act'; 'fakecli' = 'act'; 'mcpkit' = 'act'; 'mcpkitpy' = 'act'; 'claudeeyes' = 'act'; 'soliditysquat' = 'act'; 'memtensor' = 'act'; 'memtensorpy' = 'act'; 'realua' = 'act'; 'mcpwallet' = 'act'; 'fetchsquat' = 'act'; 'fakeanthropic' = 'act'; 'devgating' = 'act'; 'litespan' = 'act'; 'safejson' = 'act'; 'assetstamp' = 'act' }
 $FlProviders = 'anthropic openrouter openai google groq xai huggingface perplexity replicate aws github npm databricks gitlab slack stripe sendgrid pypi dockerhub digitalocean vault nvidia langsmith shopify sentry supabase onepassword azureentra azuredevops azureai azurestorage'
 $FlYoloNames = @('Claude Code', 'Codex', 'VS Code Copilot')
 $FlRemoteNames = @('Claude Code', 'Codex', 'Gemini CLI', 'VS Code Copilot', 'Roo Code', 'Amazon Q')
-$FlTools = @('amazonq', 'claudecode', 'mcpremote')
-$FlPlatforms = @('opencode', 'railway', 'zeabur')
+$FlTools = @('amazonq', 'claudecode', 'mcpremote', 'codex', 'geminicli', 'copilotcli', 'cline', 'opencode', 'opencodetwo', 'openclaw', 'vibekanban', 'xum')
+$FlPlatforms = @('opencode', 'railway', 'zeabur', 'northflank', 'acquia', 'wasmer')
 $FlProgramData = @(
   ,@('mastra', 'NodePackages/protocal.cjs')
 )
@@ -207,16 +207,43 @@ function State-Prep {
   } catch { return $false }
 }
 
+# >>> unpack: tools/gen.sh copies this into tools/pack-check.ps1, which packs the check. Edit it here, then run tools/gen.sh.
+# The check's bytes from the text tools/pack-check.ps1 makes of it, whose steps this undoes in reverse:
+# 1. base91, two characters for 13 or 14 bits: # to }, with ~ for the quote that would end the string;
+# 2. deflate;
+# 3. bytes 128 to 255, each standing for the pair at its place in the first 256 characters;
+# 4. one line, parts split by byte 1, for table rows that differ only in their second word.
+# A damaged text throws or gives other bytes: the caller compares the SHA-256 before it uses them.
+function Unpack-Check([string]$text) {
+  $b = [Text.Encoding]::ASCII.GetBytes($text.Replace('~', "'"))
+  $z = New-Object byte[] ($b.Length + 2); $n = 0; $acc = 0; $bits = 0
+  for ($i = 0; $i + 1 -lt $b.Length; $i += 2) {
+    $v = $b[$i] - 35 + 91 * ($b[$i + 1] - 35)
+    $acc = $acc -bor ($v -shl $bits)
+    if (($v -band 8191) -gt 88) { $bits += 13 } else { $bits += 14 }
+    while ($bits -ge 8) { $z[$n] = $acc -band 255; $n++; $acc = $acc -shr 8; $bits -= 8 }
+  }
+  $ms = New-Object IO.MemoryStream ($z, 0, $n)
+  $df = New-Object IO.Compression.DeflateStream ($ms, [IO.Compression.CompressionMode]::Decompress)
+  $out = New-Object IO.MemoryStream
+  $df.CopyTo($out); $df.Dispose(); $ms.Dispose()
+  $t = [Text.Encoding]::GetEncoding(28591).GetString($out.ToArray()); $out.Dispose()
+  $pairs = $t.Substring(0, 256); $t = $t.Substring(256)
+  for ($i = 127; $i -ge 0; $i--) { $t = $t.Replace([string][char](128 + $i), $pairs.Substring(2 * $i, 2)) }
+  $lines = foreach ($l in $t.Split([char]10)) {
+    $f = $l.Split([char]1)
+    if ($f.Length -lt 3) { $l } else { for ($i = 1; $i -lt $f.Length - 1; $i++) { $f[0] + ' ' + $f[$i] + ' ' + $f[$f.Length - 1] } }
+  }
+  , [Text.Encoding]::ASCII.GetBytes($lines -join "`n")
+}
+# <<< unpack
+
 # gird-check.ps1, as this run carries it: packed inside blindspot-fleet.ps1, or next to this file.
 $FlRel = 'unknown'; $FlCheck = ''; $FlCheckSha = ''; $FlCheckBytes = $null
 if (-not $FlReason) {
   try {
     if ($PackedCheck) {
-      $ms = New-Object IO.MemoryStream (, [Convert]::FromBase64String($PackedCheck))
-      $gz = New-Object IO.Compression.GZipStream ($ms, [IO.Compression.CompressionMode]::Decompress)
-      $out = New-Object IO.MemoryStream
-      $gz.CopyTo($out); $gz.Dispose(); $ms.Dispose()
-      $FlCheckBytes = $out.ToArray(); $out.Dispose()
+      $FlCheckBytes = Unpack-Check $PackedCheck
       $FlCheckSha = $PackedSha
     } elseif (-not $PSScriptRoot) {
       [Console]::Error.WriteLine('blindspot: run it from a file: gird-fleet.ps1 reads gird-check.ps1 from its own folder')

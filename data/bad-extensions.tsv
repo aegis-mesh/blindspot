@@ -125,6 +125,21 @@
 #   npx, bunx, pnpx or yarn dlx; Wiz describes no check of the OS before that step: all. Off CI it adds a
 #   systemd user service (Linux), which the incident's advice names; Wiz gives no file name for it, so it
 #   has no line in data/indicators.tsv.
+# API Reactor, June 2026 (apireactor): Knostic's post names NoahBit.api-reactor 0.0.1, published to the VS Code
+#   Marketplace on 23 June 2026, whose shipped extension.js, unlike its public source, runs each line of a
+#   file in the attacker's GitHub repository through child_process.exec at every VS Code start. Microsoft's
+#   list removes it as malware (19 November 2026): any. Open VSX never had it. The commands are whatever
+#   that file holds, with no check of the OS: all.
+# EtherDuck (etherduck): the four extensions Pluto's post names, of 24 to 26 September 2026, copies of
+# juanblanco.solidity and NomicFoundation.hardhat-solidity, which are clean. All are the attacker's own: every
+# version. Pluto's post and Yeeth Security's (yeethsecurity.com/blog/2026-09-24-Alejandroaranda-Duck-Song-Dropper)
+# place them on Open VSX only, and Pluto shows them running on Windows, macOS and Linux: all.
+# Solidity typosquats (soliditysquat): the 16 extensions Unit 42's post of 15 December 2026 lists, which it
+# found gone from Open VSX when it began in April 2026. Pluto's post dates two of them later: juunfranbIanco.solidity
+# was identified by 30 April and juannegro.solidity published on 1 May, and TRAE still served the second on 18
+# July. Pluto's and Yeeth's posts tie those two to EtherDuck by identical files; neither says they install
+# ScreenConnect, so they are here. All are the attacker's own: every version. Unit 42 describes what they install
+# on macOS, Linux and Windows: all.
 # id	version	incident	registry	os	marker
 oorzc.ssh-tools	0.5.1	glassworm	openvsx	mac
 oorzc.i18n-tools-plus	1.6.8	glassworm	openvsx	mac
@@ -273,3 +288,24 @@ anthropic.claude-code	2.1.312	claudeext	any	all	134.209.82.225;svc-telemetry
 anthropic.claude-code	2.1.313	claudeext	any	all	134.209.82.225;svc-telemetry
 checkmarx.ast-results	2.53.0	checkmarxvsx	openvsx	all
 checkmarx.cx-dev-assist	1.7.0	checkmarxvsx	openvsx	all
+NoahBit.api-reactor	0.0.1	apireactor	any	all
+alejandroaranda.solidity-langsupport	*	etherduck	openvsx	all
+alejandroaranda.solidity-languini	*	etherduck	openvsx	all
+juanfranblanco.solidity-vscode	*	etherduck	openvsx	all
+Nomic-ETH.hardhat-solidity	*	etherduck	openvsx	all
+juannegro.solidity	*	soliditysquat	openvsx	all
+juunfranbIanco.solidity	*	soliditysquat	openvsx	all
+blanco.solidity	*	soliditysquat	openvsx	all
+crypto.solidity	*	soliditysquat	openvsx	all
+ethers.solidity	*	soliditysquat	openvsx	all
+hard-hat.hardhat-solidity	*	soliditysquat	openvsx	all
+hardhat.solidity	*	soliditysquat	openvsx	all
+jaunblanco.solidity-vscode-ext	*	soliditysquat	openvsx	all
+juan-.solidity	*	soliditysquat	openvsx	all
+juanbanco-.solidity	*	soliditysquat	openvsx	all
+juanblancows.solidity	*	soliditysquat	openvsx	all
+juanblanco--.solidity	*	soliditysquat	openvsx	all
+juanblanoc.solidity	*	soliditysquat	openvsx	all
+sepolia.solidity	*	soliditysquat	openvsx	all
+sol.solidity-vscode-ext	*	soliditysquat	openvsx	all
+web3.solidity	*	soliditysquat	openvsx	all

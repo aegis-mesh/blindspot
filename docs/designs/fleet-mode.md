@@ -690,8 +690,8 @@ designed here.
 
 Shared by both one-file builds: `splice`, `sha` and `size_ok`. bash only: cutting the game block,
 refusing a nested block or a `packed-` marker in the copy, the two packed blocks, and its own "what
-does it unpack to" (the same `awk` as `fl_unpack`). PowerShell only: `tools/strip-comments.ps1`, gzip
-and base64. `tools/gen.sh` builds `blindspot-fleet.sh` before `blindspot-fleet.ps1`, so it is built
+does it unpack to" (the same `awk` as `fl_unpack`). PowerShell only: `tools/strip-comments.ps1`
+and `tools/pack-check.ps1`. `tools/gen.sh` builds `blindspot-fleet.sh` before `blindspot-fleet.ps1`, so it is built
 even where PowerShell is missing (exit 3). With `--check`, a `blindspot-fleet.sh` here must be what
 it builds. `.gitignore` lists both.
 
@@ -830,8 +830,8 @@ PC, so an admin can see what one run left out.
 - `gird-fleet.ps1` is new. It starts the account run, checks every line it sends back, and builds
   the result. It holds every fleet option. `gird-check.ps1` holds none.
 - `blindspot-fleet.ps1` is the one file an MDM runs. `tools/gen.sh` builds it for each release:
-  `gird-fleet.ps1` with `gird-check.ps1` packed inside it, without its comments and compressed,
-  and the SHA-256 of that copy written next to it. It is under 200 KB, the largest script Intune
+  `gird-fleet.ps1` without its comments, with `gird-check.ps1` packed inside it, also without
+  comments and compressed, and the SHA-256 of that copy written next to it. It is under 200 KB, the largest script Intune
   accepts. `tools/gen.sh --check` fails at 200 KB and warns from 80% of it. See "The check a
   PC runs" below.
 - `gird-report.ps1` builds the report from the results an MDM exports, for any MDM. It runs on the
@@ -869,7 +869,8 @@ with the spaces before it. One between two pieces of code on a line becomes a sp
 never join. A line left empty is dropped, unless the line before it ends with a backtick that
 carries it on to the next. The copy is then parsed again, and is written only if it has no errors,
 the same code word for word apart from comments and blank lines, the same structure, and the same
-`#requires`. A script that is signed, or has help comments outside its header, is refused.
+`#requires`. `gird-fleet.ps1` goes through the same tool, so `blindspot-fleet.ps1` holds its code
+without comments, apart from the two lines that mark the packed copy. A script that is signed, or has help comments outside its header, is refused.
 This check is made with the PowerShell that builds the release; a Windows-only test parses the copy
 with Windows PowerShell 5.1 too and compares the SHA-256 the 5.1 command below prints.
 
@@ -880,20 +881,59 @@ published `gird-check.ps1`. With both files from the same release, this prints t
 pwsh -NoProfile -File tools/strip-comments.ps1 gird-check.ps1
 ```
 
+To check the rest of the file, run `bash tools/gen.sh --check` with `blindspot-fleet.ps1` in that
+release's folder: it builds the file again and compares the two.
+
 On Windows PowerShell 5.1: `powershell -NoProfile -ExecutionPolicy Bypass -File
 tools\strip-comments.ps1 gird-check.ps1`. Adding a second path also writes the copy there.
 
+To read the check inside a `blindspot-fleet.ps1`, unpack it. This runs nothing from that file, prints
+the SHA-256 of what is inside, and writes it to the second path:
+
+```
+pwsh -NoProfile -File tools/pack-check.ps1 -Unpack blindspot-fleet.ps1 inside.ps1
+```
+
+Comparing `inside.ps1` with the copy `strip-comments.ps1` writes shows they are the same file. This only
+reads what is packed. It does not show that the rest of the file is unchanged: `SHA256SUMS` and
+`tools/gen.sh --check` do.
+
 The SHA-256 is the same on every machine that builds it. The packed text in `$PackedCheck` may not
-be: gzip programs compress the same file differently. That is why `--check` compares what it
-unpacks to, not the packed text.
+be: two versions of PowerShell can compress the same file differently. That is why `--check` compares
+what it unpacks to, not the packed text.
+
+### How the check is packed
+
+`tools/pack-check.ps1` packs the copy, and `Unpack-Check` in `gird-fleet.ps1` unpacks it. gzip and
+base64 took 166,380 characters for a 552,149-byte copy, which left the file under 2 KB from the limit;
+this takes 142,704. It runs four steps, each undone in reverse:
+
+1. Table rows that follow one another and differ only in their second word, as the versions of one npm
+   package do, become one line.
+2. The 128 commonest pairs of bytes become one byte each. A script is plain ASCII, so the bytes from
+   128 up are free. The pairs themselves go first, 256 bytes. Deflate looks back only 32 KB, so a
+   shorter text also lets it see further.
+3. Deflate.
+4. base91: two printable characters for every 13 or 14 bits, where base64 carries 12.
+   The quote that would end the string is written as `~`.
+
+Every step gives back the same bytes, so the tables reach `gird-check.ps1` unchanged. The tool unpacks
+what it packed and writes nothing if one byte differs. On a PC, `gird-fleet.ps1` compares the SHA-256
+of what it unpacked with `$PackedSha` before it writes the copy, and again before it starts it: text
+that is damaged or cut short is a failed run with `reason=unpack`.
+
+`Unpack-Check` is plain PowerShell and the .NET classes Windows PowerShell 5.1 has: no `Add-Type`.
+It takes about 0.3 seconds in PowerShell 7.4 on a Mac. `tests/windows-5.1.ps1` runs it on Windows
+PowerShell 5.1 in CI and prints the time it took.
+Its home is `gird-fleet.ps1`, and `tools/gen.sh` copies it into `tools/pack-check.ps1`.
+
+The rest of `blindspot-fleet.ps1` is not packed, though that would save some more: an admin reads it before
+deploying it, and packed it would have to be run from text in memory, which malware does too and
+security tools flag.
 
 Building `blindspot-fleet.ps1` needs PowerShell: `tools/gen.sh` uses `pwsh` on the PATH, or
 `PWSH=/path/to/pwsh`. Without it, `tools/gen.sh` still writes and checks the generated blocks,
 says that `blindspot-fleet.ps1` was not built, and exits with code 3.
-
-`gird-fleet.ps1`, the rest of `blindspot-fleet.ps1`, keeps its comments. It is the part an admin
-reads in Intune before deploying it, and without them it would be about 5.8 KB smaller, 3% of the
-limit.
 
 ### How a run goes
 
@@ -1167,8 +1207,13 @@ must never touch.
   the account is `not_checked`.
 - An unpacked check whose SHA-256 differs is written again before it runs.
 - `blindspot-fleet.ps1` is under 200 KB, the check it unpacks is `gird-check.ps1` without its
-  comments, byte for byte, and the SHA-256 it carries is that copy's. A packed copy edited by hand
-  fails `tools/gen.sh --check`.
+  comments, byte for byte, and the SHA-256 it carries is that copy's. Outside its packed block it is
+  `gird-fleet.ps1` without its comments. A packed copy edited by hand fails `tools/gen.sh --check`.
+- `tools/pack-check.ps1` gives back every byte of the check, and of small scripts with rows it must
+  group, rows it must not, and lengths that end base91 at each place. Packed text that is changed, cut
+  in half or replaced by one character starts nothing and writes no check: `reason=unpack`. A script
+  that could not come back the same is refused, and nothing is written. Windows PowerShell 5.1 unpacks
+  the same bytes.
 - `gird-check.ps1` without its comments parses, prints the same `-AccountRun` lines and the same
   `-Offline -Full` report for the suites' fixtures, and has the same strings, here-strings and
   tables, token for token. In a small script, a `#` in a string, a here-string and a regex stays,

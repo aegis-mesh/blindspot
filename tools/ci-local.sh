@@ -79,6 +79,7 @@ else
   skip "tests (ubuntu)" "needs docker (for example: brew install colima docker && colima start)"
   skip "tests (pwsh, ubuntu)" "needs docker"
 fi
+printf '  %-34s %s\n' "packed check (Windows)" "runs only on GitHub: it needs Windows PowerShell 5.1"
 echo "  logs: $LOGS"
 if [ "$FAILED" -ne 0 ]; then echo "Local CI: FAILED"; exit 1; fi
 if [ "$SKIPPED" -ne 0 ]; then echo "Local CI: passed, but not a full CI run: jobs were skipped"; exit 2; fi

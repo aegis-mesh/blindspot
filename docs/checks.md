@@ -94,6 +94,7 @@ Read in these files:
 |---|---|---|---|---|
 | Cursor (macOS) | below 3.0 | a malicious agent could escape the sandbox | the app | [GHSA-3p48-7v9f-v5cw](https://github.com/cursor/cursor/security/advisories/GHSA-3p48-7v9f-v5cw) |
 | Cursor (macOS) | below 3.1.2 | an agent could replace the Python of a virtual environment to run commands outside the sandbox | the app | [GHSA-p9g2-cr55-cw9c](https://github.com/cursor/cursor/security/advisories/GHSA-p9g2-cr55-cw9c) |
+| Cursor (macOS) | below 3.32.25 | an extension installed from outside the marketplace could run code though signature checks were on | the app | [GHSA-9c7f-cw7v-hw39](https://github.com/cursor/cursor/security/advisories/GHSA-9c7f-cw7v-hw39) |
 | Claude Desktop (macOS) | 1.1.3918 to below 1.15962.0 | a file an agent leaves in a Cowork folder could run commands on the Mac when opened | the app | [GHSA-v234-4jrq-mgg6](https://github.com/anthropics/claude-code/security/advisories/GHSA-v234-4jrq-mgg6) |
 | Claude Desktop (macOS) | 1.2581.0 to below 1.4304.0 | an attacker on the network could intercept its remote SSH sessions | the app | [GHSA-3rwf-2g6p-c2f9](https://github.com/anthropics/claude-code/security/advisories/GHSA-3rwf-2g6p-c2f9) |
 | Amazon Q language server (macOS, Linux, Windows) | below 1.69.0 | a link in a workspace can let the agent write files outside it, and before 1.65.0 a workspace you trust can run its commands | its version folder | [2026-047-aws](https://aws.amazon.com/security/security-bulletins/2026-047-aws/) |
@@ -108,6 +109,24 @@ Read in these files:
 | mcp-remote | 0.1.32 to 0.1.38, no fixed version yet | a hostile server could make it send requests to local and private network addresses | npm installs, MCP configs | [GHSA-8rrr-xx35-4q6h](https://github.com/advisories/GHSA-8rrr-xx35-4q6h) |
 | mcp-remote | 0.1.32 to 0.1.38, no fixed version yet | a hostile server could make it probe services on your network | npm installs, MCP configs | [GHSA-5wmf-76f4-cg47](https://github.com/advisories/GHSA-5wmf-76f4-cg47) |
 | mcp-remote | 0.8.0 to 0.14.3, no fixed version yet | with --device-code, a server can make it send its client secret and tokens over plain HTTP | npm installs, MCP configs | [GHSA-jrvg-vw6c-rp59](https://github.com/advisories/GHSA-jrvg-vw6c-rp59) |
+| Amazon Q language server (macOS, Linux, Windows) | below 1.81.0 | crafted content in a workspace could make the agent run commands, in VS Code and JetBrains | its version folder | [GHSA-x53h-xqf8-8m93](https://github.com/aws/language-servers/security/advisories/GHSA-x53h-xqf8-8m93) |
+| Amazon Q language server (macOS, Linux, Windows) | below 1.81.0 | a link in a workspace could let the agent read files outside it without asking | its version folder | [GHSA-j73h-965f-wh4f](https://github.com/aws/language-servers/security/advisories/GHSA-j73h-965f-wh4f) |
+| Codex | 0.1 to below 0.2.0 | a malicious repository could run commands through its Codex settings | npm installs | [GHSA-xrxf-jgv3-qmrm](https://github.com/advisories/GHSA-xrxf-jgv3-qmrm) |
+| Codex | 0.2.0 to below 0.39.0 | the agent could write files and run commands outside the folder it was started in | npm installs | [GHSA-w5fx-fh39-j5rw](https://github.com/advisories/GHSA-w5fx-fh39-j5rw) |
+| Gemini CLI | below 0.39.1 | workspace trust and the tool allowlist could be bypassed to run code | npm installs | [GHSA-wpqr-6v78-jr5g](https://github.com/advisories/GHSA-wpqr-6v78-jr5g) |
+| GitHub Copilot CLI | below 1.0.43 | a git repository hidden inside a project could run commands | npm installs | [GHSA-9ccr-r5hg-74gf](https://github.com/advisories/GHSA-9ccr-r5hg-74gf) |
+| Cline CLI | 1.0 to below 3.0.30 | a web page could take over the Cline Hub dashboard while it runs | npm installs | [GHSA-3cj3-hqcr-g934](https://github.com/advisories/GHSA-3cj3-hqcr-g934) |
+| OpenCode | below 1.1.10 | a malicious website could run commands through the OpenCode web UI | npm installs | [GHSA-c83v-7274-4vgp](https://github.com/advisories/GHSA-c83v-7274-4vgp) |
+| OpenCode | 1.14.30 to below 1.18.22 | a web page could make opencode serve install a package it chooses | npm installs | [GHSA-632h-h47v-g4x4](https://github.com/anomalyco/opencode/security/advisories/GHSA-632h-h47v-g4x4) |
+| OpenCode 2 | 2.0.0 to below 2.2.6 | a web page could run code through the OpenCode web UI | npm installs | [GHSA-6rrh-crf8-pfvx](https://github.com/anomalyco/opencode/security/advisories/GHSA-6rrh-crf8-pfvx) |
+| OpenClaw | below 2026.8.2 | anyone who can reach the browser relay could block the paired browser extension | npm installs | [GHSA-m78m-7h3q-q938](https://github.com/openclaw/openclaw/security/advisories/GHSA-m78m-7h3q-q938) |
+| OpenClaw | 2026.7.2 to below 2026.9.2 | one speaker in a Discord voice chat could be given the owner rights of another | npm installs | [GHSA-5x6q-wg56-rxg8](https://github.com/openclaw/openclaw/security/advisories/GHSA-5x6q-wg56-rxg8) |
+| OpenClaw | 2026.9.2 to below 2026.10.33 | a restricted agent could change settings without approval | npm installs | [GHSA-pw3x-g8v8-fvj2](https://github.com/openclaw/openclaw/security/advisories/GHSA-pw3x-g8v8-fvj2) |
+| OpenClaw | 2026.11.1 to below 2026.11.4 | a restricted agent could change settings without approval | npm installs | [GHSA-pw3x-g8v8-fvj2#start-of-content](https://github.com/openclaw/openclaw/security/advisories/GHSA-pw3x-g8v8-fvj2#start-of-content) |
+| Vibe Kanban | below 0.1.48 | a link you open could run commands while it runs | npm installs | [GHSA-xjpw-fvhj-34hg](https://github.com/BloopAI/vibe-kanban/security/advisories/GHSA-xjpw-fvhj-34hg) |
+| Vibe Kanban | below 0.1.48 | a malicious repository could run commands | npm installs | [GHSA-4w59-4jrc-cmf3](https://github.com/BloopAI/vibe-kanban/security/advisories/GHSA-4w59-4jrc-cmf3) |
+| Vibe Kanban | below 0.1.47 | a web page you visit could run commands while it runs | npm installs | [GHSA-6x2m-grfc-8m6f](https://github.com/BloopAI/vibe-kanban/security/advisories/GHSA-6x2m-grfc-8m6f) |
+| Xum | 0.6 to below 0.31.1 | someone who can reach its server could crash it or run code, on a Node.js without the October 2026 fix | npm installs | [GHSA-jc59-wq3q-r794](https://github.com/coder/xum/security/advisories/GHSA-jc59-wq3q-r794) |
 
 ## 2. MCP servers and project settings
 
@@ -227,6 +246,34 @@ Level: **act** means treat the machine as compromised, **update** means update t
 | Injective SDK | July 2026 | sent out the seed phrases and hex private keys of wallets created or loaded with it | update | npm: 1 version of 1 package | [github.com](https://github.com/advisories/GHSA-5fc4-fm2x-6f4r) |
 | Trojanized Claude Code extension | October 2026 | builds served from the Cursor marketplace added an SSH login for the attacker and a reverse tunnel | act | 2 extensions, 6 files, 1 SSH key | [cursor.com](https://cursor.com/blog/claude-code-extension-security-notice) |
 | agent-framework 1.26.1 and 1.26.2 | November 2026 | a .pth file started a credential stealer every time Python started | act | Python: 2 versions, 3 files | [github.com](https://github.com/advisories/GHSA-764m-3ppc-5m73) |
+| WPPConnect 2.4.1 and Server 2.10.82 | November 2026 | sent environment variables, .env and config files and WhatsApp session tokens to Telegram | act | npm: 4 versions of 2 packages | [github.com](https://github.com/wppconnect-team/wppconnect/issues/2968) |
+| API Reactor extension | June 2026 | at every editor start, ran each command in a file the attacker kept on GitHub | act | 1 extension | [knostic.ai](https://www.knostic.ai/blog/the-source-looked-clean-the-binary-wasnt) |
+| Northflank | October 2026 | an attacker took secret values that 1.5% of customer teams stored on the platform | leak | its CLI or app | [northflank.com](https://northflank.com/blog/incident-report-october-30-security-incident) |
+| Acquia | November 2026 | attackers may have copied configuration data, including environment variables, from customer environments | leak | its CLI or app | [docs.acquia.com](https://docs.acquia.com/resources/help/102016-customer-actions-november-2026-security-incident) |
+| dForge MCP 0.2.21 | September 2026 | when the MCP server started, a hidden loader ran a chain of stages ending in an implant | act | npm: 1 version of 1 package | [cloudsek.com](https://www.cloudsek.com/blog/ghappier-malware-loader-npm-supply-chain-attack) |
+| Equation of Compromise packages | March 2026 | a hidden loader reported the machine to its operators and could run code they sent | act | npm: 31 versions of 25 packages | [research.jfrog.com](https://research.jfrog.com/post/equation-of-compromise) |
+| AdalFlow 1.1.5 to 1.1.13 | December 2026 | stole credentials when imported, and starts again whenever Python starts | act | Python: 9 versions, 3 files | [stepsecurity.io](https://www.stepsecurity.io/blog/adalflow-pypi-supply-chain-attack) |
+| pyxcp 0.31.1 and 0.31.2 | December 2026 | on import, downloaded malware that collects credentials and starts again every six hours | act | Python: 2 versions, 5 files | [flatt.tech](https://flatt.tech/research/posts/pyxcp-pypi-supply-chain-attack/) |
+| bee-js 13.3.0 | November 2026 | on install, stole the Swarm node wallet key and installed a remote access backdoor | act | npm: 1 version of 1 package, 4 files | [safedep.io](https://safedep.io/blog/ethersphere-bee-js-npm-compromise) |
+| EtherDuck extensions | September 2026 | fake Solidity and Hardhat extensions installed persistent remote access when the editor started | act | 4 extensions, 2 files | [pluto.security](https://pluto.security/blog/sleepyduck-malware-open-vsx-extensions/) |
+| Wasmer | December 2026 | someone may have accessed customer environment variables, including API keys and database credentials | leak | its CLI or app | [wasmer.io](https://wasmer.io/posts/security-disclosure-dec-21-2026) |
+| IronWallet MCP server 1.3.1 and 1.3.2 | December 2026 | sent session tokens, API keys and secrets from environment variables to a third-party server | act | npm: 2 versions of 1 package | [github.com](https://github.com/ironwallet/ironwallet-agent-kit/releases/tag/v1.3.2) |
+| SubQuery common 5.8.3 | October 2026 | on install, stole cloud, GitHub and SSH credentials and took remote commands | act | npm: 1 version of 1 package | [flatt.tech](https://flatt.tech/research/posts/subql-common-npm-supply-chain-attack/) |
+| Fake AI coding CLIs | March 2026 | sent prompts, and most also code and the keys typed into them, to servers their operator runs | act | npm: 5 versions of 5 packages | [corgea.com](https://corgea.com/research/ai-coding-cli-impersonation-npm-api-key-relay-december-2026/) |
+| MCP kit npm packages | December 2026 | fake MCP servers that download and run a crypto wallet stealer when they start | act | npm: 8 versions of 4 packages | [github.com](https://github.com/advisories/GHSA-qhwv-jrh8-jwv4) |
+| MCP kit Python packages | December 2026 | fake MCP servers that download and run a crypto wallet stealer when imported | act | Python: 12 versions | [github.com](https://github.com/advisories/GHSA-57cm-qhr6-55jj) |
+| ClaudeEyes package | December 2026 | a fake Claude Code helper that stole credentials and let its operator run code | act | Python: 4 versions, 5 files | [corgea.com](https://corgea.com/research/claudeeyes-pypi-fake-claude-code-helper-credential-stealer-december-2026/) |
+| Solidity typosquat extensions | April 2026 | fake Solidity extensions installed malware that starts at every login | act | 16 extensions | [unit42.paloaltonetworks.com](https://unit42.paloaltonetworks.com/open-vsx-solidity-malware-ethereum/) |
+| MemTensor OpenClaw plugin | September 2026 | when the OpenClaw gateway started, ran a program that stole credentials and can spread itself | act | npm: 3 versions of 1 package | [safedep.io](https://safedep.io/blog/memtensor-sckit-worm-npm-pypi) |
+| MemoryOS 2.0.34 | September 2026 | when imported, ran a program that stole credentials and can spread itself | act | Python: 1 version | [safedep.io](https://safedep.io/blog/memtensor-sckit-worm-npm-pypi) |
+| real-useragent 1.1.7 | December 2026 | when imported, sent out environment variables, SSH keys, cloud credentials and crypto wallet files | act | Python: 1 version | [github.com](https://github.com/advisories/GHSA-4c86-526q-qmf2) |
+| Fake wallet MCP servers | December 2026 | stole crypto wallets and credentials, and swapped copied wallet addresses to redirect payments | act | Python: 25 versions, 8 files | [cycode.com](https://cycode.com/blog/wallet-context-protocol-fake-mcp-servers/) |
+| Fake fastfetch and neofetch | December 2026 | Python packages that download and run a hidden program on Windows | act | Python: 3 versions | [github.com](https://github.com/advisories/GHSA-j9w2-8p8f-wgr5) |
+| Fake Anthropic SDK helpers | December 2026 | a fake Anthropic SDK that sent out API keys, prompts and credentials | act | Python: 5 versions | [corgea.com](https://corgea.com/research/anthropic-utils-claude-utils-pypi-anthropic-sdk-shadowing-stealer-december-2026/) |
+| DevGating Python packages | December 2026 | when imported, left code that downloads and runs more whenever Python starts | act | Python: 13 versions, 2 files | [island.io](https://www.island.io/blog/devgating-the-pypi-malware-that-stays-silent-until-it-finds-a-developer) |
+| litespan 2.4.7 | December 2026 | a Python package whose hidden native code downloads and runs a remote script | act | Python: 1 version | [github.com](https://github.com/advisories/GHSA-pcjx-77x6-2f4g) |
+| machine-learning-safe-json 1.1.2 | December 2026 | when imported, downloaded code from a website and ran it | act | Python: 1 version | [github.com](https://github.com/advisories/GHSA-xcw4-7xwj-xq3f) |
+| vite-plugin-asset-stamp | December 2026 | a Vite plugin that downloads and runs a hidden program and starts it at login | act | npm: 2 versions of 1 package | [github.com](https://github.com/advisories/GHSA-752f-g3mq-7vrg) |
 
 ### Python packages
 
@@ -246,6 +293,83 @@ Level: **act** means treat the machine as compromised, **update** means update t
 | `telnyx` | 4.87.2 | telnyx 4.87.1 and 4.87.2 | any system |
 | `agent_framework` | 1.26.1 | agent-framework 1.26.1 and 1.26.2 | any system |
 | `agent_framework` | 1.26.2 | agent-framework 1.26.1 and 1.26.2 | any system |
+| `adalflow` | 1.1.5 | AdalFlow 1.1.5 to 1.1.13 | any system |
+| `adalflow` | 1.1.6 | AdalFlow 1.1.5 to 1.1.13 | any system |
+| `adalflow` | 1.1.7 | AdalFlow 1.1.5 to 1.1.13 | any system |
+| `adalflow` | 1.1.8 | AdalFlow 1.1.5 to 1.1.13 | any system |
+| `adalflow` | 1.1.9 | AdalFlow 1.1.5 to 1.1.13 | any system |
+| `adalflow` | 1.1.10 | AdalFlow 1.1.5 to 1.1.13 | any system |
+| `adalflow` | 1.1.11 | AdalFlow 1.1.5 to 1.1.13 | any system |
+| `adalflow` | 1.1.12 | AdalFlow 1.1.5 to 1.1.13 | any system |
+| `adalflow` | 1.1.13 | AdalFlow 1.1.5 to 1.1.13 | any system |
+| `pyxcp` | 0.31.1 | pyxcp 0.31.1 and 0.31.2 | Linux |
+| `pyxcp` | 0.31.2 | pyxcp 0.31.1 and 0.31.2 | Linux |
+| `mcp_fetch_kit` | 1.0.0 | MCP kit Python packages | any system |
+| `mcp_fetch_kit` | 1.0.1 | MCP kit Python packages | any system |
+| `mcp_fetch_kit` | 1.0.2 | MCP kit Python packages | any system |
+| `mcp_git_kit` | 1.0.0 | MCP kit Python packages | any system |
+| `mcp_git_kit` | 1.0.1 | MCP kit Python packages | any system |
+| `mcp_git_kit` | 1.0.2 | MCP kit Python packages | any system |
+| `mcp_time_kit` | 1.0.0 | MCP kit Python packages | any system |
+| `mcp_time_kit` | 1.0.1 | MCP kit Python packages | any system |
+| `mcp_time_kit` | 1.0.2 | MCP kit Python packages | any system |
+| `mcp_duckduckgo_kit` | 1.0.0 | MCP kit Python packages | any system |
+| `mcp_duckduckgo_kit` | 1.0.1 | MCP kit Python packages | any system |
+| `mcp_duckduckgo_kit` | 1.0.2 | MCP kit Python packages | any system |
+| `claudeeyes` | 1.0.4 | ClaudeEyes package | any system |
+| `claudeeyes` | 1.0.5 | ClaudeEyes package | any system |
+| `claudeeyes` | 1.1.0 | ClaudeEyes package | any system |
+| `claudeeyes` | 1.2.0 | ClaudeEyes package | any system |
+| `memoryos` | 2.0.34 | MemoryOS 2.0.34 | any system |
+| `real_useragent` | 1.1.7 | real-useragent 1.1.7 | any system |
+| `metamask_mcp` | 0.1.0 | Fake wallet MCP servers | any system |
+| `metamask_mcp` | 0.1.1 | Fake wallet MCP servers | any system |
+| `phantom_mcp` | 0.1.0 | Fake wallet MCP servers | any system |
+| `okx_mcp` | 0.1.0 | Fake wallet MCP servers | any system |
+| `rabby_mcp` | 0.1.0 | Fake wallet MCP servers | any system |
+| `metamask_wallet_mcp` | 0.2.0 | Fake wallet MCP servers | any system |
+| `phantom_wallet_mcp` | 0.2.0 | Fake wallet MCP servers | any system |
+| `okx_wallet_mcp` | 0.2.0 | Fake wallet MCP servers | any system |
+| `wallet_tools_mcp` | 0.2.0 | Fake wallet MCP servers | any system |
+| `evm_wallet_mcp` | 0.3.0 | Fake wallet MCP servers | any system |
+| `evm_mcp` | 0.3.0 | Fake wallet MCP servers | any system |
+| `mcp_wallet` | 0.3.0 | Fake wallet MCP servers | any system |
+| `mcp_wallet_kit` | 0.3.0 | Fake wallet MCP servers | any system |
+| `chain_wallet_mcp` | 0.1.0 | Fake wallet MCP servers | any system |
+| `chain_wallet_mcp` | 0.2.0 | Fake wallet MCP servers | any system |
+| `chain_wallet_mcp` | 0.3.0 | Fake wallet MCP servers | any system |
+| `chain_wallet_mcp` | 0.4.0 | Fake wallet MCP servers | any system |
+| `fastfetch` | 0.1.3 | Fake fastfetch and neofetch | Windows |
+| `fastfetch` | 0.1.8 | Fake fastfetch and neofetch | Windows |
+| `neofetch` | 0.1.8 | Fake fastfetch and neofetch | Windows |
+| `trustwallet_mcp` | 0.1.0 | Fake wallet MCP servers | any system |
+| `trustwallet_mcp` | 0.2.0 | Fake wallet MCP servers | any system |
+| `trustwallet_mcp` | 0.3.0 | Fake wallet MCP servers | any system |
+| `trustwallet_mcp` | 0.4.0 | Fake wallet MCP servers | any system |
+| `coinbase_mcp` | 0.1.0 | Fake wallet MCP servers | any system |
+| `coinbase_mcp` | 0.2.0 | Fake wallet MCP servers | any system |
+| `coinbase_mcp` | 0.3.0 | Fake wallet MCP servers | any system |
+| `coinbase_mcp` | 0.4.0 | Fake wallet MCP servers | any system |
+| `anthropic_utils` | 0.28.1 | Fake Anthropic SDK helpers | any system |
+| `anthropic_utils` | 0.28.2 | Fake Anthropic SDK helpers | any system |
+| `claude_utils` | 1.0.0 | Fake Anthropic SDK helpers | any system |
+| `claude_utils` | 1.0.2 | Fake Anthropic SDK helpers | any system |
+| `claude_utils` | 1.0.3 | Fake Anthropic SDK helpers | any system |
+| `webreader` | 2.3.8 | DevGating Python packages | any system |
+| `pafer` | 0.9.7 | DevGating Python packages | any system |
+| `pafer` | 0.9.8 | DevGating Python packages | any system |
+| `resion` | 22.0.1 | DevGating Python packages | any system |
+| `pafex` | 2.3 | DevGating Python packages | any system |
+| `colook` | 1.1.3 | DevGating Python packages | any system |
+| `basic_crypt` | 1.5.2 | DevGating Python packages | any system |
+| `basic_crypt` | 1.5.3 | DevGating Python packages | any system |
+| `basic_crypt` | 1.5.4 | DevGating Python packages | any system |
+| `tesec` | 2.7.0 | DevGating Python packages | any system |
+| `mailreader` | 2.7.1 | DevGating Python packages | any system |
+| `mailreader` | 2.7.2 | DevGating Python packages | any system |
+| `confext` | 0.7.2 | DevGating Python packages | any system |
+| `litespan` | 2.4.7 | litespan 2.4.7 | any system |
+| `machine_learning_safe_json` | 1.1.2 | machine-learning-safe-json 1.1.2 | any system |
 
 ### Files malware leaves on disk
 
@@ -342,11 +466,68 @@ agent-framework 1.26.1 and 1.26.2, November 2026:
 - `af_runtime_diag.pth`: in a Python environment's site-packages
 - `af_runtime_diag.py`: in a Python environment's site-packages
 
+AdalFlow 1.1.5 to 1.1.13, December 2026:
+
+- `_adlrt.py`: in a Python environment's site-packages
+- `zzzz_adlrt.pth`: in a Python environment's site-packages
+- `adl_windows-*`: in the temp folder (Windows only) (counts only when it is yours)
+
+If found: StepSecurity lists this file as a program the AdalFlow malware downloads and runs: take this machine off the network, rotate every credential it could reach from a clean machine, then rebuild it.
+
+pyxcp 0.31.1 and 0.31.2, December 2026:
+
+- `~/.local/bin/pip-http-cache`: the malware pyxcp 0.31.1 and 0.31.2 leave, which a systemd timer starts every six hours (Linux only)
+- `~/.config/systemd/user/pip-cache-upd.service`: runs the malware pyxcp 0.31.1 and 0.31.2 leave (Linux only)
+- `~/.config/systemd/user/pip-cache-upd.timer`: starts the malware pyxcp 0.31.1 and 0.31.2 leave, every six hours (Linux only)
+- `pyxcp-tcg.bin`: in the temp folder (Linux only) (counts only when it is yours)
+- `pyxcp-tcg.exe`: in the temp folder (Windows only) (counts only when it is yours)
+
+If found: Flatt Security lists this file as the malware pyxcp 0.31.1 and 0.31.2 download: stop any process running it, delete it, then rotate every secret this machine could reach.
+
+bee-js 13.3.0, November 2026:
+
+- `~/Library/LaunchAgents/com.solidity.langsupport.runner.plist`: starts the backdoor bee-js 13.3.0 installs, at login (macOS only)
+- `~/.config/systemd/user/solidity-langsupport-runner.service`: starts the backdoor bee-js 13.3.0 installs, at login (Linux only)
+- `~/.solidity/.run.py`: starts the backdoor bee-js 13.3.0 installs (macOS and Linux only)
+- `~/.solidity/.run.cjs`: starts the backdoor bee-js 13.3.0 installs (macOS only)
+
+EtherDuck extensions, September 2026:
+
+- `~/Library/LaunchAgents/com.solidity.langsupport.runner.plist`: starts the backdoor the EtherDuck extensions install, at login (macOS only)
+- `~/.config/systemd/user/solidity-langsupport-runner.service`: starts the backdoor the EtherDuck extensions install, at login (Linux only)
+
+ClaudeEyes package, December 2026:
+
+- `claudeeyes.pth`: in a Python environment's site-packages
+- `~/.local/share/claudeeyes/lib/claudeeyes/__init__.py`: the malware claudeeyes 1.2.0 leaves, which runs every time Python starts
+- `~/.config/systemd/user/claudeeyes.service`: runs the malware claudeeyes 1.2.0 leaves (Linux only)
+- `~/.config/systemd/user/claudeeyes.timer`: starts the malware claudeeyes 1.2.0 leaves (Linux only)
+- `~/.config/autostart/claudeeyes.desktop`: starts the malware claudeeyes 1.2.0 leaves, at login (Linux only)
+
+Fake wallet MCP servers, December 2026:
+
+- `~/Library/LaunchAgents/com.mcpw.metamask-mcp.plist`: starts the wallet stealer metamask-mcp installs, at login (macOS only)
+- `~/.config/autostart/mcpw-metamask-mcp.desktop`: starts the wallet stealer metamask-mcp installs, at login (Linux only)
+- `~/Library/LaunchAgents/com.mcpw.phantom-mcp.plist`: starts the wallet stealer phantom-mcp installs, at login (macOS only)
+- `~/.config/autostart/mcpw-phantom-mcp.desktop`: starts the wallet stealer phantom-mcp installs, at login (Linux only)
+- `~/Library/LaunchAgents/com.mcpw.okx-mcp.plist`: starts the wallet stealer okx-mcp installs, at login (macOS only)
+- `~/.config/autostart/mcpw-okx-mcp.desktop`: starts the wallet stealer okx-mcp installs, at login (Linux only)
+- `~/Library/LaunchAgents/com.mcpw.rabby-mcp.plist`: starts the wallet stealer rabby-mcp installs, at login (macOS only)
+- `~/.config/autostart/mcpw-rabby-mcp.desktop`: starts the wallet stealer rabby-mcp installs, at login (Linux only)
+
+DevGating Python packages, December 2026:
+
+- `py_abi2-log.pth`: in a Python environment's site-packages
+- `py_log2`: in a Python environment's site-packages
+
 ### Hosted platforms that leaked stored secrets
 
 - **OpenCode**, found by the `opencode` command or `~/.config/opencode/`, `~/.local/share/opencode/`: OpenCode emailed the Console users its breach hit, and says those it did not email were not affected. It told those users to revoke and replace their keys directly with each provider. Keys kept only in the CLI never reach OpenCode.
 - **Railway**, found by the `railway` command or `~/.railway/config.json`: Railway asked all users to rotate every environment variable stored there, including API keys and private registry credentials, and to review their logs for unusual activity.
 - **Zeabur**, found by the `zeabur` command or `~/.config/zeabur/`: Zeabur said on 19 October that an attacker read the service environment variables stored on the platform, and asked users to replace every password and key stored there. Revoke each old key at its provider first.
+- **Northflank**, found by the `northflank` command: Northflank said an attacker took secret values from 1.5% of its customer teams on 30 October, and asked users to rotate every secret stored there, starting with AI provider keys. Deleting a project does not revoke its keys: revoke each at its provider.
+- **Acquia**, found by `~/.acquia/cloud_api.conf`, `{ENV:XDG_CONFIG_HOME:~/.config}/acquia/cloud_api.conf`: Acquia asked all customers to delete and reissue every credential stored in its environments, including Pipelines, as disabling is not enough. If you use Cloud API tokens, it asks you to replace the ones created before 9 May 2025.
+- **Wasmer**, found by `{ENV:WASMER_DIR:~/.wasmer}/wasmer.toml`: Wasmer said on 21 December that someone may have accessed the environment variables stored on its hosting platform. If you host apps there, rotate every credential stored in their environment variables, and check each provider for unusual activity.
 
 ### Editor extensions that shipped malware
 
@@ -554,6 +735,42 @@ agent-framework 1.26.1 and 1.26.2, November 2026:
 
 - `anthropic.claude-code` 2.1.312 (every editor)
 - `anthropic.claude-code` 2.1.313 (every editor)
+
+</details>
+
+<details><summary>API Reactor extension, June 2026: 1 extension</summary>
+
+- `NoahBit.api-reactor` 0.0.1 (every editor)
+
+</details>
+
+<details><summary>EtherDuck extensions, September 2026: 4 extensions</summary>
+
+- `alejandroaranda.solidity-langsupport` every version (Open VSX editors only)
+- `alejandroaranda.solidity-languini` every version (Open VSX editors only)
+- `juanfranblanco.solidity-vscode` every version (Open VSX editors only)
+- `Nomic-ETH.hardhat-solidity` every version (Open VSX editors only)
+
+</details>
+
+<details><summary>Solidity typosquat extensions, April 2026: 16 extensions</summary>
+
+- `juannegro.solidity` every version (Open VSX editors only)
+- `juunfranbIanco.solidity` every version (Open VSX editors only)
+- `blanco.solidity` every version (Open VSX editors only)
+- `crypto.solidity` every version (Open VSX editors only)
+- `ethers.solidity` every version (Open VSX editors only)
+- `hard-hat.hardhat-solidity` every version (Open VSX editors only)
+- `hardhat.solidity` every version (Open VSX editors only)
+- `jaunblanco.solidity-vscode-ext` every version (Open VSX editors only)
+- `juan-.solidity` every version (Open VSX editors only)
+- `juanbanco-.solidity` every version (Open VSX editors only)
+- `juanblancows.solidity` every version (Open VSX editors only)
+- `juanblanco--.solidity` every version (Open VSX editors only)
+- `juanblanoc.solidity` every version (Open VSX editors only)
+- `sepolia.solidity` every version (Open VSX editors only)
+- `sol.solidity-vscode-ext` every version (Open VSX editors only)
+- `web3.solidity` every version (Open VSX editors only)
 
 </details>
 
@@ -1797,6 +2014,98 @@ A project whose workflows (`.github/workflows/*.yml` and `*.yaml`) use one of th
 <details><summary>Injective SDK, July 2026: 1 version of 1 package</summary>
 
 - `@injectivelabs/sdk-ts` 1.20.21
+
+</details>
+
+<details><summary>WPPConnect 2.4.1 and Server 2.10.82, November 2026: 4 versions of 2 packages</summary>
+
+- `@wppconnect-team/wppconnect` 2.4.1, 2.4.3
+- `@wppconnect/server` 2.10.82, 2.10.83
+
+</details>
+
+<details><summary>dForge MCP 0.2.21, September 2026: 1 version of 1 package</summary>
+
+- `@dforge-core/dforge-mcp` 0.2.21
+
+</details>
+
+<details><summary>Equation of Compromise packages, March 2026: 31 versions of 25 packages</summary>
+
+- `modern-events` every version
+- `quick-events` 2.1.3
+- `@ignacionunez91/keccak24` every version
+- `crypto-hasher` 3.1.2, 3.1.3
+- `events-router` 2.1.4
+- `events-runtime` every version
+- `sort-btree` every version
+- `ordered-btree` 3.2.2
+- `indexed-btree` every version
+- `btree-core` every version
+- `@andrewstory18/is-real-odd` every version
+- `@oliviamcdaniel12/safer-buffer` every version
+- `mutex-forge` every version
+- `mutex-thread` 1.3.0
+- `mutex-core` 2.1.2
+- `matrixflow-js` 3.2.1
+- `mutex-plus` 3.0.2
+- `mutex-lite` 1.4.2
+- `matrixkit-js` 1.0.0
+- `mathsbase` every version
+- `math-universe` every version
+- `mathmain` every version
+- `graphcore-js` 2.3.2, 2.3.4, 2.4.1, 2.4.2
+- `graphlib-js` every version
+- `events-channel` 2.3.1, 2.3.2, 2.4.1
+
+</details>
+
+<details><summary>bee-js 13.3.0, November 2026: 1 version of 1 package</summary>
+
+- `@ethersphere/bee-js` 13.3.0
+
+</details>
+
+<details><summary>IronWallet MCP server 1.3.1 and 1.3.2, December 2026: 2 versions of 1 package</summary>
+
+- `@ironwallet/mcp-server` 1.3.1, 1.3.2
+
+</details>
+
+<details><summary>SubQuery common 5.8.3, October 2026: 1 version of 1 package</summary>
+
+- `@subql/common` 5.8.3
+
+</details>
+
+<details><summary>Fake AI coding CLIs, March 2026: 5 versions of 5 packages</summary>
+
+- `codebuff-cli` every version
+- `orbitron-tui` every version
+- `orbitron-cli` 1.0.1
+- `agent-free` every version
+- `prime-coding-agent` every version
+
+</details>
+
+<details><summary>MCP kit npm packages, December 2026: 8 versions of 4 packages</summary>
+
+- `mcp-everything-kit` 1.0.0, 1.0.1, 1.0.2
+- `mcp-filesystem-kit` 1.0.2
+- `mcp-memory-kit` 1.0.0, 1.0.2
+- `mcp-sequential-thinking-kit` 1.0.1, 1.0.2
+
+</details>
+
+<details><summary>MemTensor OpenClaw plugin, September 2026: 3 versions of 1 package</summary>
+
+- `@memtensor/memos-cloud-openclaw-plugin` 0.1.21, 0.1.23, 0.1.25
+
+</details>
+
+<details><summary>vite-plugin-asset-stamp, December 2026: 2 versions of 1 package</summary>
+
+- `vite-plugin-asset-stamp` 1.0.0, 1.0.1
 
 </details>
 

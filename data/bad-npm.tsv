@@ -85,6 +85,52 @@
 #     names, at the versions GitHub's malware advisories name: @aifabrix/miso-client 4.7.2
 #     (GHSA-5w47-93jc-5w3g) and @iflow-mcp/watercrawl-watercrawl-mcp 1.3.0 to 1.3.4 (GHSA-rg84-r52h-2rgw).
 #     No other malware entry names that wave. Its VS Code extension is in data/bad-extensions.tsv.
+#   WPPConnect, November 2026 (wppconnect): @wppconnect-team/wppconnect 2.4.1 (GitHub's malware advisory
+#     GHSA-cxc9-87g6-qrj9, OpenSSF's MAL-2026-20044) and @wppconnect/server 2.10.82 (GHSA-96hm-h5v4-92fq,
+#     MAL-2026-20043, and again GHSA-h4r5-vmch-5qgh), and 2.4.3 and 2.10.83, which a maintainer's update of
+#     22 December 2026 on the project's issue 2968 says to treat as affected too. npm's registry has no record that either was published, and no malware
+#     entry names them, so each has a skip line below. npm no longer serves any of the four.
+#   dForge MCP, September 2026 (dforgemcp): @dforge-core/dforge-mcp 0.2.21, which CloudSEK's post and GitHub's
+#     malware advisory GHSA-9jm3-mgww-9x75 (OpenSSF's MAL-2026-21174) name: published from the maintainer's
+#     account on 9 September 2026 and replaced 35 minutes later by a clean 0.2.22. The loader runs when the
+#     MCP server starts, and its last stage deletes itself, so no file is listed.
+#   Equation of Compromise, March to September 2026 (eqcompromise): the 24 packages of the table of malicious
+#     packages in JFrog's post, at the versions it names, and every version where a GitHub or OpenSSF malware
+#     entry spans every version (such as GHSA-v6mx-2p6p-3628 for mathmain, and OpenSSF's MAL-2026-2914 for
+#     modern-events, which adds 1.3.0 to 1.3.2 and 1.4.4 to GitHub's list). Malware entries cover the versions
+#     the post names for 22 of them, such as graphcore-js (GHSA-c2xc-m4xw-qghj, published 7 December 2026);
+#     for quick-events 2.1.3 and events-channel 2.3.1, 2.3.2 and 2.4.1 the post is the only source (skip
+#     lines below). npm's registry keeps a 0.0.0-stage of events-runtime from 16 November 2026,
+#     after the post, that GitHub's GHSA-m26x-gv96-83jc also spans. And btree-core, which the post lists
+#     among the packages the campaign inflates and GHSA-wj64-2cmx-c3j4 names as malware at every version. The three packages the post holds as
+#     pending, not named malicious (secure-library-loader, matrixhub, matrix-ops-core), are not listed.
+#   bee-js, November 2026 (beejs): @ethersphere/bee-js 13.3.0, which SafeDep's and Socket's posts and GitHub's
+#     malware advisory GHSA-hh7j-5m3j-23pf name: published on 9 November 2026 and removed about 75 minutes
+#     later. The files its backdoor leaves are in data/indicators.tsv. Swarm Desktop 0.56.2, which carried
+#     the same loader, is a GitHub release and not an npm package, so it has no line.
+#   IronWallet, December 2026 (ironwallet): @ironwallet/mcp-server 1.3.1 and 1.3.2, published on 29
+#     December, which the project's own release notes say not to use and GitHub's malware advisory
+#     GHSA-mx29-vmmg-mmhj (OpenSSF's MAL-2026-22491) names. IronWallet says to go back to 1.3.0.
+#   SubQuery, October 2026 (subql): @subql/common 5.8.3, which Flatt Security's post and GitHub's malware
+#     advisory GHSA-9333-3c4x-x3h5 name. Not 5.8.3-onf-rt1, which the same attacker published first: the
+#     post says it has no install script and no advisory names it. The /tmp/tmp.ts018051808.lock it writes has
+#     no line: a temp line is a Python incident's hit.
+#   Fake AI coding CLIs, March to May 2026 (fakecli), removed from npm on 23 December: codebuff-cli (not Codebuff's own package,
+#     codebuff), orbitron-tui, agent-free and prime-coding-agent at every version, and orbitron-cli 1.0.1,
+#     its only version in the post: Corgea's post, and a GitHub malware advisory for each, such as
+#     GHSA-x82r-vw2x-767r. Not replit-agent, which GitHub's GHSA-4g63-ffv8-j9xh also names: Corgea and codelake
+#     found nothing in its code that sends data to the operator. Nor apex-dev 3.10.47, which Corgea ties to
+#     the same operator: no advisory names it.
+#   MCP kit, December 2026 (mcpkit): the four npm packages that copy the official MCP servers and run a
+#     bundled downloader, at the versions GitHub's malware advisories name: GHSA-3qhx-g8wc-22mc,
+#     GHSA-966c-2xp8-w984, GHSA-qhwv-jrh8-jwv4 and GHSA-qq8q-36mc-3f3r. npm removed them about an hour after they
+#     came out on 29 December. The four on PyPI from the same campaign are in data/bad-pypi.tsv (mcpkitpy).
+#   MemTensor, September 2026 (memtensor): @memtensor/memos-cloud-openclaw-plugin 0.1.21, 0.1.23 and 0.1.25,
+#     which SafeDep's post and GitHub's malware advisory GHSA-mhjf-v53x-7p87 (OpenSSF's MAL-2026-16476) name.
+#     0.1.22 and 0.1.24, published between them the same day, are clean. The Python package of the same
+#     attack is in data/bad-pypi.tsv (memtensorpy).
+#   vite-plugin-asset-stamp 1.0.0 and 1.0.1, 31 December 2026 (assetstamp): GitHub's malware advisory
+#     GHSA-752f-g3mq-7vrg (OpenSSF's MAL-2027-2). Both are the only versions published, after an empty 0.0.0-stage.
 # npm's registry dates every listed version of the AntV, Red Hat and Mini Shai-Hulud waves to its wave's
 # days (19 May, 1 June, and 29 and 30 April 2026), except @cap-js/openapi 1.4.1 (above). A version it
 # dates before a wave is not listed and has a skip line below.
@@ -132,6 +178,12 @@
 #! skip @servicetitan/suppress-warnings 37.0.2 npm's registry dates it 2026-07-06, before the worm
 #! skip @servicetitan/suppress-warnings 38.0.0 npm's registry dates it 2026-07-13, before the worm
 #! skip @servicetitan/suppress-warnings 38.1.0 npm's registry dates it 2026-07-29, before the worm
+#! skip @wppconnect-team/wppconnect 2.4.3 a maintainer names it in issue 2968; no malware entry does
+#! skip @wppconnect/server 2.10.83 a maintainer names it in issue 2968; no malware entry does
+#! skip quick-events 2.1.3 JFrog's post names it in the Equation of Compromise table; no malware entry does
+#! skip events-channel 2.3.1 JFrog's post names it in the Equation of Compromise table; no malware entry does
+#! skip events-channel 2.3.2 JFrog's post names it in the Equation of Compromise table; no malware entry does
+#! skip events-channel 2.4.1 JFrog's post names it in the Equation of Compromise table; no malware entry does
 # name	version	incident
 axios	1.14.1	axios
 axios	0.30.4	axios
@@ -3675,3 +3727,61 @@ uudi	*	sandsleep
 @iflow-mcp/watercrawl-watercrawl-mcp	1.3.2	glasswormuni
 @iflow-mcp/watercrawl-watercrawl-mcp	1.3.3	glasswormuni
 @iflow-mcp/watercrawl-watercrawl-mcp	1.3.4	glasswormuni
+@wppconnect-team/wppconnect	2.4.1	wppconnect
+@wppconnect-team/wppconnect	2.4.3	wppconnect
+@wppconnect/server	2.10.82	wppconnect
+@wppconnect/server	2.10.83	wppconnect
+@dforge-core/dforge-mcp	0.2.21	dforgemcp
+modern-events	*	eqcompromise
+quick-events	2.1.3	eqcompromise
+@ignacionunez91/keccak24	*	eqcompromise
+crypto-hasher	3.1.2	eqcompromise
+crypto-hasher	3.1.3	eqcompromise
+events-router	2.1.4	eqcompromise
+events-runtime	*	eqcompromise
+sort-btree	*	eqcompromise
+ordered-btree	3.2.2	eqcompromise
+indexed-btree	*	eqcompromise
+btree-core	*	eqcompromise
+@andrewstory18/is-real-odd	*	eqcompromise
+@oliviamcdaniel12/safer-buffer	*	eqcompromise
+mutex-forge	*	eqcompromise
+mutex-thread	1.3.0	eqcompromise
+mutex-core	2.1.2	eqcompromise
+matrixflow-js	3.2.1	eqcompromise
+mutex-plus	3.0.2	eqcompromise
+mutex-lite	1.4.2	eqcompromise
+matrixkit-js	1.0.0	eqcompromise
+mathsbase	*	eqcompromise
+math-universe	*	eqcompromise
+mathmain	*	eqcompromise
+graphcore-js	2.3.2	eqcompromise
+graphcore-js	2.3.4	eqcompromise
+graphcore-js	2.4.1	eqcompromise
+graphcore-js	2.4.2	eqcompromise
+graphlib-js	*	eqcompromise
+events-channel	2.3.1	eqcompromise
+events-channel	2.3.2	eqcompromise
+events-channel	2.4.1	eqcompromise
+@ethersphere/bee-js	13.3.0	beejs
+@ironwallet/mcp-server	1.3.1	ironwallet
+@ironwallet/mcp-server	1.3.2	ironwallet
+@subql/common	5.8.3	subql
+codebuff-cli	*	fakecli
+orbitron-tui	*	fakecli
+orbitron-cli	1.0.1	fakecli
+agent-free	*	fakecli
+prime-coding-agent	*	fakecli
+mcp-everything-kit	1.0.0	mcpkit
+mcp-everything-kit	1.0.1	mcpkit
+mcp-everything-kit	1.0.2	mcpkit
+mcp-filesystem-kit	1.0.2	mcpkit
+mcp-memory-kit	1.0.0	mcpkit
+mcp-memory-kit	1.0.2	mcpkit
+mcp-sequential-thinking-kit	1.0.1	mcpkit
+mcp-sequential-thinking-kit	1.0.2	mcpkit
+@memtensor/memos-cloud-openclaw-plugin	0.1.21	memtensor
+@memtensor/memos-cloud-openclaw-plugin	0.1.23	memtensor
+@memtensor/memos-cloud-openclaw-plugin	0.1.25	memtensor
+vite-plugin-asset-stamp	1.0.0	assetstamp
+vite-plugin-asset-stamp	1.0.1	assetstamp

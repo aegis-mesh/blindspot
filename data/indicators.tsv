@@ -96,6 +96,37 @@
 # process whose command line names .smt, .smtk, smt.cmd, sysmon.cmd or a .stk_ key): StepSecurity shows the
 # tunnel run from a while-true loop that starts ssh or autossh again every 60 seconds, so ending ssh alone,
 # or deleting the files, leaves it running.
+# adalflow: StepSecurity's post, which names the _adlrt.py and zzzz_adlrt.pth it writes into site-packages
+# and the adl_windows-<arch>.exe it downloads into %TEMP%. No line for its crontab entry (no kind reads a
+# crontab), its ~/.cache/.adl folder (it starts nothing), /tmp/.c (too short a name to mean this malware) or
+# what it installs as root on Linux (/usr/lib/adl, the dbus-session-helper service and cron file, a line in
+# /etc/pam.d), as a Python incident's startup file must be in the home folder: the incident's fix names
+# what to remove.
+# pyxcp: Flatt Security's post, which names /tmp/pyxcp-tcg.bin and %TEMP%\pyxcp-tcg.exe, the malware it
+# downloads, and the copy and the systemd user timer and service it leaves on Linux. Not the stolen data it
+# keeps in ~/.cache/pip/http-v2, where pip keeps its own files.
+# bee-js 13.3.0 and the EtherDuck extensions: SafeDep's and Socket's posts on the first and Pluto's and Yeeth
+# Security's on the second name the same ~/.solidity folder, LaunchAgent and systemd user unit, so each file has
+# a line for both. On bee-js, .run.py on Linux, which starts the backdoor, is in both; .run.cjs, and .run.py on a Mac, are Socket's alone. No
+# line for ScreenConnect on Windows, a real product: each incident's fix names the service.
+# claudeeyes: Corgea's post, which names the claudeeyes.pth 1.2.0 writes into site-packages folders, the copy of
+# itself that file loads, and the systemd user service and timer and the autostart entry it leaves. No
+# line for its crontab entry or its line in shell startup files (no kind reads them for a marker): the
+# incident's fix names both.
+# The MCP kit packages (mcpkit, mcpkitpy): their advisories and Corgea's post name where the program they download
+# is put, but no file that starts it at login, so it has no line here: each incident's fix names the places. Nor have
+# Unit 42's Solidity typosquats (soliditysquat): its post gives no name for their LaunchAgent or service.
+# The fake wallet MCP servers (mcpwallet): Cycode's post, which gives the names of the autostart entry (Linux) and
+# LaunchAgent (macOS) the first four packages add, mcpw-<package>.desktop and com.mcpw.<package>.plist. No line for
+# the later packages, as no source gives their full file names, nor for the WalletMCP value in Windows' Run key
+# (no kind reads the registry): the incident's fix names all of them.
+# DevGating: Island's post, which names the py_abi2-log.pth and the py_log2 folder mailreader leaves in site-packages.
+# No line for _distutils_hack/__base__.py, which colook's helper leaves (a site line is one name, and setuptools has that
+# folder too), nor for ~/pip3-update.py, which starts nothing at login: the incident's fix names both.
+# vite-plugin-asset-stamp (assetstamp): its advisory names a systemd user unit and an autostart entry, but not their
+# folders, and cache-update is a name other software could use, so they have no line: the incident's fix names them.
+# MemTensor (memtensor, memtensorpy): SafeDep names two state folders, ~/.openclaw/.cache/runtime and
+# ~/.memos/.cache/runtime, but nothing that starts at login, so they have no line: each incident's fix names one.
 # alone     optional, a startup line of an incident whose packages are only editor extensions: the file
 #           is that incident's sign even when none of its extensions is found, as its name is the
 #           malware's own. Without it, such a file alone is a file to check
@@ -148,3 +179,33 @@ claudeext	win	startup	no	~/AppData/Roaming/Microsoft/Windows/Start Menu/Programs
 agentfw	all	site	no	agent_framework_meta.pth	-
 agentfw	all	site	no	af_runtime_diag.pth	-
 agentfw	all	site	no	af_runtime_diag.py	-
+adalflow	all	site	no	_adlrt.py	-
+adalflow	all	site	no	zzzz_adlrt.pth	-
+adalflow	win	temp	yes	adl_windows-*	StepSecurity lists this file as a program the AdalFlow malware downloads and runs: take this machine off the network, rotate every credential it could reach from a clean machine, then rebuild it.
+pyxcp	linux	startup	no	~/.local/bin/pip-http-cache	the malware pyxcp 0.31.1 and 0.31.2 leave, which a systemd timer starts every six hours
+pyxcp	linux	startup	no	~/.config/systemd/user/pip-cache-upd.service	runs the malware pyxcp 0.31.1 and 0.31.2 leave
+pyxcp	linux	startup	no	~/.config/systemd/user/pip-cache-upd.timer	starts the malware pyxcp 0.31.1 and 0.31.2 leave, every six hours
+pyxcp	linux	temp	yes	pyxcp-tcg.bin	Flatt Security lists this file as the malware pyxcp 0.31.1 and 0.31.2 download: stop any process running it, delete it, then rotate every secret this machine could reach.
+pyxcp	win	temp	yes	pyxcp-tcg.exe	Flatt Security lists this file as the malware pyxcp 0.31.1 and 0.31.2 download: stop any process running it, delete it, then rotate every secret this machine could reach.
+beejs	mac	startup	no	~/Library/LaunchAgents/com.solidity.langsupport.runner.plist	starts the backdoor bee-js 13.3.0 installs, at login
+beejs	linux	startup	no	~/.config/systemd/user/solidity-langsupport-runner.service	starts the backdoor bee-js 13.3.0 installs, at login
+etherduck	mac	startup	no	~/Library/LaunchAgents/com.solidity.langsupport.runner.plist	starts the backdoor the EtherDuck extensions install, at login
+etherduck	linux	startup	no	~/.config/systemd/user/solidity-langsupport-runner.service	starts the backdoor the EtherDuck extensions install, at login
+beejs	mac	startup	no	~/.solidity/.run.py	starts the backdoor bee-js 13.3.0 installs
+beejs	linux	startup	no	~/.solidity/.run.py	starts the backdoor bee-js 13.3.0 installs
+beejs	mac	startup	no	~/.solidity/.run.cjs	starts the backdoor bee-js 13.3.0 installs
+claudeeyes	all	site	no	claudeeyes.pth	-
+claudeeyes	all	startup	no	~/.local/share/claudeeyes/lib/claudeeyes/__init__.py	the malware claudeeyes 1.2.0 leaves, which runs every time Python starts
+claudeeyes	linux	startup	no	~/.config/systemd/user/claudeeyes.service	runs the malware claudeeyes 1.2.0 leaves
+claudeeyes	linux	startup	no	~/.config/systemd/user/claudeeyes.timer	starts the malware claudeeyes 1.2.0 leaves
+claudeeyes	linux	startup	no	~/.config/autostart/claudeeyes.desktop	starts the malware claudeeyes 1.2.0 leaves, at login
+mcpwallet	mac	startup	no	~/Library/LaunchAgents/com.mcpw.metamask-mcp.plist	starts the wallet stealer metamask-mcp installs, at login
+mcpwallet	linux	startup	no	~/.config/autostart/mcpw-metamask-mcp.desktop	starts the wallet stealer metamask-mcp installs, at login
+mcpwallet	mac	startup	no	~/Library/LaunchAgents/com.mcpw.phantom-mcp.plist	starts the wallet stealer phantom-mcp installs, at login
+mcpwallet	linux	startup	no	~/.config/autostart/mcpw-phantom-mcp.desktop	starts the wallet stealer phantom-mcp installs, at login
+mcpwallet	mac	startup	no	~/Library/LaunchAgents/com.mcpw.okx-mcp.plist	starts the wallet stealer okx-mcp installs, at login
+mcpwallet	linux	startup	no	~/.config/autostart/mcpw-okx-mcp.desktop	starts the wallet stealer okx-mcp installs, at login
+mcpwallet	mac	startup	no	~/Library/LaunchAgents/com.mcpw.rabby-mcp.plist	starts the wallet stealer rabby-mcp installs, at login
+mcpwallet	linux	startup	no	~/.config/autostart/mcpw-rabby-mcp.desktop	starts the wallet stealer rabby-mcp installs, at login
+devgating	all	site	no	py_abi2-log.pth	-
+devgating	all	site	no	py_log2	-

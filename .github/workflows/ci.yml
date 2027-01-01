@@ -61,6 +61,19 @@ jobs:
       # Both suites, each recording its test names, then tests/parity.sh on the two lists.
       - run: bash tests/parity-run.sh
 
+  windows-powershell:
+    name: packed check (Windows PowerShell 5.1)
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - shell: bash
+        run: bash tools/gen.sh
+      - shell: powershell
+        run: .\tests\windows-5.1.ps1
+
   ripgrep-macos:
     name: tests with ripgrep (macOS)
     runs-on: macos-latest
